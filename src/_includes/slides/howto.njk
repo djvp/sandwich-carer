@@ -1,0 +1,8 @@
+{# Placeholder until the howto template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{%- import "slides/_macros.njk" as s -%}
+<section class="slide slide-feed theme-paper" data-slide="feed-1">
+  {{ s.head(cat, 1, 1) }}
+  <div class="s-body"><p class="s-eyebrow">howto template</p><h2 class="s-title-md s-title">{{ p.title }}</h2></div>
+  {{ s.foot(mood.symbol if mood else false) }}
+  {{ s.sample(p) }}
+</section>

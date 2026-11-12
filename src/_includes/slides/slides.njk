@@ -1,0 +1,16 @@
+{# Every Instagram image for one post. Expects `post` (a collection item).
+   Sets p, cat, slug and mood (the post's chosen Sam: its `sam:` field, else the default
+   for its type, or false for `sam: none`), then hands over to the template family for
+   the post's type. The story frame is drawn for every type. #}
+{%- set p = post.data -%}
+{%- set cat = categories[p.category] -%}
+{%- set slug = post.fileSlug -%}
+{%- if p.sam == "none" -%}{%- set mood = false -%}
+{%- else -%}{%- set mood = samMoods.moods[p.sam] or samMoods.moods[samMoods.defaults[p.type]] -%}{%- endif -%}
+<div class="slides-feed">
+{%- if p.type == "breakdown" %}{% include "slides/breakdown.njk" %}
+{%- elif p.type == "translation" %}{% include "slides/translation.njk" %}
+{%- elif p.type == "howto" %}{% include "slides/howto.njk" %}
+{%- else %}{% include "slides/single.njk" %}{% endif %}
+</div>
+<div class="slides-story">{% include "slides/story.njk" %}</div>

@@ -7,3 +7,6 @@ _site/
 .impeccable/
 core-design.html
 the-sandwich-carer-core-design-v2.html
+
+# Instagram images made by npm run export
+exports/

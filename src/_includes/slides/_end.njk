@@ -1,0 +1,18 @@
+{# The last slide of every carousel. Expects p, cat, n (this slide's number), total and
+   endTheme (a theme class, e.g. "theme-bread") from the including template. #}
+{%- import "slides/_macros.njk" as s -%}
+<section class="slide slide-feed {{ endTheme or 'theme-paper' }} slide-end" data-slide="feed-{{ n }}">
+  {{ s.head(cat, n, total) }}
+  <div class="s-body end-body">
+    <p class="s-eyebrow">Before you go</p>
+    <h2 class="s-title">Save this one for later.</h2>
+    <ul class="end-list">
+      <li><span class="end-mark" aria-hidden="true"></span>Save it for the next time you need it.</li>
+      <li><span class="end-mark" aria-hidden="true"></span>Send it to someone else in the middle.</li>
+      <li><span class="end-mark" aria-hidden="true"></span>Follow for the next plain-English translation.</li>
+    </ul>
+    {% if p.source %}<p class="s-source end-source">Source: {{ p.source }}</p>{% endif %}
+  </div>
+  {{ s.foot("samChuffed") }}
+  {{ s.sample(p) }}
+</section>

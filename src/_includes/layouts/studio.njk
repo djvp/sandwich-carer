@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if post %}{{ post.data.title }} · {% elif title %}{{ title }} · {% endif %}{{ site.name }}</title>
+<meta name="robots" content="noindex">
+<script>if (new URLSearchParams(location.search).has('export')) document.documentElement.classList.add('export')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/slides/base.css">
+<link rel="stylesheet" href="/assets/css/slides/breakdown.css">
+<link rel="stylesheet" href="/assets/css/slides/translation.css">
+<link rel="stylesheet" href="/assets/css/slides/howto.css">
+<link rel="stylesheet" href="/assets/css/slides/single.css">
+<link rel="stylesheet" href="/assets/css/slides/story.css">
+</head>
+<body class="studio">
+{% include "partials/sam-defs.njk" %}
+{{ content | safe }}
+<script src="/assets/js/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{# Shared pieces for every Instagram slide. Import with:
+   {% import "slides/_macros.njk" as s %}
+   Every slide is a <section class="slide slide-feed theme-…" data-slide="feed-N"> (or
+   class "slide slide-story" with data-slide="story") holding, in order:
+   {{ s.head(cat, n, total) }}, <div class="s-body">…</div>, {{ s.foot(symbol, note) }},
+   {{ s.sample(p) }}. #}
+
+{% macro head(cat, n, total) -%}
+<header class="s-head">
+  <span class="s-topic"><span class="s-dot" style="background:{{ cat.color }}"></span>{{ cat.label }}</span>
+  {% if total and total > 1 %}<span class="s-count">{{ n }}/{{ total }}</span>{% endif %}
+</header>
+{%- endmacro %}
+
+{# symbol: a Sam symbol id such as "samCalm" (or false); note: e.g. "Swipe →" #}
+{% macro foot(symbol, note) -%}
+<footer class="s-foot">
+  <span class="s-wordmark">the sandwich carer</span>
+  {% if note %}<span class="s-note">{{ note }}</span>{% endif %}
+  {% if symbol %}<svg class="s-sam" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ symbol }}"/></svg>{% endif %}
+</footer>
+{%- endmacro %}
+
+{% macro sample(p) -%}
+{% if p.sample %}<span class="s-sample" aria-hidden="true">Sample · not for posting</span>{% endif %}
+{%- endmacro %}
+
+{# The Sam symbol for a mood key ("chuffed"), or false. #}
+{% macro sym(moods, key) -%}{{ moods[key].symbol if moods[key] else "" }}{%- endmacro %}

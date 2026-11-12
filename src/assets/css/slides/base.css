@@ -1,0 +1,109 @@
+/* Instagram slides. Fixed pixel canvases: 1080×1080 feed slides, 1080×1920 stories.
+   Colours, fonts and the radius come from the tokens in site.css. Each template family
+   (breakdown, translation, howto, single, story) styles its own content in its own file;
+   everything shared lives here. */
+
+.slide{
+  --pad:88px;
+  position:relative;box-sizing:border-box;flex:none;
+  width:1080px;height:1080px;overflow:hidden;
+  display:flex;flex-direction:column;gap:40px;
+  padding:96px var(--pad) 76px;
+  background:var(--bg);color:var(--fg);
+  font:400 42px/1.38 var(--body);
+  -webkit-font-smoothing:antialiased;
+}
+/* Instagram covers roughly the top 250px and bottom 340px of a story with its own UI. */
+.slide-story{height:1920px;padding:250px var(--pad) 340px}
+
+/* Colour themes: one per post type's tile on the website, plus plain paper. */
+.theme-paper{--bg:var(--paper-2);--fg:var(--ink);--muted:var(--ink-2);--label:var(--ink-3)}
+.theme-paper3{--bg:var(--paper-3);--fg:var(--ink);--muted:var(--ink-2);--label:var(--ink-3)}
+.theme-ink{--bg:var(--ink);--fg:var(--paper);--muted:#d9cdb8;--label:var(--ink-4)}
+.theme-bread{--bg:var(--bread);--fg:var(--ink);--muted:#5c4a33;--label:#5c4a33}
+.theme-tomato{--bg:var(--tomato);--fg:var(--paper);--muted:rgba(246,238,221,.92);--label:rgba(246,238,221,.86)}
+.theme-lettuce{--bg:var(--lettuce);--fg:var(--paper);--muted:rgba(246,238,221,.92);--label:rgba(246,238,221,.84)}
+
+/* Head: topic on the left, slide count on the right. */
+.s-head{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:48px;flex:none}
+.s-topic{display:inline-flex;align-items:center;gap:16px;font:700 24px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+/* The ring keeps the dot visible when it matches the background (Disability on a teal slide). */
+.s-dot{width:24px;height:24px;border-radius:7px;flex:none;border:3px solid var(--fg);box-sizing:border-box}
+.s-count{font:600 24px/1 var(--mono);letter-spacing:.08em;color:var(--label);font-variant-numeric:tabular-nums}
+
+/* Body: everything a template writes. Too much text is flagged, never silently cut. */
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:28px;overflow:hidden}
+
+/* Foot: wordmark on the left, Sam or a swipe cue on the right. */
+.s-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;min-height:84px;flex:none}
+.s-wordmark{font:800 34px/1 var(--display);letter-spacing:-.01em;color:var(--fg)}
+.s-note{font:700 26px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--label);margin-left:auto}
+.s-sam{display:block;width:150px;height:auto;overflow:visible;margin:0 -6px -10px auto}
+
+/* Type scale for a 1080px canvas (it shows at about a third of that on a phone). */
+.s-eyebrow{font:700 26px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label);margin:0}
+.s-title{font:800 96px/1.02 var(--display);letter-spacing:-.012em;text-wrap:balance;color:var(--fg);margin:0}
+.s-title-xl{font-size:120px;line-height:1}
+.s-title-md{font-size:76px;line-height:1.06}
+.s-title-sm{font-size:60px;line-height:1.1}
+.s-text{font:400 42px/1.38 var(--body);color:var(--muted);text-wrap:pretty;margin:0}
+.s-text strong{color:var(--fg);font-weight:700}
+.s-small{font-size:32px;line-height:1.4}
+.s-source{font:400 24px/1.35 var(--mono);letter-spacing:.02em;color:var(--label);margin:0}
+
+/* The edge: jargon in mono, struck through; stamps land on language, never on a person. */
+.s-jargon{font:400 38px/1.55 var(--mono);color:var(--label);margin:0}
+.s-strike{background-image:linear-gradient(var(--tomato),var(--tomato));background-repeat:no-repeat;background-size:100% 6px;background-position:0 58%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s-stamp{position:absolute;display:inline-block;font:800 40px/1.05 var(--display);letter-spacing:.03em;text-align:center;text-transform:uppercase;color:var(--stamp);border:6px solid var(--stamp);border-radius:12px;padding:12px 22px;background:rgba(253,248,238,.94);transform:rotate(-8deg)}
+.s-stamp-light{color:var(--paper);border-color:var(--paper);background:transparent}
+
+/* Traffic lights. */
+.s-light{display:inline-flex;align-items:center;justify-content:center;font:700 26px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:12px 18px;border-radius:8px;white-space:nowrap}
+.s-light-useful{background:var(--useful);color:#fff}
+.s-light-watch{background:var(--watch);color:var(--ink)}
+.s-light-buried{background:var(--buried);color:#fff}
+
+/* Sample posts carry a ribbon, so a sample image can't be posted by mistake. */
+.s-sample{position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:5;font:700 20px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;color:var(--stamp);background:var(--paper-2);border:3px solid var(--stamp);border-radius:8px;padding:8px 16px}
+
+/* ---------- Post studio pages (previews, not part of the images) ---------- */
+.studio{background:var(--paper);min-height:100vh}
+.studio-wrap{max-width:1240px;margin:0 auto;padding-inline:24px;padding-block:32px 72px}
+.studio-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.studio-top a{font:700 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.studio h1{font-size:clamp(34px,4.6vw,52px);margin-top:10px}
+.studio-lede{max-width:66ch;margin-top:12px;color:var(--ink-2);font-size:17px;line-height:1.55}
+.studio-steps{margin:18px 0 0;padding-left:22px;display:grid;gap:6px;color:var(--ink-2);font-size:16px;max-width:72ch}
+.studio-steps code,.studio-post code{font:600 13px/1.2 var(--mono);background:var(--paper-3);color:var(--ink);padding:3px 7px;border-radius:5px}
+.studio-post{margin-top:40px;padding-top:28px;border-top:1px solid var(--line)}
+.studio-post-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.studio-post h2{font-size:26px}
+.studio-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:6px;font:400 14px/1.4 var(--body);color:var(--ink-2)}
+.studio-meta .tag-sample{margin-left:2px}
+.studio-row{display:flex;gap:14px;align-items:flex-start;overflow-x:auto;padding:16px 2px 14px;scrollbar-width:thin}
+.studio-row .slide{zoom:.3;box-shadow:0 0 0 3px rgba(51,41,31,.12);border-radius:30px}
+.studio-row .slides-feed,.studio-row .slides-story{display:contents}
+.studio-row .slide-story{margin-left:22px}
+.studio-caption{margin-top:10px;display:grid;gap:8px;max-width:760px}
+.studio-caption pre{margin:0;white-space:pre-wrap;font:400 14.5px/1.55 var(--body);color:var(--ink-2);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;max-height:220px;overflow:auto}
+.studio-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.studio-actions .btn{min-height:44px;padding:10px 16px;font-size:15px}
+.studio-full .slide{zoom:.5;margin:0 auto 24px;box-shadow:0 0 0 3px rgba(51,41,31,.12)}
+@media (max-width:640px){.studio-row .slide{zoom:.26}.studio-full .slide{zoom:.32}}
+
+/* Flagged when the text doesn't fit (studio.js measures each slide's body). */
+.slide[data-overflow]{outline:12px solid var(--stamp);outline-offset:-12px}
+.slide[data-overflow]::after{content:"Too much text: shorten it";position:absolute;left:0;right:0;bottom:0;z-index:6;padding:18px;text-align:center;font:700 30px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--stamp)}
+
+/* ?export=1: slides at true size, nothing else on the page (used by scripts/export-posts.mjs). */
+.export .studio-chrome{display:none}
+.export body,.export .studio{background:#fff}
+.export .studio-wrap{max-width:none;padding:0}
+.export .studio-full .slide{zoom:1;margin:0;box-shadow:none;border-radius:0}
+
+/* The shared closing slide (slides/_end.njk). */
+.end-body{justify-content:center;gap:34px}
+.end-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:22px;font:400 42px/1.3 var(--body);color:var(--fg)}
+.end-list li{display:flex;align-items:flex-start;gap:24px}
+.end-mark{flex:none;width:30px;height:30px;margin-top:10px;border-radius:8px;border:5px solid var(--fg);box-sizing:border-box}
+.end-source{margin-top:auto}
