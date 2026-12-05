@@ -4,14 +4,17 @@ pagination:
   data: collections.postsNewest
   size: 1
   alias: post
-permalink: "/studio/{{ post.fileSlug }}/"
+permalink: "/studio/{{ post | postKey }}/"
 eleventyExcludeFromCollections: true
 ---
-<div class="studio-wrap studio-full">
+{%- set studioKey = post | postKey -%}
+<div class="studio-wrap studio-full" data-post data-sample="{{ 'true' if post.data.sample else 'false' }}">
   <header class="studio-chrome">
-    <div class="studio-top"><a href="/studio/#{{ post.fileSlug }}">← Post studio</a></div>
+    <div class="studio-top"><a href="/studio/#{{ studioKey }}">← Post studio</a></div>
     <h1>{{ post.data.title }}</h1>
-    <p class="studio-lede">Shown at half size. The exported images are 1080 pixels wide.</p>
+    <p class="studio-status" role="status" hidden></p>
+    <p class="studio-lede">Shown smaller than real size. The exported images are 1080 pixels wide: 1080×1350 for the feed, 1080×1920 for the Story.</p>
   </header>
   {% include "slides/slides.njk" %}
+  <div class="studio-chrome studio-full-notes">{% include "partials/studio-notes.njk" %}</div>
 </div>

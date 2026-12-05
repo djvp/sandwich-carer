@@ -18,7 +18,10 @@ npm run build      # writes _site/
 ## Add a post
 
 One file per post in `src/posts/`, named `YYYY-MM-DD-short-name.md`. The landing page shows the
-four newest; `/posts/` lists them all, filterable by topic. Front matter only, no body:
+four newest; `/posts/` lists them all, filterable by topic. Front matter only, no body.
+
+The easy way: copy the starter for its type from `templates/posts/` (one per type, every field
+explained, with its character limit). The bare minimum looks like this:
 
 ```yaml
 ---
@@ -35,16 +38,47 @@ url: "https://instagram.com/p/..."   # the original post; empty = preview note
 
 Fields by `type`:
 
-| type | fields |
-|---|---|
-| `breakdown` | `subtitle`, `issue`, `lights` (list of `level: useful/watch/buried` + `text`) |
-| `translation` | `jargon`, `meaning` |
-| `howto` | `headline`, `text`, `issue` |
-| `hottake` | `quote` |
-| `tip`, `realtalk` | `headline`, `text` |
+| type | website tile | adds for the Instagram images |
+|---|---|---|
+| `breakdown` | `subtitle`, `issue`, `lights` (list of `level: useful/watch/buried` + `text`) | each light's `detail`, `means`, `take`, `source` |
+| `translation` | `jargon`, `meaning` | `points`, `next`, `source` |
+| `howto` | `headline`, `text`, `issue` | `steps` (each `title`, `text`, optional `jargon`), `checklist`, `source` |
+| `hottake` | `quote` | |
+| `tip` | `headline`, `text` | `source` |
+| `realtalk` | `headline`, `text` | |
+
+Every type also takes `caption`: the words pasted under the images (exported as `caption.txt`).
+In `means` and `take`, `~~two tildes~~` strike a word through.
 
 Every post in `src/posts/` is marked SAMPLE (set in `src/posts/posts.11tydata.json`). Set
 `"sample": false` there once the posts are real.
+
+## Make the Instagram images
+
+Every post is also drawn as its Instagram images: portrait feed slides (1080×1350, Instagram's 4:5)
+in carousel order, plus a tall Story frame (1080×1920). See them all at `/studio/` (the Post studio,
+not linked from the menu). A slide outlined in red has too much text, or something to fix: a red
+banner across the top says what (a missing field, an unknown topic or type, or a `[placeholder]`
+still in a real post).
+
+```bash
+npm run export                    # every post
+npm run export -- plan-review     # only posts whose file name contains "plan-review"
+```
+
+The images land in `exports/<file name>/` (`feed-01.png`, `feed-02.png`, … and `story.png`) next to
+the post's `caption.txt`. Upload the feed slides in order and paste the caption; share `story.png`
+to your Story and add the link sticker in its empty lower third. The export needs Google Chrome
+(or Chromium, Edge or Brave; set `CHROME_PATH` to use another). It saves the images either way, but
+fails, naming the slide, if any slide is outlined in red or a real post's caption still has
+`[brackets]` in it.
+
+Blank starter posts for every type are in `templates/posts/`: copy one into `src/posts/`, rename it
+`YYYY-MM-DD-short-name.md` and fill it in. The comment on each field gives its character limit.
+Sample posts carry a "Sample · not for posting" ribbon; the starter templates set `sample: false`.
+A field longer than its limit gets an amber note in the studio and a line in the export: it fits
+(or the slide would be red), but it may look crowded. The limits the studio checks live in
+`src/_data/charLimits.json`; keep them in step with the starters' comments.
 
 ## Wire up the real links
 
@@ -69,5 +103,10 @@ Everything that isn't built yet is a facade: the click shows a "Preview" note in
   (`samMoods.json`: names, animations, and the usual Sam for each post type), the hero's "what you'll find" list
 - `src/assets/css/site.css` — design tokens and all styles
 - `src/assets/js/site.js` — preview notes, Sam's moves, topic filter
+- `src/_includes/slides/` — the Instagram templates: one file per family (`breakdown`, `translation`,
+  `howto`, `single` for hot takes, tips and Looking after you, `story`), plus shared `_macros.njk`
+  and `_end.njk`; styles in `src/assets/css/slides/`
+- `src/studio/` — the Post studio pages; `scripts/export-posts.mjs` — `npm run export`
+- `templates/posts/` — blank starter posts, one per type
 
 Design source: `Main.dc.html` (core design canvas). Sam's geometry is the v1 core design.

@@ -1,1 +1,53 @@
-/* Story template: one 1080×1920 frame per post. */
+/* Story template: one 1080×1920 frame per post (slides/story.njk). Every rule is scoped to
+   .slide.fam-story. Layout, top to bottom: topic, then "New post" and the type label beside
+   a large Sam, then the post's hook from y≈604 in its feed cover's type size, then nothing
+   but the wordmark below y=1280. The limits in story.njk were measured on these sizes:
+   change one, measure again (fill every field to its limit with real sentences, many times). */
+
+/* The lower third is left for the link sticker: the body keeps it as padding, so text that
+   runs into it makes the body overflow and the studio flags it. */
+.slide.fam-story{--calm:176px}
+.slide.fam-story .s-body{gap:0;padding-bottom:var(--calm)}
+
+/* Beside Sam: "New post" at the top, the type label at the bottom, just above the hook. */
+.slide.fam-story .story-top{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:24px;min-height:236px;padding-right:430px}
+.slide.fam-story.story-art-none .story-top{min-height:0}
+/* The issue number: beside Sam there's no room for "What they just said · Nº14" on one line,
+   so the number takes a line of its own and the dot between them drops out. */
+.slide.fam-story .story-issue{display:block;font-size:0}
+.slide.fam-story.story-art-none .story-issue{display:inline;font-size:inherit}
+.slide.fam-story .story-new{display:inline-flex;align-items:center;font:700 26px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--fg);border-radius:10px;padding:14px 20px;margin:0}
+.slide.fam-story.theme-ink .story-new{color:var(--ink)}
+/* On tomato and lettuce the type label is already a paper chip (base.css), so "New post" is ink. */
+.slide.fam-story.theme-tomato .story-new,.slide.fam-story.theme-lettuce .story-new{background:var(--ink);color:var(--paper)}
+
+/* The hook: the feed cover's class sets its size (story.njk). */
+.slide.fam-story .story-main{display:flex;flex-direction:column;gap:32px;margin-top:30px}
+/* A tip's text sits on the shared paper panel (nothing else on lettuce reaches 4.5:1). */
+.slide.fam-story.story-tip .story-main{gap:28px}
+
+/* Sam (or the How-to arrow) sits top right, level with the topic. */
+.slide.fam-story .story-sam{position:absolute;top:208px;right:30px;width:520px;height:auto;overflow:visible;transform:rotate(-4deg)}
+.slide.fam-story .story-arrow{position:absolute;top:262px;right:96px;width:300px;height:300px;color:var(--fg)}
+
+/* breakdown: the lights as on the cover, tags in a column of their own. */
+.slide.fam-story .story-lights{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:18px}
+.slide.fam-story .story-light{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start}
+.slide.fam-story .story-light-empty{grid-template-columns:minmax(0,1fr)}
+.slide.fam-story .story-light .s-light{justify-self:stretch}
+.slide.fam-story .story-light-text{font:400 38px/1.25 var(--body);color:var(--fg);text-wrap:pretty}
+
+/* translation: struck jargon, then what it means. The jargon column stops at x=768 (28 mono
+   characters a line) so the stamp, from x≈779, never covers a word of the quoted source. */
+/* Each label sits close to its words: "What they said" over the jargon as "What it means" over
+   the meaning. */
+.slide.fam-story.story-translation .story-main{gap:0;margin-top:12px}
+/* At least two lines tall, so the stamp beside a one-line jargon never touches the meaning. */
+.slide.fam-story .story-jargon{min-height:118px;max-width:680px}
+.slide.fam-story .story-means{color:var(--bread);margin:28px 0 12px}
+.slide.fam-story .story-stamp{top:634px;right:30px;font-size:44px}
+.slide.fam-story.story-art-none .story-stamp{top:446px}
+
+/* hot take: the quote is the whole message, signed by the wordmark as on the tile. */
+.slide.fam-story.story-hottake .s-wordmark{font:700 26px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.slide.fam-story.story-hottake .s-wordmark::before{content:"— "}

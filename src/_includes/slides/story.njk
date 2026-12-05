@@ -1,8 +1,112 @@
-{# Placeholder until the story template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{# Story frame: one 1080×1920 image per post, to share to Instagram Stories. Expects p, cat,
+   slug, mood and postProblems (see slides.njk). Same colour as the type's feed cover, a large
+   Sam in the post's mood top right (a How-to with no Sam gets the arrow instead, as on its
+   tile; `sam: none` leaves Sam off), a small "New post" label, and the post's hook. No count.
+
+   The hook uses its feed cover's type size, so it breaks its lines the same way:
+     breakdown  title, s-title (96px), then the lights as on the cover
+     translation  the jargon struck out, then the meaning, s-title-md (76px)
+     howto      headline, s-title-xl (120px), then the text
+     tip, realtalk  headline, s-title-tile (88px), then the text (a tip's on a panel)
+     hottake    quote, s-title-quote (100px), or s-title-quote-short (128px) when it's 36
+                characters or fewer with no word of 14+ letters (the same test as single.njk);
+                signed by the wordmark, as on the tile
+
+   Instagram puts its own UI over about the top 250px and bottom 340px, and the lower third
+   (below y=1280) stays empty for the link sticker: text that runs into it, or a word too wide
+   for a line, is flagged as too much text. The limits in templates/posts/<type>.md hold on
+   this frame. Measured by filling every field to its limit with random sentences, 60 trials
+   each from everyday words and 60 from long ones (assessment, physiotherapy, occupational,
+   accountability, "reasonable and necessary"):
+     breakdown    title 28; three lights, 60 each                     never flagged
+     translation  jargon 95; meaning 75                               see below
+     howto        headline 34 and text 72, or headline 25 and text 90 see below
+     hottake      quote 70 (100px); 36 or fewer (128px)               never flagged
+     tip          headline 50; text 120                               never flagged
+     realtalk     headline 55; text 120                               never flagged
+   Two edges. Translation: with a plain-English meaning it fits, even under long-word jargon;
+   with every word long in both fields, 12 in 60 ran 5 lines of meaning (up to one line,
+   76px) into the sticker zone. Howto: one very wide word such as "recommendations" doesn't
+   fit a line at 120px (974px against 904px), here or on the cover; "accountability" does.
+   Change a size in story.css and measure again.
+
+   A missing or wrong field is flagged on the frame ("Fix this: …", and the export refuses the
+   post), with "[headline missing]" and so on where the words would be, as on the feed cover. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-story theme-paper" data-slide="story">
+
+{%- set storyThemes = { "breakdown": "theme-paper", "translation": "theme-ink", "howto": "theme-bread", "hottake": "theme-tomato", "tip": "theme-lettuce", "realtalk": "theme-paper3" } -%}
+{%- set art = "sam" if mood else ("arrow" if p.type == "howto" else "none") -%}
+{%- set problems = postProblems.slice() -%}
+{%- set issue = p.issue | text -%}
+
+{#- The hook, worked out before the section tag so its problems can go on the tag. -#}
+{%- if p.type == "breakdown" -%}
+  {%- set levels = ["useful", "watch", "buried"] -%}
+  {%- set lights = p.lights or [] -%}
+  {%- set h = p.title | text -%}
+  {%- if not h -%}{%- set _ = problems.push("No title") -%}{%- set h = "[title missing]" -%}{%- endif -%}
+  {%- if not (lights | length) -%}{%- set _ = problems.push("No lights: add at least one") -%}{%- endif -%}
+  {%- if (lights | length) > 3 -%}{%- set _ = problems.push("More than three lights: the Story fits three") -%}{%- endif -%}
+  {%- for l in lights -%}
+    {%- set key = l.level | text | lower -%}
+    {%- if not (key in levels) -%}{%- set _ = problems.push("Light " + loop.index + ": unknown level '" + (l.level | text) + "', use useful, watch or buried") -%}{%- endif -%}
+    {%- if not (l.text | text) -%}{%- set _ = problems.push("Light " + loop.index + " has no text") -%}{%- endif -%}
+  {%- endfor -%}
+{%- elif p.type == "translation" -%}
+  {%- set j = p.jargon | text -%}
+  {%- set h = p.meaning | text -%}
+  {%- if not j -%}{%- set _ = problems.push("No jargon: the line they actually said") -%}{%- set j = "[jargon missing]" -%}{%- endif -%}
+  {%- if not h -%}{%- set _ = problems.push("No meaning: what it means, in plain English") -%}{%- set h = "[meaning missing]" -%}{%- endif -%}
+{%- elif p.type == "hottake" -%}
+  {%- set h = p.quote | text -%}
+  {%- if not h -%}{%- set _ = problems.push("No quote") -%}{%- set h = "[quote missing]" -%}{%- endif -%}
+  {%- set short = (h | length) <= 36 and not h.match(r/\S{14,}/) -%}
+{%- elif p.type == "howto" -%}
+  {%- set h = p.headline | text -%}
+  {%- if not h -%}{%- set _ = problems.push("No headline") -%}{%- set h = "[headline missing]" -%}{%- endif -%}
+{%- else -%}
+  {%- set h = p.headline | text -%}
+  {%- if not h -%}{%- set _ = problems.push("No headline") -%}{%- set h = "[headline missing]" -%}{%- endif -%}
+{%- endif -%}
+{%- set t = p.text | text %}
+<section class="slide slide-story fam-story {{ storyThemes[p.type] or 'theme-paper' }} story-{{ p.type }} story-art-{{ art }}" data-slide="story"{{ s.problems(problems) }}>
   {{ s.head(cat, 1, 1) }}
-  <div class="s-body"><p class="s-eyebrow">story template</p><h2 class="s-title">{{ p.title }}</h2></div>
-  {{ s.foot(mood.symbol if mood else false) }}
+  <div class="s-body">
+    <div class="story-top">
+      <p class="story-new">New post</p>
+      <p class="s-eyebrow story-eyebrow">{{ "What they said" if p.type == "translation" else postTypes[p.type] }}{% if issue and (p.type == "breakdown" or p.type == "howto") %}<span class="story-issue"> · </span>Nº{{ issue }}{% endif %}</p>
+    </div>
+    <div class="story-main">
+    {%- if p.type == "breakdown" %}
+      <h3 class="s-title story-title{{ h | hang }}">{{ h | smart }}</h3>
+      <ul class="story-lights">
+        {%- for l in lights %}
+        {%- set key = l.level | text | lower %}
+        <li class="story-light"><span class="s-light s-light-{{ key }}">{{ (key if (key in levels) else ((l.level | text) or "?")) | upper }}</span><span class="story-light-text">{{ (l.text | text | smart) or "[text missing]" }}</span></li>
+        {%- else %}
+        <li class="story-light story-light-empty"><span class="story-light-text">[lights missing]</span></li>
+        {%- endfor %}
+      </ul>
+    {%- elif p.type == "translation" %}
+      <p class="s-jargon story-jargon{{ j | hang }}"><span class="s-strike">{{ j | smart }}</span></p>
+      <p class="s-eyebrow story-means">What it means</p>
+      <h3 class="s-title s-title-md story-title{{ h | hang }}">{{ h | smart }}</h3>
+    {%- elif p.type == "hottake" %}
+      <blockquote class="s-title {{ 's-title-quote-short' if short else 's-title-quote' }} story-title story-quote{{ h | hang }}">{{ h | smart }}</blockquote>
+    {%- else %}
+      <h3 class="s-title {{ 's-title-xl' if p.type == 'howto' else 's-title-tile' }} story-title{{ h | hang }}">{{ h | smart }}</h3>
+      {% if t %}<p class="s-text story-text{{ ' s-panel' if p.type == 'tip' }}">{{ t | smart }}</p>{% endif %}
+    {%- endif %}
+    </div>
+  </div>
+  {{ s.foot(false) }}
+  {%- if art == "sam" %}
+  <svg class="story-sam" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ mood.symbol }}"/></svg>
+  {%- elif art == "arrow" %}
+  <svg class="story-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  {%- endif %}
+  {%- if p.type == "translation" %}
+  <span class="s-stamp story-stamp" aria-hidden="true">Jargon<br>removed</span>
+  {%- endif %}
   {{ s.sample(p) }}
 </section>

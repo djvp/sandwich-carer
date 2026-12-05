@@ -1,8 +1,99 @@
-{# Placeholder until the howto template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{# howto: "How not to stuff this up". Step by step through a big moment.
+   Slides: 1 cover (bread, like the website tile) · one slide per step (paper) · the checklist,
+   which is also the save prompt and carries the source line. The checklist is the closing
+   slide's design (slides/_end.njk, end.css: paper-3, eyebrow, 76px title, a card of tick
+   boxes, Sam chuffed if the post has a Sam), so it carries fam-end as well as fam-howto.
+   Fields: headline, text, issue, steps (title, text, optional jargon), checklist, source.
+   No checklist: that slide is left out, and the source moves under the last step.
+   Expects p, cat, slug, mood and postProblems (see slides.njk). Sam shows only when the post
+   sets `sam:`: on the cover (beside "Swipe →") and, chuffed, on the checklist.
+   Problems flagged: no headline, no source, an issue that isn't a number, no steps or more
+   than 8 (all on the cover); a step with no title (that step's slide); more than 6 checklist
+   items, or an empty one (the checklist: the taller slide would fit a seventh without
+   overflowing, so it's flagged by count).
+   Character limits (templates/posts/howto.md), measured with long words such as assessment,
+   physiotherapy and occupational, so ordinary wording fits with room to spare: headline 34;
+   cover text 72, or 90 if the headline is 25 or fewer (2 lines); step title 24; step text 105;
+   jargon 38; checklist 6 items of 36; source 110. All of them hold with Sam in the foot, and
+   with no checklist the last step still takes its full 105 with the source under it. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-feed theme-paper" data-slide="feed-1">
-  {{ s.head(cat, 1, 1) }}
-  <div class="s-body"><p class="s-eyebrow">howto template</p><h2 class="s-title-md s-title">{{ p.title }}</h2></div>
-  {{ s.foot(mood.symbol if mood else false) }}
+{%- set hSteps = p.steps or [] -%}
+{%- set hItems = p.checklist or [] -%}
+{%- set hNSteps = hSteps | length -%}
+{%- set total = 1 + hNSteps + (1 if (hItems | length) else 0) -%}
+{%- set hSam = mood.symbol if mood else false -%}
+{%- set hSource = p.source | text -%}
+
+{%- set coverProblems = postProblems.slice() -%}
+{%- if not (p.headline | text) -%}{%- set _ = coverProblems.push("No headline: add headline (up to 34 characters)") -%}{%- endif -%}
+{%- if hNSteps == 0 -%}{%- set _ = coverProblems.push("No steps: add 1 to 8 steps") -%}
+{%- elif hNSteps > 8 -%}{%- set _ = coverProblems.push(hNSteps + " steps: this template takes 8 at most. Merge or cut " + (hNSteps - 8)) -%}{%- endif -%}
+{%- if not hSource -%}{%- set _ = coverProblems.push("No source: name where this came from, so a reader can check it") -%}{%- endif -%}
+{%- set hIssue = p.issue | text -%}
+{%- if hIssue and not r/^\d+$/.test(hIssue) -%}{%- set _ = coverProblems.push("Issue '" + hIssue + "': digits only") -%}{%- endif %}
+<section class="slide slide-feed theme-bread fam-howto howto-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
+  {{ s.head(cat, 1, total) }}
+  <div class="s-body">
+    <div class="howto-cover-main">
+      <p class="s-eyebrow">How not to stuff this up{% if hIssue %} · Nº{{ hIssue }}{% endif %}</p>
+      <h3 class="s-title s-title-xl{{ p.headline | text | hang }}">{{ (p.headline | text | smart) or "[headline missing]" }}</h3>
+      {% if p.text | text %}<p class="s-text{{ p.text | text | hang }}">{{ p.text | text | smart }}</p>{% endif %}
+    </div>
+    {% if hNSteps %}
+    <ol class="howto-map" aria-label="{{ hNSteps }} steps{% if hItems | length %} and a checklist{% endif %}">
+      {% for st in hSteps %}<li>{{ loop.index }}</li>{% endfor %}
+      {% if hItems | length %}<li class="howto-map-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>{% endif %}
+    </ol>
+    {% endif %}
+    {% if total == 1 and hSource %}<p class="s-source howto-source">Source: {{ hSource | smart }}</p>{% endif %}
+  </div>
+  {{ s.foot(hSam, "Swipe →" if total > 1 else false) }}
   {{ s.sample(p) }}
 </section>
+
+{%- for st in hSteps %}
+{%- set n = loop.index + 1 %}
+{%- set stTitle = st.title | text %}
+{%- set stProblems = postProblems.slice() %}
+{%- if not stTitle %}{%- set _ = stProblems.push("Step " + loop.index + " has no title: add title (up to 24 characters)") %}{%- endif %}
+<section class="slide slide-feed theme-paper fam-howto howto-step" data-slide="feed-{{ n }}"{{ s.problems(stProblems) }}>
+  {{ s.head(cat, n, total) }}
+  <div class="s-body">
+    <div class="howto-step-top">
+      <span class="howto-num" aria-hidden="true">{{ loop.index }}</span>
+      <div class="howto-step-side">
+        <p class="s-eyebrow">Step {{ loop.index }} of {{ hNSteps }}</p>
+        {% if st.jargon | text %}<p class="howto-jargon"><span class="howto-hear">You might hear</span><span class="s-jargon{{ st.jargon | text | hang }}"><span class="s-strike">{{ st.jargon | text | smart }}</span></span></p>{% endif %}
+      </div>
+    </div>
+    <div class="howto-step-words">
+      <h3 class="s-title{{ stTitle | hang }}">{{ (stTitle | smart) or "[step title missing]" }}</h3>
+      {% if st.text | text %}<p class="s-text{{ st.text | text | hang }}">{{ st.text | text | smart }}</p>{% endif %}
+      {% if loop.last and not (hItems | length) and hSource %}<p class="s-source howto-source">Source: {{ hSource | smart }}</p>{% endif %}
+    </div>
+  </div>
+  {{ s.foot(false) }}
+  {{ s.sample(p) }}
+</section>
+{%- endfor %}
+
+{%- if hItems | length %}
+{%- set checkProblems = postProblems.slice() %}
+{%- if (hItems | length) > 6 %}{%- set _ = checkProblems.push((hItems | length) + " checklist items: this slide takes 6 at most. Cut " + ((hItems | length) - 6)) %}{%- endif %}
+{%- for item in hItems %}{%- if not (item | text) %}{%- set _ = checkProblems.push("Checklist item " + loop.index + " is empty") %}{%- endif %}{%- endfor %}
+<section class="slide slide-feed theme-paper3 fam-howto fam-end howto-check" data-slide="feed-{{ total }}"{{ s.problems(checkProblems) }}>
+  {{ s.head(cat, total, total) }}
+  <div class="s-body end-body">
+    <div class="end-main">
+      <p class="s-eyebrow">Screenshot this</p>
+      <h3 class="s-title s-title-md">Save this for the day.</h3>
+      <ul class="end-card">
+        {% for item in hItems %}<li><span class="s-box" aria-hidden="true"></span><span class="end-item">{{ item | text | smart }}</span></li>{% endfor %}
+      </ul>
+    </div>
+    {% if hSource %}<p class="s-source end-source">Source: {{ hSource | smart }}</p>{% endif %}
+  </div>
+  {{ s.foot("samChuffed" if hSam else false) }}
+  {{ s.sample(p) }}
+</section>
+{%- endif %}

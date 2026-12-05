@@ -1,1 +1,29 @@
-/* single template: Instagram feed slides. */
+/* single template: one-tile posts (hot take, tip, looking after you) on a 1080×1350 tile.
+   The words sit as one block in the middle of the body (between the topic and Sam), which
+   puts them just above the tile's centre; the 4:5 height goes to air around the block, not to
+   bigger type. Sizes come from the shared scale and are tied to the character limits in
+   templates/posts/ (measured on this layout):
+     hot take  .s-title-quote 100px, up to 70 characters (five lines), every word under 15
+               letters; 36 or fewer with no 14-letter word is .s-title-quote-short (128px)
+     tip       .s-title-tile 88px headline up to 50; text up to 120; source up to 50 (one line)
+     realtalk  .s-title-tile 88px headline up to 55; text up to 120
+   Change a size, measure again. */
+
+.slide.fam-single .single-body{gap:0;justify-content:center}
+.slide.fam-single .single-eyebrow{margin-bottom:40px}
+
+/* Hot take: the quote, signed by the wordmark. */
+.slide.fam-single.single-hottake .s-wordmark{font:700 26px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.slide.fam-single.single-hottake .s-wordmark::before{content:"— "}
+
+/* Did you know? and Looking after you: headline, a line under it, and the source. */
+.slide.fam-single .single-text{margin-top:40px}
+.slide.fam-single .single-source{margin-top:40px}
+
+/* Did you know?: text and source on a paper panel, ink on paper-2 (nothing in the palette
+   reaches 4.5:1 on lettuce). The panel hangs 24px into the left margin so its words line up
+   with the headline; that keeps the column 880px wide, enough for 120 characters of text in
+   three lines and "Source: " plus 50 characters on one line (58 mono characters, 863px). */
+.slide.fam-single .single-panel{margin:48px 0 0 -24px;padding:26px 24px 28px}
+.slide.fam-single .single-panel .single-text{margin-top:0;color:var(--ink)}
+.slide.fam-single .single-panel .single-source{margin-top:22px;padding-top:20px;border-top:3px solid var(--paper-3);color:var(--ink-2)}

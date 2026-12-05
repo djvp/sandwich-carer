@@ -1,1 +1,27 @@
-/* howto template: Instagram feed slides. */
+/* howto template: "How not to stuff this up". Instagram feed slides, 1080×1350.
+   Cover (bread) → one slide per step (paper) → the checklist, which is the shared closing
+   slide's design (end.css). Markers stay neutral, ink on paper or bread: colour only ever
+   means topic. */
+
+/* Cover: the website tile, scaled up. The headline block sits in the middle of the space
+   above the map of the carousel, which is anchored to the foot. */
+.slide.fam-howto .howto-cover-main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-bottom:24px}
+.slide.fam-howto .howto-cover-main .s-eyebrow{margin-bottom:-6px}
+.slide.fam-howto .howto-map{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:16px;flex:none}
+.slide.fam-howto .howto-map li{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;box-sizing:border-box;border:6px solid var(--ink);border-radius:18px;font:800 44px/1 var(--display);color:var(--ink);padding-top:5px}
+.slide.fam-howto .howto-map-tick{background:var(--paper-2)}
+.slide.fam-howto .howto-map-tick svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Step: a big numbered box at the top, the step and what to do anchored to the foot. */
+.slide.fam-howto .howto-step-top{display:flex;align-items:stretch;gap:36px;flex:none}
+.slide.fam-howto .howto-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:300px;height:300px;padding-top:22px;box-sizing:border-box;border-radius:56px;background:var(--ink);color:var(--paper);font:800 244px/1 var(--display);font-variant-numeric:tabular-nums}
+.slide.fam-howto .howto-step-side{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px 0 8px}
+.slide.fam-howto .howto-jargon{margin:0;display:flex;flex-direction:column;gap:6px}
+.slide.fam-howto .howto-hear{font:700 24px/1.25 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+.slide.fam-howto .howto-jargon .s-jargon{line-height:1.4}
+.slide.fam-howto .howto-step-words{margin-top:auto;display:flex;flex-direction:column;gap:28px;padding-bottom:12px}
+.slide.fam-howto .howto-step-words .s-text{margin-top:-2px}
+
+/* A long URL with no hyphens breaks rather than running off the slide. */
+.slide.fam-howto .howto-source{overflow-wrap:anywhere}
+.slide.fam-howto.howto-cover .howto-source{flex:none}

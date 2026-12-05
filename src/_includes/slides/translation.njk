@@ -1,8 +1,95 @@
-{# Placeholder until the translation template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{# Translation: "What they said / What it means". One line of jargon, struck out and translated.
+   Expects p, cat, slug, mood and postProblems (see slides.njk).
+     1. Cover (ink, like the website tile): the jargon struck out, the meaning as the headline,
+        a "Jargon removed" stamp and the post's Sam peeking in (.s-peek).
+     2. What this means for you: p.points, 2 to 4 short points (optional).
+     3. What to do next: p.next, one practical action (optional).
+     4. The shared end slide (slides/_end.njk), which shows the source.
+   With neither points nor next the post is a single tile: just the cover, no count, no cue.
+   Character limits are in templates/posts/translation.md, measured with long words
+   (assessment, physiotherapy, "reasonable and necessary"): jargon 95, meaning 75,
+   2 to 4 points of 70, next 60, source 110 (2 lines on the end slide).
+   Missing or wrong data puts a red "Fix this" banner on the slide (s.problems) and a visible
+   "[… missing]" where the words should be, so the export refuses the post:
+   no jargon, no meaning, no source (on the cover), fewer than 2 or more than 4 points, an
+   empty point. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-feed theme-paper" data-slide="feed-1">
-  {{ s.head(cat, 1, 1) }}
-  <div class="s-body"><p class="s-eyebrow">translation template</p><h2 class="s-title-md s-title">{{ p.title }}</h2></div>
-  {{ s.foot(mood.symbol if mood else false) }}
+
+{#- Fields as text, with typewriter quotes made curly. -#}
+{%- set jargon = p.jargon | text | smart -%}
+{%- set meaning = p.meaning | text | smart -%}
+{%- set next = p.next | text | smart -%}
+{%- if p.points is string -%}{%- set points = [p.points] -%}
+{%- else -%}{%- set points = p.points or [] -%}{%- endif -%}
+{%- set hasPoints = (points | length) > 0 -%}
+{%- set extra = (1 if hasPoints else 0) + (1 if next else 0) -%}
+{%- set total = 1 + extra + (1 if extra else 0) -%}
+{%- set nPoints = 2 -%}
+{%- set nNext = 3 if hasPoints else 2 -%}
+
+{%- set coverProblems = postProblems.slice() -%}
+{%- if not jargon -%}{%- set _ = coverProblems.push("No jargon: add the exact words from the source") -%}{%- endif -%}
+{%- if not meaning -%}{%- set _ = coverProblems.push("No meaning: add the plain-English version") -%}{%- endif -%}
+{%- if not (p.source | text) -%}{%- set _ = coverProblems.push("No source: name where this came from, so a reader can check it") -%}{%- endif %}
+<section class="slide slide-feed theme-ink fam-translation tr-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
+  {{ s.head(cat, 1, total) }}
+  <div class="s-body">
+    <div class="tr-said">
+      <p class="s-eyebrow">What they said</p>
+      <p class="s-jargon tr-jargon{{ jargon | hang }}"><span class="s-strike">{{ jargon or "[jargon missing]" }}</span></p>
+    </div>
+    <div class="tr-means">
+      <p class="s-eyebrow tr-label">What it means</p>
+      <h3 class="s-title s-title-md tr-meaning{{ meaning | hang }}">{{ meaning or "[meaning missing]" }}</h3>
+    </div>
+  </div>
+  {{ s.foot(false, "Swipe →" if total > 1 else false) }}
+  <span class="s-stamp tr-stamp" aria-hidden="true">Jargon<br>removed</span>
+  {%- if mood %}
+  <svg class="s-peek" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ mood.symbol }}"/></svg>
+  {%- endif %}
   {{ s.sample(p) }}
 </section>
+
+{%- if hasPoints %}
+{%- set pointProblems = postProblems.slice() -%}
+{%- if p.points is string -%}{%- set _ = pointProblems.push("Points should be a list: one line each, starting with a dash") -%}
+{%- elif (points | length) < 2 -%}{%- set _ = pointProblems.push("Only one point: add another, or delete points") -%}{%- endif -%}
+{%- if (points | length) > 4 -%}{%- set _ = pointProblems.push((points | length) + " points: this slide takes 4 at most") -%}{%- endif -%}
+{%- for point in points -%}
+  {%- if not (point | text) -%}{%- set _ = pointProblems.push("Point " + loop.index + " is empty") -%}{%- endif -%}
+{%- endfor %}
+<section class="slide slide-feed theme-paper3 fam-translation tr-points" data-slide="feed-{{ nPoints }}"{{ s.problems(pointProblems) }}>
+  {{ s.head(cat, nPoints, total) }}
+  <div class="s-body">
+    <p class="s-eyebrow">What this means for you</p>
+    <ul class="tr-list">
+      {%- for point in points %}
+      <li><svg class="tr-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>{{ (point | text | smart) or "[point missing]" }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {{ s.foot(false) }}
+  {{ s.sample(p) }}
+</section>
+{%- endif %}
+
+{%- if next %}
+<section class="slide slide-feed theme-bread fam-translation tr-next" data-slide="feed-{{ nNext }}"{{ s.problems(postProblems) }}>
+  {{ s.head(cat, nNext, total) }}
+  <div class="s-body">
+    <p class="s-eyebrow">What to do next</p>
+    <div class="tr-action">
+      <span class="tr-box" aria-hidden="true"></span>
+      <h3 class="s-title tr-next-text{{ next | hang }}">{{ next }}</h3>
+    </div>
+  </div>
+  {{ s.foot("samTalk" if mood else false) }}
+  {{ s.sample(p) }}
+</section>
+{%- endif %}
+
+{%- if extra %}
+{%- set n = total %}
+{% include "slides/_end.njk" %}
+{%- endif %}

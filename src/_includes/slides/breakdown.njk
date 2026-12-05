@@ -1,8 +1,130 @@
-{# Placeholder until the breakdown template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{# Breakdown: "What they just said", the update carousel. Expects p, cat, slug, mood and
+   postProblems (see slides.njk). Starter file with every field and its limit:
+   templates/posts/breakdown.md.
+   Slides, in order; total = 1 + lights + (1 if means) + (1 if take) + 1:
+     1    cover: eyebrow and issue, title, subtitle, every light as a preview, the post's Sam
+          in the foot beside "Swipe →"
+     2…   one per light: the tag large, the item as the headline, then its detail (if any)
+          under a label set by the level (see `levels` below)
+     …    What this means for you   (means; skipped when empty)
+     …    My take                   (take; skipped when empty)
+     last the shared "save this" slide (slides/_end.njk), which shows the source
+   Sam peeks in (.s-peek) and reacts to each light (useful: chuffed, watch: side-eye, buried:
+   gobsmacked), stays calm on the means and talks on the take. He reacts to the policy, never
+   to a person. `sam: none` on the post leaves him off every slide, the last one included.
+   In means and take, ~~two tildes~~ round a word strike it through (jargon only).
+   Levels are read case-blind ("Useful" works). Missing or wrong data (no title, no lights,
+   an unknown level, a light with no text, no source, an issue that isn't a number) puts a red
+   "Fix this: …" banner on the slide (s.problems), so it can't be exported by mistake; where a
+   blank would pass for design, the slide shows a [… missing] note instead. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-feed theme-paper" data-slide="feed-1">
-  {{ s.head(cat, 1, 1) }}
-  <div class="s-body"><p class="s-eyebrow">breakdown template</p><h2 class="s-title-md s-title">{{ p.title }}</h2></div>
-  {{ s.foot(mood.symbol if mood else false) }}
+{%- set lights = p.lights or [] -%}
+{%- set means = p.means | text -%}
+{%- set take = p.take | text -%}
+{%- set issue = p.issue | text -%}
+{%- set nMeans = 2 + (lights | length) -%}
+{%- set nTake = nMeans + (1 if means else 0) -%}
+{%- set total = nTake + (1 if take else 0) -%}
+{%- set levels = {
+  useful: { label: "Why it matters", sam: "chuffed" },
+  watch: { label: "What to keep an eye on", sam: "side-eye" },
+  buried: { label: "Why it should’ve been up front", sam: "gobsmacked" }
+} -%}
+{%- set strike = r/~~(.+?)~~/g -%}
+
+{#- Problems. Lists are copies of postProblems, filled with push so they survive the loops. -#}
+{%- set coverProblems = postProblems.slice() -%}
+{%- if not (p.title | text) -%}{%- set _ = coverProblems.push("No title") -%}{%- endif -%}
+{%- if not (lights | length) -%}{%- set _ = coverProblems.push("No lights: add at least one") -%}{%- endif -%}
+{%- if (lights | length) > 3 -%}{%- set _ = coverProblems.push("More than three lights: the cover fits three") -%}{%- endif -%}
+{%- for l in lights -%}
+  {%- set key = l.level | text | lower -%}
+  {%- if not levels[key] -%}{%- set _ = coverProblems.push("Light " + loop.index + ": " + (("unknown level '" + (l.level | text) + "'") if (l.level | text) else "no level") + ", use useful, watch or buried") -%}{%- endif -%}
+  {%- if not (l.text | text) -%}{%- set _ = coverProblems.push("Light " + loop.index + " has no text") -%}{%- endif -%}
+{%- endfor -%}
+{%- if not (p.source | text) -%}{%- set _ = coverProblems.push("No source: name what you broke down and its date") -%}{%- endif -%}
+{%- if issue and not r/^\d+$/.test(issue) -%}{%- set _ = coverProblems.push("Issue '" + issue + "': digits only") -%}{%- endif %}
+
+<section class="slide slide-feed theme-paper fam-breakdown bd-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
+  {{ s.head(cat, 1, total) }}
+  <div class="s-body">
+    <div class="bd-mast">
+      <p class="s-eyebrow">What they just said{% if issue %} <span class="bd-issue">· Nº{{ issue | smart }}</span>{% endif %}</p>
+      <h3 class="s-title{{ p.title | text | smart | hang }}">{{ (p.title | text | smart) or "[title missing]" }}</h3>
+      {% if p.subtitle | text %}<p class="s-text bd-subtitle">{{ p.subtitle | text | smart }}</p>{% endif %}
+    </div>
+    <ul class="bd-preview">
+      {%- for l in lights %}{% set key = l.level | text | lower %}
+      <li><span class="s-light {{ ('s-light-' + key) if levels[key] else 'bd-unknown' }}">{{ (key if levels[key] else "?") | upper }}</span><p>{{ (l.text | text | smart) or "[light text missing]" }}</p></li>
+      {%- else %}
+      <li><span class="s-light bd-unknown">?</span><p>[lights missing]</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {{ s.foot(mood.symbol if mood else false, "Swipe →") }}
   {{ s.sample(p) }}
 </section>
+
+{% for l in lights %}
+{%- set key = l.level | text | lower -%}
+{%- set lv = levels[key] -%}
+{%- set item = l.text | text | smart -%}
+{%- set detail = l.detail | text | smart -%}
+{%- set problems = postProblems.slice() -%}
+{%- if not lv -%}{%- set _ = problems.push((("Unknown level '" + (l.level | text) + "'") if (l.level | text) else "No level") + ": use useful, watch or buried") -%}{%- endif -%}
+{%- if not item -%}{%- set _ = problems.push("This light has no text") -%}{%- endif %}
+<section class="slide slide-feed theme-paper fam-breakdown bd-light bd-{{ key if lv else 'unknown' }}" data-slide="feed-{{ loop.index + 1 }}"{{ s.problems(problems) }}>
+  {{ s.head(cat, loop.index + 1, total) }}
+  <div class="s-body">
+    <div class="bd-signal">
+      <span class="s-light {{ ('s-light-' + key) if lv else 'bd-unknown' }} bd-tag">{{ (key if lv else "?") | upper }}</span>
+      <span class="bd-lamps" aria-hidden="true"><i class="bd-l-useful"></i><i class="bd-l-watch"></i><i class="bd-l-buried"></i></span>
+    </div>
+    <div class="bd-copy">
+      <h3 class="s-title s-title-md bd-item{{ item | hang }}">{{ item or "[light text missing]" }}</h3>
+      {% if detail %}
+      <div class="bd-detail">
+        {% if lv %}<p class="s-eyebrow">{{ lv.label }}</p>{% endif %}
+        <p class="s-text">{{ detail }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {{ s.foot(false) }}
+  {% if mood and lv %}<svg class="s-peek" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ s.sym(samMoods.moods, lv.sam) }}"/></svg>{% endif %}
+  {{ s.sample(p) }}
+</section>
+{% endfor %}
+
+{% if means %}
+<section class="slide slide-feed theme-ink fam-breakdown bd-means" data-slide="feed-{{ nMeans }}"{{ s.problems(postProblems) }}>
+  {{ s.head(cat, nMeans, total) }}
+  <div class="s-body">
+    <div class="bd-block">
+      <p class="s-eyebrow">What this means for you</p>
+      <h3 class="s-title s-title-md{{ means | smart | hang }}">{{ means | smart | escape | replace(strike, '<span class="s-strike">$1</span>') | safe }}</h3>
+    </div>
+  </div>
+  {{ s.foot(false) }}
+  {% if mood %}<svg class="s-peek" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ s.sym(samMoods.moods, 'calm') }}"/></svg>{% endif %}
+  {{ s.sample(p) }}
+</section>
+{% endif %}
+
+{% if take %}
+<section class="slide slide-feed theme-tomato fam-breakdown bd-take" data-slide="feed-{{ nTake }}"{{ s.problems(postProblems) }}>
+  {{ s.head(cat, nTake, total) }}
+  <div class="s-body">
+    <div class="bd-block">
+      <p class="s-eyebrow">My take</p>
+      <h3 class="s-title{{ take | smart | hang }}">{{ take | smart | escape | replace(strike, '<span class="s-strike">$1</span>') | safe }}</h3>
+    </div>
+  </div>
+  {{ s.foot(false) }}
+  {% if mood %}<svg class="s-peek" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ s.sym(samMoods.moods, 'talking') }}"/></svg>{% endif %}
+  {{ s.sample(p) }}
+</section>
+{% endif %}
+
+{%- set n = total -%}
+{% include "slides/_end.njk" %}

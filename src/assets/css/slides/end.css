@@ -1,0 +1,18 @@
+/* The closing slides, one design: the shared "save this" slide (slides/_end.njk), which ends
+   the breakdown and translation carousels, and howto's checklist (slides/howto.njk, which
+   adds fam-end to that slide). Paper-3, an eyebrow, a 76px title, ticked lines (.s-box) on a
+   paper card with an ink border, the source at the foot, Sam chuffed in the foot if the post
+   has a Sam. The block sits a little above the middle of the space over the source. */
+.slide.fam-end .end-body{gap:28px}
+.slide.fam-end .end-main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.slide.fam-end .end-main .s-title{margin:18px 0 48px}
+.slide.fam-end .end-card{list-style:none;margin:0;padding:38px 40px;display:grid;gap:24px;background:var(--paper-2);border:6px solid var(--ink);border-radius:30px}
+.slide.fam-end .end-card li{display:flex;align-items:flex-start;gap:26px;font:400 42px/1.3 var(--body);color:var(--ink)}
+.slide.fam-end .end-card .s-box{margin-top:6px}
+.slide.fam-end .end-item{min-width:0}
+/* The save slide's bookmark (Instagram's save mark), so two short lines don't float in an
+   empty slide. */
+.slide.fam-end .end-mark{display:block;flex:none;width:148px;height:185px;margin:0 0 56px -4px;overflow:visible}
+.slide.fam-end .end-mark path{fill:var(--ink);stroke:var(--ink);stroke-width:8;stroke-linejoin:round}
+/* A long URL with no hyphens breaks rather than running off the slide. */
+.slide.fam-end .end-source{flex:none;overflow-wrap:anywhere}

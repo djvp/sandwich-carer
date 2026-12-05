@@ -1,1 +1,37 @@
-/* breakdown template: Instagram feed slides. */
+/* breakdown template: Instagram feed slides ("What they just said", the update carousel).
+   Every rule is scoped to .slide.fam-breakdown. Slides: .bd-cover, .bd-light (one per light,
+   with .bd-useful / .bd-watch / .bd-buried), .bd-means, .bd-take; the last slide is _end.njk.
+   The foot, the swipe cue, Sam's sizes, the strike, the chips and the problem banner are shared
+   (base.css). */
+
+/* ---------- Cover: the website tile, scaled up ---------- */
+/* The masthead sits at the top; the light previews stand on the foot, under a rule. */
+.slide.fam-breakdown.bd-cover .s-body{gap:0}
+.slide.fam-breakdown .bd-mast{display:flex;flex-direction:column;gap:14px}
+.slide.fam-breakdown .bd-issue{color:var(--fg)}
+.slide.fam-breakdown .bd-subtitle{margin-top:4px}
+.slide.fam-breakdown .bd-preview{list-style:none;margin:auto 0 0;padding:44px 0 8px;border-top:4px solid var(--fg);display:grid;gap:34px}
+.slide.fam-breakdown .bd-preview li{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:26px;align-items:start}
+.slide.fam-breakdown .bd-preview .s-light{justify-self:stretch}
+.slide.fam-breakdown .bd-preview p{margin:0;font:400 38px/1.25 var(--body);color:var(--fg);text-wrap:pretty}
+
+/* A level the template doesn't know: an outlined "?" (the slide also carries a Fix this banner). */
+.slide.fam-breakdown .bd-unknown{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 4px var(--fg)}
+
+/* ---------- One slide per light ---------- */
+/* The signal at the top, the item and its detail in the space below, a little above centre so
+   the peeking Sam has the corner to himself. */
+.slide.fam-breakdown.bd-light .s-body{gap:0}
+.slide.fam-breakdown .bd-signal{display:flex;align-items:center;gap:26px}
+.slide.fam-breakdown .bd-tag{font-size:40px;letter-spacing:.12em;padding:20px 32px;border-radius:12px}
+.slide.fam-breakdown .bd-lamps{display:inline-flex;align-items:center;gap:14px;padding:15px 18px;border-radius:99px;background:var(--ink)}
+.slide.fam-breakdown .bd-lamps i{display:block;width:36px;height:36px;border-radius:50%;background:var(--ink-2)}
+.slide.fam-breakdown.bd-useful .bd-l-useful{background:var(--useful)}
+.slide.fam-breakdown.bd-watch .bd-l-watch{background:var(--watch)}
+.slide.fam-breakdown.bd-buried .bd-l-buried{background:var(--buried)}
+.slide.fam-breakdown .bd-copy{margin-block:auto;padding:56px 0 96px}
+.slide.fam-breakdown .bd-detail{margin-top:44px;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- What this means for you, My take ---------- */
+/* One statement, a little above centre. */
+.slide.fam-breakdown .bd-block{margin-block:auto;padding-bottom:72px;display:flex;flex-direction:column;gap:26px}

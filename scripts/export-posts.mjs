@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Export posts as Instagram-ready images: one PNG per feed slide (1080×1080), one story
+// Export posts as Instagram-ready images: one PNG per feed slide (1080×1350), one story
 // frame (1080×1920) and the caption, for each post in src/posts/.
 //
 //   npm run export                       every post
@@ -7,10 +7,12 @@
 //
 // Options: --out <dir> (default exports/), --site <dir> (use an already-built site
 // instead of building one). Needs Google Chrome, Chromium, Edge or Brave installed;
-// set CHROME_PATH to point at another one. Exits non-zero if any slide has too much text.
+// set CHROME_PATH to point at another one. Exits non-zero, naming the slide, if any slide
+// has too much text or a post isn't finished (missing data, or an unfilled [placeholder]
+// in a real post's slides or caption).
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, relative, resolve, sep } from 'node:path';
 import puppeteer from 'puppeteer-core';
 
@@ -83,6 +85,9 @@ const browser = await puppeteer.launch({ executablePath, headless: true, args: [
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
 
+// feed-1 → feed-01, so the files sort in carousel order.
+const fileName = (id) => id.replace(/^feed-(\d)$/, 'feed-0$1');
+
 let problems = 0;
 try {
   for (const post of chosen) {
@@ -90,27 +95,44 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => window.studioCheck && window.studioCheck());
 
-    const dir = join(outDir, `${post.date}-${post.slug}`);
+    const dir = join(outDir, post.slug);
     mkdirSync(dir, { recursive: true });
+    // Clear the last export of this post, so a slide that's gone doesn't linger.
+    for (const f of readdirSync(dir)) if (/^(feed-\d+|story)\.png$|^caption\.txt$/.test(f)) rmSync(join(dir, f));
     const names = [];
     for (const el of await page.$$('[data-slide]')) {
       const id = await el.evaluate((e) => e.dataset.slide);
-      const name = id.replace(/^feed-(\d)$/, 'feed-0$1');
+      const name = fileName(id);
       await el.screenshot({ path: join(dir, `${name}.png`) });
       names.push(name);
     }
     if (post.caption) writeFileSync(join(dir, 'caption.txt'), `${post.caption.trim()}\n`);
 
-    const over = await page.$$eval('[data-slide][data-overflow]', (els) => els.map((e) => e.dataset.slide));
+    const over = (await page.$$eval('[data-slide][data-overflow]', (els) => els.map((e) => e.dataset.slide))).map(fileName);
+    const bad = await page.$$eval('[data-slide][data-problem]', (els) => els.map((e) => [e.dataset.slide, e.dataset.problem]));
     const shown = dir.startsWith(process.cwd() + sep) ? relative(process.cwd(), dir) : dir;
     console.log(`${shown}/  ${names.join(', ')}${post.caption ? ', caption.txt' : ''}${post.sample ? '  (sample: marked, not for posting)' : ''}`);
+    let stop = false;
     if (over.length) {
-      problems += 1;
+      stop = true;
       console.warn(`  Too much text on ${over.join(', ')}. Shorten it in the post's file and export again.`);
     }
+    for (const [slide, problem] of bad) {
+      stop = true;
+      console.warn(`  Fix this on ${fileName(slide)}: ${problem}`);
+    }
+    if (!post.sample && /\[[^\]\n]{1,80}\]/.test(post.caption || '')) {
+      stop = true;
+      console.warn('  The caption still has [brackets] to fill in.');
+    }
+    if (!post.sample && !(post.caption || '').trim()) console.warn('  No caption yet: add one to the post\'s file (caption:).');
+    // Longer than its starter's limit: it fits (or it'd be red), but may look crowded.
+    for (const w of post.warnings || []) console.warn(`  Check it doesn't look crowded: ${w}`);
+    if (stop) problems += 1;
   }
 } finally {
   await browser.close();
   server.close();
 }
+if (problems) console.warn(`\n${problems} post${problems > 1 ? 's' : ''} not ready: see above. The images are saved anyway, with the problem marked in red.`);
 process.exit(problems ? 1 : 0);

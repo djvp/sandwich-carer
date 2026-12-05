@@ -1,8 +1,60 @@
-{# Placeholder until the single template is built. Expects p, cat, slug, mood (see slides.njk). #}
+{# Single tiles: one feed slide per post (1080×1350), no count, no swiping: the tile is the post.
+   Expects p, cat, slug, mood and postProblems (see slides.njk).
+   hottake   p.quote                       tomato, Sam talking unless the post picks another
+   tip       p.headline, p.text, p.source  lettuce, Sam calm unless the post picks another; text
+             (source optional)             and source on a paper panel (paper on lettuce is 3.69:1)
+   realtalk  p.headline, p.text            paper-3, Sam over it unless the post picks another
+   `sam: none` leaves Sam off. The words sit in the middle of the slide. Character limits,
+   measured on this layout and on the story frame, are in templates/posts/<type>.md; studio.js
+   flags a slide whose words don't fit.
+   A missing quote or headline (the title is never used in its place: it's the studio's name
+   for the post) shows as "[quote missing]" or "[headline missing]" on the tile and is flagged ("Fix this: …"), so one broken post never stops the site building. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-feed theme-paper" data-slide="feed-1">
+
+{%- set problems = postProblems.slice() -%}
+{%- set themes = { hottake: "theme-tomato", tip: "theme-lettuce", realtalk: "theme-paper3" } -%}
+{%- if p.type == "hottake" -%}
+  {%- set q = p.quote | text -%}
+  {%- if not q %}{% set _ = problems.push("No quote: add the take as quote") %}{% set q = "[quote missing]" %}{% endif -%}
+  {#- 36 characters or fewer is a short take, set bigger, unless a word is too long for a
+      line at that size (14 or more letters, e.g. "accountability"). -#}
+  {%- set short = (q | length) <= 36 and not q.match(r/\S{14,}/) -%}
+{%- else -%}
+  {%- set h = p.headline | text -%}
+  {%- if not h %}{% set _ = problems.push("No headline: add the big line as headline") %}{% set h = "[headline missing]" %}{% endif -%}
+  {%- set t = p.text | text -%}
+  {%- set src = p.source | text -%}
+  {%- if p.type == "tip" and not src %}{% set _ = problems.push("No source: name where this came from, so a reader can check it") %}{% endif -%}
+{%- endif -%}
+<section class="slide slide-feed {{ themes[p.type] or 'theme-paper' }} fam-single single-{{ p.type }}" data-slide="feed-1"{{ s.problems(problems) }}>
   {{ s.head(cat, 1, 1) }}
-  <div class="s-body"><p class="s-eyebrow">single template</p><h2 class="s-title-md s-title">{{ p.title }}</h2></div>
+  <div class="s-body single-body">
+    {%- if postTypes[p.type] %}
+    <p class="s-eyebrow single-eyebrow">{{ postTypes[p.type] }}</p>
+    {%- endif %}
+    {%- if p.type == "hottake" %}
+    <blockquote class="s-title {{ 's-title-quote-short' if short else 's-title-quote' }} single-quote{{ q | hang }}">{{ q | smart }}</blockquote>
+    {%- else %}
+    <h3 class="s-title s-title-tile single-headline{{ h | hang }}">{{ h | smart }}</h3>
+    {%- if p.type == "tip" and (t or src) %}
+    <div class="s-panel single-panel">
+      {%- if t %}
+      <p class="s-text single-text{{ t | hang }}">{{ t | smart }}</p>
+      {%- endif %}
+      {%- if src %}
+      <p class="s-source single-source">Source: {{ src | smart }}</p>
+      {%- endif %}
+    </div>
+    {%- else %}
+    {%- if t %}
+    <p class="s-text single-text{{ t | hang }}">{{ t | smart }}</p>
+    {%- endif %}
+    {%- if src %}
+    <p class="s-source single-source">Source: {{ src | smart }}</p>
+    {%- endif %}
+    {%- endif %}
+    {%- endif %}
+  </div>
   {{ s.foot(mood.symbol if mood else false) }}
   {{ s.sample(p) }}
 </section>

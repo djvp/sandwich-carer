@@ -1,1 +1,35 @@
-/* translation template: Instagram feed slides. */
+/* translation template: Instagram feed slides (1080×1350). Every rule is scoped to
+   .slide.fam-translation. Slides: .tr-cover, .tr-points, .tr-next; the last slide is _end.njk.
+   Character limits that fit this layout are in templates/posts/translation.md. */
+
+/* ---------- 1. Cover: what they said / what it means ---------- */
+/* At 4:5 the jargon stays up by the stamp and the meaning drops into the lower half: the free
+   space splits 2:1 above and below it (the said block grows, a spacer follows the meaning),
+   so a short post doesn't leave a hole and a long one still keeps 56px between the two and
+   clears the peeking Sam. */
+.slide.fam-translation.tr-cover .s-body{gap:0}
+.slide.fam-translation.tr-cover .s-body::after{content:"";flex:1 0 24px}
+.slide.fam-translation .tr-said,.slide.fam-translation .tr-means{display:flex;flex-direction:column;gap:12px}
+.slide.fam-translation .tr-said{flex:2 0 auto;padding-bottom:56px}
+.slide.fam-translation .tr-jargon{text-wrap:pretty}
+.slide.fam-translation .tr-label{color:var(--bread)}
+/* The stamp sits in the free band between the topic and the count, so it never covers the
+   jargon or costs it a line. */
+.slide.fam-translation .tr-stamp{top:96px;right:160px;z-index:2;transform:rotate(-7deg)}
+/* With Sam peeking in (.s-peek), the swipe cue moves left, clear of him. */
+.slide.fam-translation.tr-cover:has(.s-peek) .s-note{margin-right:210px}
+
+/* ---------- 2. What this means for you: a ruled list ---------- */
+.slide.fam-translation.tr-points .s-body{gap:24px;justify-content:center}
+.slide.fam-translation .tr-list{list-style:none;margin:0;padding:0;border-top:4px solid var(--fg)}
+.slide.fam-translation .tr-list li{position:relative;padding:22px 0 24px 66px;border-bottom:2px solid var(--ink-4);font:400 42px/1.3 var(--body);color:var(--fg);text-wrap:pretty}
+.slide.fam-translation .tr-list li:last-child{border-bottom:4px solid var(--fg)}
+.slide.fam-translation .tr-arrow{position:absolute;left:-4px;top:29px;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 3. What to do next: one action, with a box to tick ---------- */
+.slide.fam-translation.tr-next .s-body{justify-content:center}
+.slide.fam-translation .tr-action{display:flex;align-items:flex-start;gap:32px}
+.slide.fam-translation .tr-box{flex:none;width:80px;height:80px;margin-top:10px;border-radius:18px;border:6px solid var(--fg);box-sizing:border-box}
+/* A next step that opens with a quote mark hangs it between the box and the words: the gap
+   widens so the mark clears the box and the words still line up. */
+.slide.fam-translation .tr-action:has(.s-hang),.slide.fam-translation .tr-action:has(.s-hang-1){gap:52px}

@@ -1,13 +1,26 @@
 {# Shared pieces for every Instagram slide. Import with:
    {% import "slides/_macros.njk" as s %}
-   Every slide is a <section class="slide slide-feed theme-…" data-slide="feed-N"> (or
-   class "slide slide-story" with data-slide="story") holding, in order:
+   Every slide is a <section class="slide slide-feed theme-… fam-…" data-slide="feed-N"{{ s.problems(list) }}>
+   (or class "slide slide-story" with data-slide="story") holding, in order:
    {{ s.head(cat, n, total) }}, <div class="s-body">…</div>, {{ s.foot(symbol, note) }},
-   {{ s.sample(p) }}. #}
+   {{ s.sample(p) }}. Slide headlines are <h3>.
+
+   Text from a post goes through three filters (eleventy.config.js):
+     p.headline | text          the field as trimmed text: "" when it's missing, so `if` works
+     p.headline | text | smart  typewriter quotes made real: "co-design" → “co-design”, you're → you’re
+     p.headline | hang          " s-hang" (or " s-hang-1") when it opens with a quote mark: add it
+                                to the element's class so the mark hangs in the margin
+   Autoescaping still applies. To add markup (e.g. ~~strike~~), escape after smart:
+     p.take | text | smart | escape | replace(r/~~(.+?)~~/g, '<span class="s-strike">$1</span>') | safe
+
+   Problems: when a post's data is missing or wrong, push a message onto a list and put
+   {{ s.problems(list) }} in the slide's <section> tag. The slide gets a red "Fix this: …"
+   banner and the export refuses the post. slides.njk starts every post with `postProblems`
+   (unknown category or type); copy it per slide with postProblems.slice(). #}
 
 {% macro head(cat, n, total) -%}
 <header class="s-head">
-  <span class="s-topic"><span class="s-dot" style="background:{{ cat.color }}"></span>{{ cat.label }}</span>
+  <span class="s-topic"><span class="s-dot" style="background:{{ cat.color if cat else 'transparent' }}"></span>{{ cat.label if cat else "No topic" }}</span>
   {% if total and total > 1 %}<span class="s-count">{{ n }}/{{ total }}</span>{% endif %}
 </header>
 {%- endmacro %}
@@ -25,5 +38,10 @@
 {% if p.sample %}<span class="s-sample" aria-hidden="true">Sample · not for posting</span>{% endif %}
 {%- endmacro %}
 
-{# The Sam symbol for a mood key ("chuffed"), or false. #}
+{# The Sam symbol for a mood key ("chuffed"), or "". #}
 {% macro sym(moods, key) -%}{{ moods[key].symbol if moods[key] else "" }}{%- endmacro %}
+
+{# ` data-problem="…"` for a <section> tag, or nothing when the list is empty. #}
+{% macro problems(list) -%}
+{% if list and list.length %} data-problem="{{ list | join(' · ') }}"{% endif %}
+{%- endmacro %}
