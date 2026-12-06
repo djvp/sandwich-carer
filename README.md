@@ -2,7 +2,9 @@
 
 Eleventy static site: one landing page, plus All posts (`/posts/`) and All tools (`/tools/`) pages, and
 Sam's moods (`/sam/`, not linked from the menu). No backend.
-Deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`).
+Deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`), and again every
+morning (`.github/workflows/daily.yml` starts the deploy), so posts saved ahead appear on their day.
+GitHub switches scheduled workflows off after 60 days without a commit; re-enable it under Actions.
 
 Live demo: https://djvp.github.io/sandwich-carer/
 
@@ -18,7 +20,16 @@ npm run build      # writes _site/
 ## Add a post
 
 One file per post in `src/posts/`, named `YYYY-MM-DD-short-name.md`. The landing page shows the
-four newest; `/posts/` lists them all, filterable by topic. Front matter only, no body.
+four newest; `/posts/` lists them all, filterable by topic. Front matter only, no body. A post
+shows on the site from its date (Sydney time): the site rebuilds every morning, so a post saved
+ahead appears on its day. The post studio shows every post straight away.
+
+**The owner's way, in Claude chat:** a Claude Project with Claude's instructions
+(`/studio/claude-instructions.md` on the live site, linked from `/studio/`) writes the post file
+from a source and walks them through saving it on GitHub (Add file in `src/posts/`). The website
+then makes the images (below). The instructions are built from `src/studio/claude-instructions.njk`
+plus the starters in `templates/posts/`, so they always match the site; keep the rules in that
+file in step with `CLAUDE.md`.
 
 The easy way: copy the starter for its type from `templates/posts/` (one per type, every field
 explained, with its character limit). The bare minimum looks like this:
@@ -66,7 +77,13 @@ npm run export                    # every post
 npm run export -- plan-review     # only posts whose file name contains "plan-review"
 ```
 
-The images land in `exports/<file name>/` (`feed-01.png`, `feed-02.png`, … and `story.png`) next to
+**On the live site they're made for you.** After every deploy, GitHub Actions runs the export for
+every post dated in the last 14 days or later (and the samples): `--recent 14 --zip`. Each post's
+page in the studio (`/studio/<file name>/`) then has a Download box: a zip of everything, each
+image, the caption, and on phones a button that saves the images to Photos or shares them to
+Instagram. A post with anything red gets no images until it's fixed.
+
+Locally, the images land in `exports/<file name>/` (`feed-01.png`, `feed-02.png`, … and `story.png`) next to
 the post's `caption.txt`. Upload the feed slides in order and paste the caption; share `story.png`
 to your Story and add the link sticker in its empty lower third. The export needs Google Chrome
 (or Chromium, Edge or Brave; set `CHROME_PATH` to use another). It saves the images either way, but
@@ -84,9 +101,13 @@ A field longer than its limit gets an amber note in the studio and a line in the
 
 Everything that isn't built yet is a facade: the click shows a "Preview" note instead of a dead link.
 
-- `src/_data/site.json` → `links.shop`, `links.facebook`, `links.instagram`, `contact` (the email for
-  buyers' questions). `links.tiktok` adds TikTok to the header and footer once it's filled in.
+- `src/_data/site.json` → `links.shop`, `links.facebook`, `links.instagram`, `links.tiktok`,
+  `contact` (the email for buyers' questions). Facebook, Instagram and TikTok show as logos in the
+  header and footer (`src/_data/socials.json`); each one is a preview note until its link is set.
+  A post's "View post" goes to its `url`, else the Instagram page, else the Facebook page.
   Set `"preview": false` to remove the PREVIEW pill in the nav.
+- `url` and `repo` in `site.json` go into Claude's instructions (the studio and GitHub links). On a
+  custom domain, change `url` there and `PATH_PREFIX` in `.github/workflows/deploy.yml` (to `/`).
 - `src/_data/tools.json` → per-tool store `url` (overrides the store link); `type` is `guide`,
   `checklist`, `template` or `script`. Set `samplePrice: false` once prices are real.
   `featured: true` shows a tool on the home page (keep three); every tool is on `/tools/`.
@@ -106,7 +127,8 @@ Everything that isn't built yet is a facade: the click shows a "Preview" note in
 - `src/_includes/slides/` — the Instagram templates: one file per family (`breakdown`, `translation`,
   `howto`, `single` for hot takes, tips and Looking after you, `story`), plus shared `_macros.njk`
   and `_end.njk`; styles in `src/assets/css/slides/`
-- `src/studio/` — the Post studio pages; `scripts/export-posts.mjs` — `npm run export`
+- `src/studio/` — the Post studio pages, the post list the export reads (`manifest.njk`) and Claude's
+  instructions (`claude-instructions.njk`); `scripts/export-posts.mjs` — `npm run export`
 - `templates/posts/` — blank starter posts, one per type
 
 Design source: `Main.dc.html` (core design canvas). Sam's geometry is the v1 core design.

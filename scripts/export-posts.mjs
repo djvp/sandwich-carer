@@ -10,6 +10,14 @@
 // set CHROME_PATH to point at another one. Exits non-zero, naming the slide, if any slide
 // has too much text or a post isn't finished (missing data, or an unfilled [placeholder]
 // in a real post's slides or caption).
+//
+// The website runs it after every build (.github/workflows/deploy.yml) with two more options:
+//   --recent <days>   only posts dated in the last <days> days (Sydney time) or later, and samples
+//   --zip             also put each post's images and caption in <file name>.zip; a post with
+//                     something to fix gets no images at all, so nobody posts a red one. Those
+//                     posts are reported, but the exit code is 0: non-zero means the export
+//                     itself broke (no Chrome, the fonts didn't load, a page timed out).
+// A site built for a sub-path (PATH_PREFIX=/sandwich-carer/) is served as it would be online.
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -24,9 +32,21 @@ const option = (name) => {
   args.splice(i, 2);
   return value;
 };
+const flag = (name) => {
+  const i = args.indexOf(name);
+  if (i === -1) return false;
+  args.splice(i, 1);
+  return true;
+};
 const siteArg = option('--site');
 const outDir = resolve(option('--out') || 'exports');
+const recent = option('--recent');
+const zip = flag('--zip');
 const filters = args.filter((a) => !a.startsWith('--'));
+if (recent !== null && !/^\d+$/.test(recent)) {
+  console.error('--recent needs a number of days, e.g. --recent 14');
+  process.exit(1);
+}
 
 const root = resolve(siteArg || '_site');
 if (!siteArg) {
@@ -41,19 +61,34 @@ if (!existsSync(manifestFile)) {
   process.exit(1);
 }
 const manifest = JSON.parse(readFileSync(manifestFile, 'utf8'));
-const chosen = filters.length ? manifest.filter((m) => filters.some((f) => m.slug.includes(f))) : manifest;
+let chosen = filters.length ? manifest.filter((m) => filters.some((f) => m.slug.includes(f))) : manifest;
 if (!chosen.length) {
   console.error(`No post matches "${filters.join(' ')}". Posts: ${manifest.map((m) => m.slug).join(', ')}`);
   process.exit(1);
 }
+if (recent !== null) {
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney' }).format(new Date());
+  const from = new Date(`${today}T00:00:00Z`);
+  from.setUTCDate(from.getUTCDate() - Number(recent));
+  const fromDay = from.toISOString().slice(0, 10);
+  chosen = chosen.filter((m) => m.sample || m.date >= fromDay);
+  if (!chosen.length) {
+    console.log(`No posts dated ${fromDay} or later: no images to make.`);
+    process.exit(0);
+  }
+}
 
-// Serve the built site locally so fonts, styles and Sam load exactly as they do online.
+// Serve the built site locally so fonts, styles and Sam load exactly as they do online. A site
+// built for a sub-path asks for /sandwich-carer/assets/…, which is served from the site's root.
+const prefix = `/${(process.env.PATH_PREFIX || '').replace(/^\/+|\/+$/g, '')}/`.replace('//', '/');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2',
 };
 const server = createServer((req, res) => {
-  let file = join(root, decodeURIComponent(new URL(req.url, 'http://local').pathname));
+  let path = decodeURIComponent(new URL(req.url, 'http://local').pathname);
+  if (prefix !== '/' && `${path}/`.startsWith(prefix)) path = path.slice(prefix.length - 1) || '/';
+  let file = join(root, path);
   if (file !== root && !file.startsWith(root + sep)) { res.writeHead(403).end(); return; }
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { res.writeHead(404).end('Not found'); return; }
@@ -81,7 +116,9 @@ if (!executablePath) {
   process.exit(1);
 }
 
-const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--hide-scrollbars'] });
+// GitHub's machines (CI is set there) don't let Chrome use its sandbox. The pages are our own.
+const launchArgs = ['--hide-scrollbars', ...(process.env.CI ? ['--no-sandbox'] : [])];
+const browser = await puppeteer.launch({ executablePath, headless: true, args: launchArgs });
 const page = await browser.newPage();
 await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
 
@@ -93,6 +130,15 @@ try {
   for (const post of chosen) {
     await page.goto(`${base}/studio/${post.slug}/?export=1`, { waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready);
+    // Without the brand fonts every image would be wrong: stop rather than make them.
+    const fontsMissing = await page.evaluate(() => {
+      const faces = [...document.fonts];
+      return ['Baloo 2', 'Atkinson Hyperlegible', 'IBM Plex Mono'].filter((family) => {
+        const mine = faces.filter((f) => f.family.replace(/["']/g, '') === family);
+        return !mine.length || mine.some((f) => f.status === 'error');
+      });
+    });
+    if (fontsMissing.length) throw new Error(`The fonts didn't load (${fontsMissing.join(', ')}), so no images were made.`);
     await page.evaluate(() => window.studioCheck && window.studioCheck());
 
     const dir = join(outDir, post.slug);
@@ -128,11 +174,29 @@ try {
     if (!post.sample && !(post.caption || '').trim()) console.warn('  No caption yet: add one to the post\'s file (caption:).');
     // Longer than its starter's limit: it fits (or it'd be red), but may look crowded.
     for (const w of post.warnings || []) console.warn(`  Check it doesn't look crowded: ${w}`);
+    if (zip) {
+      const zipFile = join(dir, `${post.slug}.zip`);
+      const files = [...names.map((n) => `${n}.png`), ...(post.caption ? ['caption.txt'] : [])];
+      rmSync(zipFile, { force: true });
+      if (stop) {
+        // Not ready: no images at all, so nobody posts one with a red mark on it.
+        for (const f of files) rmSync(join(dir, f), { force: true });
+      } else {
+        const made = spawnSync('zip', ['-q', '-j', zipFile, ...files.map((f) => join(dir, f))], { stdio: 'inherit' });
+        if (made.status !== 0) {
+          stop = true;
+          console.warn(`  Couldn't make ${post.slug}.zip (is zip installed?).`);
+        }
+      }
+    }
     if (stop) problems += 1;
   }
 } finally {
   await browser.close();
   server.close();
 }
-if (problems) console.warn(`\n${problems} post${problems > 1 ? 's' : ''} not ready: see above. The images are saved anyway, with the problem marked in red.`);
-process.exit(problems ? 1 : 0);
+if (problems) {
+  const kept = zip ? 'Their images were left out.' : 'The images are saved anyway, with the problem marked in red.';
+  console.warn(`\n${problems} post${problems > 1 ? 's' : ''} not ready: see above. ${kept}`);
+}
+process.exit(problems && !zip ? 1 : 0);

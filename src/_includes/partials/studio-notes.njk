@@ -1,6 +1,6 @@
 {#- Under a post in the studio (expects post and studioKey): fields longer than their character
     limit, as a warning (it may still fit, but it was measured to look right at the limit, not
-    past it), then the caption with a copy button and the export command. What needs fixing
+    past it), then the caption with a copy button. What needs fixing
     is shown by studio.js in the post's .studio-status. -#}
 {%- set overs = post.data | overLimits(charLimits) %}
 {%- if overs | length %}
@@ -9,9 +9,8 @@
 <div class="studio-caption">
   {%- if post.data.caption | text %}
   <pre>{{ post.data.caption | text }}</pre>
-  <div class="studio-actions"><button type="button" class="btn btn-primary" data-copy>Copy caption</button><code>npm run export -- {{ studioKey }}</code></div>
+  <div class="studio-actions"><button type="button" class="btn btn-primary" data-copy>Copy caption</button></div>
   {%- else %}
   <p class="studio-nocap">No caption yet: add one to the post's file (<code>caption:</code>).</p>
-  <div class="studio-actions"><code>npm run export -- {{ studioKey }}</code></div>
   {%- endif %}
 </div>

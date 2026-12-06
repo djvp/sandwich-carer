@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Also started every morning by daily.yml, so a post saved ahead appears on its day.
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      images: ${{ steps.images.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,10 +27,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The site lives at https://<user>.github.io/<repo>/. On a custom domain, make this "/" (and
+      # change url in src/_data/site.json).
+      - run: echo "PATH_PREFIX=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
       - run: npx @11ty/eleventy
-        env:
-          # Project site lives at https://<user>.github.io/<repo>/
-          PATH_PREFIX: /${{ github.event.repository.name }}/
+      # The Instagram images and caption of every post dated in the last 14 days or later, to
+      # download from its page in the post studio (/studio/<file name>/). A post with something
+      # to fix gets none (its studio page says why). If the export itself breaks, the site still
+      # goes up, and the "images" job below fails so GitHub reports it.
+      - name: Make the Instagram images
+        id: images
+        run: node scripts/export-posts.mjs --site _site --out _site/studio --recent 14 --zip
+        continue-on-error: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -41,3 +52,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  images:
+    needs: [build, deploy]
+    if: needs.build.outputs.images != 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The Instagram images couldn't be made. The site went up, but the post studio has no downloads. See the 'Make the Instagram images' step in the build job."
+          exit 1

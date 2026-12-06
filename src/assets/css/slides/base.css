@@ -148,3 +148,14 @@
 .export body,.export .studio{background:#fff}
 .export .studio-wrap{max-width:none;padding:0}
 .export .studio-full .slide{zoom:1;margin:0;box-shadow:none;border-radius:0}
+
+/* A post's downloads, on its own studio page (studio.js fills them in once the website has made
+   the images). */
+.studio-download{margin-top:18px;max-width:760px;display:grid;gap:10px;padding:16px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px}
+.studio-download h2{font-size:22px}
+.studio-download [hidden]{display:none}
+.studio-dl{display:grid;gap:10px}
+.studio-dl-note{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.studio-dl-files{margin:0;font-size:14.5px;line-height:2.2;color:var(--ink-2)}
+.studio-dl-files a{font:600 13px/1.2 var(--mono);background:var(--paper-3);color:var(--ink);padding:3px 7px;border-radius:5px;text-decoration:none;white-space:nowrap}
+.studio-dl-files a:hover{text-decoration:underline}

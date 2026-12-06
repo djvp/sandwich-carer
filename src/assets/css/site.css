@@ -57,13 +57,15 @@ p{margin:0}
 .nav-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:99px;font:700 14px/1 var(--body);color:var(--ink);text-decoration:none}
 .nav-links a:hover{background:rgba(51,41,31,.06);color:var(--ink)}
 .nav-links a svg{width:18px;height:18px}
-.nav-links .cta{background:var(--ink);color:var(--paper);padding:0 16px}
+.nav-links .cta{background:var(--ink);color:var(--paper);padding:0 16px;white-space:nowrap}
 .nav-links .cta:hover{background:#221b14;color:var(--paper)}
 .cta-short{display:none}
 .preview-pill{font:700 10px/1 var(--mono);letter-spacing:.1em;padding:5px 9px;border:0;border-radius:99px;background:var(--bread);color:var(--ink);cursor:pointer}
+@media (max-width:820px){.nav-links .hide-l{display:none}}
 @media (max-width:760px){.nav-links .hide-m{display:none}}
-@media (max-width:520px){
-  .nav-links .hide-s{display:none}.cta-long{display:none}.cta-short{display:inline}
+@media (max-width:620px){.cta-long{display:none}.cta-short{display:inline}}
+@media (max-width:540px){
+  .nav-links .hide-s{display:none}
   .brand b{font-size:18px}.brand svg{width:52px;height:42px}.nav .wrap{gap:10px;min-height:70px}
 }
 @media (max-width:400px){.nav-links .hide-xs{display:none}.brand b{font-size:17px}.brand{gap:8px}.brand svg{width:46px;height:37px}}
@@ -285,6 +287,11 @@ p{margin:0}
 .footer ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 .footer ul a{font:700 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
 .footer ul a:hover{color:var(--lettuce)}
+/* Facebook, Instagram and TikTok, as their logos (src/_data/socials.json). */
+.footer .social{display:flex;gap:4px;margin-left:-8px}
+.footer .social a{justify-content:center;width:44px;border-radius:99px}
+.footer .social a:hover{background:rgba(51,41,31,.06);color:var(--ink)}
+.footer .social svg{width:22px;height:22px}
 .footer .help{flex-basis:100%;font-size:14.5px;color:var(--ink-2);padding:12px 16px;border-radius:10px;background:var(--paper-3)}
 .footer .help b{color:var(--ink)}
 .footer .help a{font-weight:700}

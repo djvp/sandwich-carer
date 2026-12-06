@@ -19,7 +19,12 @@ Field-by-field details for posts and tools are in `README.md`.
 
 - **Add a post:** one front-matter-only file in `src/posts/`, named `YYYY-MM-DD-short-name.md`.
   `category` is `disability`, `ageing` or `mental-health`. Set `url` to the Facebook or Instagram
-  post once it exists. The four newest posts show on the home page automatically.
+  post once it exists. The four newest posts show on the home page automatically, each from its
+  date (Sydney time; the site rebuilds every morning).
+- **The owner posts from Claude chat:** a Claude Project with `/studio/claude-instructions.md`
+  (built from `src/studio/claude-instructions.njk` plus the starters) writes the file; they add it on
+  GitHub, and the deploy makes its images, downloadable at `/studio/<file name>/`. When a rule here
+  about posts, captions, voice or accuracy changes, change it in `claude-instructions.njk` too.
 - **Pick Sam for a post:** add `sam:` with a mood name from `src/_data/samMoods.json` (calm, chuffed,
   talking, side-eye, gobsmacked, over-it), or `none` to leave him off. Without it the post gets the
   usual Sam for its type. The moods are shown at `/sam/`. Side-eye is for jargon and policies, never
@@ -29,7 +34,7 @@ Field-by-field details for posts and tools are in `README.md`.
   red means too much text (cut words, never shrink type) or something to fix (the banner says what).
   Then `npm run export -- <file name>` writes `exports/<file name>/` (feed PNGs at 1080×1350,
   `story.png`, `caption.txt`) and exits 1 if anything is red. Show the user the images before
-  anything goes up.
+  anything goes up. Online, the deploy does this itself for posts dated in the last 14 days or later.
 - **Write a caption:** hook first, under 125 characters (all people see before "more"); say what the
   source says, then "here's what I'd do"; spell out acronyms; no emoji (the 🟢 🟡 🔴 lights in an
   update are the one exception); no promise of when the next post is coming; then
@@ -40,9 +45,11 @@ Field-by-field details for posts and tools are in `README.md`.
   featured, one per topic where possible.
 - **Edit the About text:** `src/_includes/content/about.md`, plain Markdown. The three panels under
   it (Independent, Unaffiliated, Not advice) are in `src/index.njk`.
-- **Real links:** `src/_data/site.json`, including `contact` (buyers' questions) and `links.tiktok`
-  (TikTok appears only once it's set). Set `"preview": false` at launch to remove the Preview
-  badge, and `"sample": false` in `src/posts/posts.11tydata.json` once the posts are real.
+- **Real links:** `src/_data/site.json`, including `contact` (buyers' questions) and the Facebook,
+  Instagram and TikTok links (their logos show a preview note until set). Set `"preview": false` at
+  launch to remove the Preview badge, and `"sample": false` in `src/posts/posts.11tydata.json` once
+  the posts are real. On a custom domain, change `url` in `site.json` and `PATH_PREFIX` in
+  `.github/workflows/deploy.yml`.
 
 ## Before publishing
 

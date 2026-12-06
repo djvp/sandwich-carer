@@ -11,10 +11,10 @@ eleventyExcludeFromCollections: true
     <h1>Every post, ready for Instagram.</h1>
     <p class="studio-lede">Each post is drawn here as the images you'd upload: portrait slides for the feed (4:5), in order, and a tall frame for Stories. The words come straight from the post's file, so change the file and the images change with it.</p>
     <ol class="studio-steps">
-      <li>Start from the blank template for the kind of post you want (in <code>templates/posts/</code>) and save it as a new file in <code>src/posts/</code>. Or give Claude your source and ask it to.</li>
-      <li>Check it here. A slide outlined in red has too much text, or something to fix (the red banner says what).</li>
-      <li>Export the images: ask Claude, or run <code>npm run export -- name-of-post</code>. They land in <code>exports/</code>, with the caption next to them.</li>
-      <li>Upload the feed slides in order, paste the caption, and post. Share the tall frame to your Story.</li>
+      <li>Make the post with Claude, using <a href="/studio/claude-instructions.md" download>Claude’s instructions</a>, and save it to the website the way Claude shows you.</li>
+      <li>About three minutes later, check it here. A slide outlined in red has too much text, or something to fix (the red banner says what): tell Claude what it says.</li>
+      <li>Open the post to download its images and caption.</li>
+      <li>Upload the feed images in order, paste the caption, and post. Share the tall image to your Story.</li>
     </ol>
   </header>
   {% for post in collections.postsNewest %}
@@ -27,7 +27,7 @@ eleventyExcludeFromCollections: true
         <p class="studio-meta"><span class="topic"><span class="dot" style="background:{{ pcat.color }}" aria-hidden="true"></span>{{ pcat.label }}</span><span>{{ postTypes[post.data.type] }}</span><time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>{% if post.data.sample %}<span class="tag tag-sample">SAMPLE</span>{% endif %}</p>
         <p class="studio-status" role="status" hidden></p>
       </div>
-      <div class="studio-actions"><a class="btn btn-secondary" href="/studio/{{ studioKey }}/">Open full size</a></div>
+      <div class="studio-actions"><a class="btn btn-secondary" href="/studio/{{ studioKey }}/#download">Open and download</a></div>
     </div>
     <div class="studio-row">{% include "slides/slides.njk" %}</div>
     {% include "partials/studio-notes.njk" %}

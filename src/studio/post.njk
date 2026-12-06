@@ -13,7 +13,21 @@ eleventyExcludeFromCollections: true
     <div class="studio-top"><a href="/studio/#{{ studioKey }}">← Post studio</a></div>
     <h1>{{ post.data.title }}</h1>
     <p class="studio-status" role="status" hidden></p>
-    <p class="studio-lede">Shown smaller than real size. The exported images are 1080 pixels wide: 1080×1350 for the feed, 1080×1920 for the Story.</p>
+    {#- Filled in by studio.js once the website has made this post's images (see
+        .github/workflows/deploy.yml): they sit next to this page. -#}
+    <section class="studio-download" id="download" data-downloads data-key="{{ studioKey }}" data-stamp="{{ buildStamp }}" data-caption="{{ 'true' if (post.data.caption | text) else 'false' }}" aria-labelledby="download-head">
+      <h2 id="download-head">Download</h2>
+      <p class="studio-dl-note" data-dl-wait>Looking for this post’s images…</p>
+      <div class="studio-dl" data-dl hidden>
+        <div class="studio-actions">
+          <a class="btn btn-primary" data-dl-zip download="{{ studioKey }}.zip">Download everything (.zip)</a>
+          <button type="button" class="btn btn-secondary" data-share="feed" hidden>Save or share the feed images</button>
+          <button type="button" class="btn btn-secondary" data-share="story" hidden>Save or share the Story image</button>
+        </div>
+        <p class="studio-dl-files">Or one at a time: <span data-dl-files></span></p>
+      </div>
+    </section>
+    <p class="studio-lede">Shown smaller than real size. The images are 1080 pixels wide: 1080×1350 for the feed, 1080×1920 for the Story.</p>
   </header>
   {% include "slides/slides.njk" %}
   <div class="studio-chrome studio-full-notes">{% include "partials/studio-notes.njk" %}</div>

@@ -59,3 +59,83 @@ document.addEventListener('click', async (e) => {
   }
   setTimeout(() => { btn.textContent = 'Copy caption'; }, 2200);
 });
+
+// A post's own page in the studio: its images and caption, to download. The website makes them
+// for posts dated in the last 14 days or later, once nothing on them is red, and keeps them
+// next to the page: <file name>.zip, feed-01.png…, story.png and caption.txt (see
+// .github/workflows/deploy.yml). ?v= changes with every build, so a changed post's new images
+// come down, not old ones the browser kept.
+const downloads = document.querySelector('[data-downloads]');
+if (downloads && !document.documentElement.classList.contains('export')) {
+  showDownloads(downloads);
+  showNewest(downloads.dataset.stamp);
+}
+
+// GitHub Pages lets a browser keep a page for ten minutes, so after a fix the old version (red
+// and all) can come back. If the website has a newer build of this page, reload it, once.
+async function showNewest(stamp) {
+  try {
+    const html = await (await fetch(location.pathname, { cache: 'no-store' })).text();
+    const newest = (html.match(/data-stamp="([^"]+)"/) || [])[1];
+    const key = `studio-reloaded-${newest}`;
+    if (newest && newest !== stamp && !sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, '1');
+      location.reload();
+    }
+  } catch { /* offline: keep what's shown */ }
+}
+
+async function showDownloads(box) {
+  const { key, stamp, caption } = box.dataset;
+  const v = `?v=${stamp}`;
+  const wait = box.querySelector('[data-dl-wait]');
+  let made = false;
+  try {
+    made = (await fetch(`${key}.zip${v}`, { method: 'HEAD', cache: 'no-store' })).ok;
+  } catch { /* offline: same as not made */ }
+  if (!made) {
+    await document.fonts.ready;
+    const red = studioCheck() > 0 || !!document.querySelector('.studio-caption-bad');
+    wait.textContent = red
+      ? 'No images yet: something below is outlined in red. Fix it in the post’s file (Claude can, if you tell it what the red label says), and the images appear about three minutes after you save it.'
+      : 'No images to download yet. The website makes them about three minutes after a post is saved, for posts dated in the last two weeks or later. Reload this page to check again.';
+    return;
+  }
+  const feed = [...document.querySelectorAll('.slides-feed [data-slide]')].map((s) => `${s.dataset.slide.replace(/^feed-(\d)$/, 'feed-0$1')}.png`);
+  const story = [...document.querySelectorAll('.slides-story [data-slide]')].map((s) => `${s.dataset.slide}.png`);
+  const names = [...feed, ...story, ...(caption === 'true' ? ['caption.txt'] : [])];
+  box.querySelector('[data-dl-zip]').href = `${key}.zip${v}`;
+  const list = box.querySelector('[data-dl-files]');
+  names.forEach((name, i) => {
+    const a = document.createElement('a');
+    a.href = name + v;
+    a.download = name;
+    a.textContent = name;
+    list.append(a, i < names.length - 1 ? ' ' : '');
+  });
+  wait.hidden = true;
+  box.querySelector('[data-dl]').hidden = false;
+  offerShare(box, { feed, story }, v);
+}
+
+// Where the browser can share files (most phones): one tap sends the images to Photos, or
+// straight to Instagram. They're fetched first, so the tap can share them at once.
+async function offerShare(box, groups, v) {
+  const probe = new File([''], 'probe.png', { type: 'image/png' });
+  if (!navigator.canShare || !navigator.canShare({ files: [probe] })) return;
+  for (const [group, names] of Object.entries(groups)) {
+    const btn = box.querySelector(`[data-share="${group}"]`);
+    if (!btn || !names.length) continue;
+    let files;
+    try {
+      files = await Promise.all(names.map(async (name) => {
+        const res = await fetch(name + v, { cache: 'no-store' });
+        if (!res.ok) throw new Error(name);
+        return new File([await res.blob()], name, { type: 'image/png' });
+      }));
+    } catch { continue; }
+    if (!navigator.canShare({ files })) continue;
+    btn.hidden = false;
+    btn.addEventListener('click', () => { navigator.share({ files }).catch(() => {}); });
+  }
+}

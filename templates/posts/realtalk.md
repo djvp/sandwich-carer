@@ -47,7 +47,7 @@ text: "[The kind line under it]"
 
 # No source field: how it feels needs no source. If the post states a fact (a service, a
 # payment, a rule), name where it came from in the caption's Source line; if it states none,
-# delete that line.
+# delete "Source: [source]." and keep the rest of that line.
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
 # characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
