@@ -39,6 +39,13 @@ type: breakdown    # leave as it is
 #   none        No Sam on any image.
 sam: calm
 
+# Design (optional): classic is the usual. The others change the colours, not the room for
+# words, so every limit here is the same in all three.
+#   classic     Each kind of post in its own colour. (the usual)
+#   paper       Quiet: cream pages and a band of the topic's colour.
+#   ink         Bold: dark pages and touches of the topic's colour.
+design: classic
+
 # Optional: the issue number, shown as Nº14 on the cover and the website tile. Digits only, or
 # delete the line.
 issue: "[Digits only]"

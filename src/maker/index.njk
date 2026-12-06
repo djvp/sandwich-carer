@@ -1,0 +1,343 @@
+---
+permalink: /maker/
+eleventyExcludeFromCollections: true
+title: Post maker
+# The kinds of post, in the starters' order, each with what it is (CLAUDE.md's table of post
+# types). Their names come from src/_data/postTypes.json, unless a kind has its own name: here
+# (the translation's is the words on its tile, so the first two cards don't read the same).
+kinds:
+  - type: breakdown
+    what: An update, flagged USEFUL / WATCH / BURIED
+  - type: translation
+    name: What they said / What it means
+    what: One line of jargon, struck out and translated
+  - type: howto
+    what: Step by step through a big moment
+  - type: hottake
+    what: An honest opinion; Sam talks on the tile
+  - type: tip
+    what: One tip most people miss
+  - type: realtalk
+    what: Self-care, burnout and bureaucracy
+---
+{#- The post maker: an internal page (not linked from the website, only from the post studio) where
+    the owner makes a post's Instagram images in the browser and sends the post's file to be put
+    on the website. The images are drawn by the same slide templates as the post studio
+    (precompiled by slide-templates.11ty.js) and made by src/assets/js/maker/. -#}
+{%- set published = [] -%}
+{%- for post in collections.postsNewest -%}
+{%- set _ = published.push({
+  key: post | postKey,
+  title: (post.data.title | text) or (post | postKey),
+  type: post.data.type,
+  sample: post.data.sample == true,
+  when: post.date | postDate,
+  text: post.inputPath | fileText
+}) -%}
+{%- endfor -%}
+{%- set makerData = {
+  samMoods: samMoods,
+  charLimits: charLimits,
+  starters: starters,
+  posts: published
+} -%}
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post maker · {{ site.name }}</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@600;700;800&family=IBM+Plex+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+{% include "partials/slide-css.njk" %}
+<link rel="stylesheet" href="/assets/css/maker.css?v={{ buildStamp }}">
+</head>
+<body class="mk">
+{% include "partials/sam-defs.njk" %}
+
+<header class="mk-top">
+  <div class="mk-top-row"><a href="/studio/">← Post studio</a><a href="/sam/">Sam’s moods →</a></div>
+  <p class="eyebrow">Post maker</p>
+  <h1>Make a post’s Instagram images.</h1>
+  <p class="mk-lede">Pick the kind of post, fill in the words and watch the images change as you type.<span class="mk-lede-more"> Then download the images to post, and email the post file to the person who looks after the website.</span></p>
+  <p class="mk-saved" id="mk-saved" role="status"></p>
+  <noscript><p class="mk-error">The post maker can’t run in this browser as it’s set up. Try another browser, or email the post’s words to the person who looks after the website.</p></noscript>
+  <p class="mk-error mk-not-ready" id="mk-not-ready" hidden>The post maker didn’t start in this browser. Reload the page, or try another browser. If it still doesn’t work, email the post’s words to the person who looks after the website.</p>
+</header>
+
+<main class="mk-layout" id="maker">
+
+  <section class="mk-step" id="start" aria-labelledby="start-title">
+    <h2 id="start-title"><span class="mk-num" aria-hidden="true">1</span>Start</h2>
+
+    <div class="mk-ways">
+      <button type="button" class="btn btn-secondary btn-sm" data-start="new">Start a new post</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-start="paste" aria-expanded="false" aria-controls="mk-panel-paste">Paste what Claude wrote</button>
+      <label class="btn btn-secondary btn-sm mk-file-btn">Open a post file<input type="file" id="mk-open" class="mk-visually-hidden" accept=".md,.txt,text/markdown,text/plain"></label>
+      {% if published.length %}<button type="button" class="btn btn-secondary btn-sm" data-start="published" aria-expanded="false" aria-controls="mk-panel-published">Start from a published post</button>{% endif %}
+    </div>
+
+    <div class="mk-panel" id="mk-panel-paste" hidden>
+      <label class="mk-panel-label" for="mk-paste-text">Paste the post here</label>
+      <p class="mk-hint" id="mk-paste-hint">Paste all of Claude’s reply if you like: the maker finds the post in it.</p>
+      <textarea id="mk-paste-text" rows="8" spellcheck="false" aria-describedby="mk-paste-hint"></textarea>
+      <button type="button" class="btn btn-primary btn-sm" data-start="paste-go">Use this post</button>
+    </div>
+
+    {% if published.length %}
+    <div class="mk-panel" id="mk-panel-published" hidden>
+      <label class="mk-panel-label" for="mk-published-list">Which post?</label>
+      <p class="mk-hint" id="mk-published-hint">You get a copy to change. It keeps the post’s file name, so when it goes on the website it replaces the old one.</p>
+      <select id="mk-published-list" aria-describedby="mk-published-hint">
+        {%- for p in published %}
+        <option value="{{ p.key }}">{{ p.title }} · {{ p.when }}{% if p.sample %} (sample){% endif %}</option>
+        {%- endfor %}
+      </select>
+      <button type="button" class="btn btn-primary btn-sm" data-start="published-go">Start from this post</button>
+    </div>
+    {% endif %}
+
+    <p class="mk-error" id="mk-start-error" role="alert" hidden></p>
+
+    <fieldset class="mk-pick" id="pick-type">
+      <legend>What kind of post is it?</legend>
+      <div class="mk-cards mk-cards-kinds">
+        {%- for k in kinds %}
+        <label class="mk-card">
+          <input type="radio" name="type" value="{{ k.type }}" class="mk-visually-hidden">
+          <span class="mk-card-name">{{ k.name or postTypes[k.type] }}</span>
+          <span class="mk-card-note">{{ k.what }}</span>
+        </label>
+        {%- endfor %}
+      </div>
+      <p class="mk-problem" id="f-type-problem" hidden></p>
+    </fieldset>
+
+    <fieldset class="mk-pick" id="pick-category">
+      <legend>Topic</legend>
+      <div class="mk-cards mk-cards-row">
+        {%- for key, c in categories %}
+        <label class="mk-card mk-card-topic">
+          <input type="radio" name="category" value="{{ key }}" class="mk-visually-hidden">
+          <span class="mk-card-name"><span class="mk-dot" style="background:{{ c.color }}" aria-hidden="true"></span>{{ c.label }}</span>
+        </label>
+        {%- endfor %}
+      </div>
+      <p class="mk-problem" id="f-category-problem" hidden></p>
+    </fieldset>
+
+    <fieldset class="mk-pick" id="pick-design">
+      <legend>Design</legend>
+      <p class="mk-hint">Every design has the same room for words: only the colours change.</p>
+      <div class="mk-cards mk-cards-designs">
+        {%- if not designs.classic %}
+        <label class="mk-card">
+          <input type="radio" name="design" value="classic" class="mk-visually-hidden">
+          <span class="mk-card-name">Classic</span>
+          <span class="mk-card-note">Each kind of post in its own colour.</span>
+        </label>
+        {%- endif %}
+        {%- for key, d in designs %}
+        <label class="mk-card">
+          <input type="radio" name="design" value="{{ key }}" class="mk-visually-hidden">
+          <span class="mk-card-name">{{ d.name or key }}</span>
+          {% if d.note %}<span class="mk-card-note">{{ d.note }}</span>{% endif %}
+        </label>
+        {%- endfor %}
+      </div>
+      <p class="mk-problem" id="f-design-problem" hidden></p>
+    </fieldset>
+
+    <fieldset class="mk-pick" id="pick-sam">
+      <legend>Sam</legend>
+      <p class="mk-hint">Side-eye is for jargon and policies, never for a post about a person.</p>
+      <div class="mk-cards mk-cards-sam">
+        <label class="mk-card mk-card-sam">
+          <input type="radio" name="sam" value="" class="mk-visually-hidden">
+          <svg class="mk-sam" id="mk-usual-sam" viewBox="0 0 300 244" aria-hidden="true"><use/></svg>
+          <span class="mk-card-name">The usual for this kind</span>
+          <span class="mk-card-note" id="mk-usual-name">Pick a kind first</span>
+        </label>
+        {%- for key, m in samMoods.moods %}
+        <label class="mk-card mk-card-sam">
+          <input type="radio" name="sam" value="{{ key }}" class="mk-visually-hidden">
+          <svg class="mk-sam" viewBox="0 0 300 244" aria-hidden="true"><use href="#{{ m.symbol }}"/></svg>
+          <span class="mk-card-name">{{ m.name }}</span>
+          <span class="mk-card-note">{{ m.use }}</span>
+        </label>
+        {%- endfor %}
+        <label class="mk-card mk-card-sam">
+          <input type="radio" name="sam" value="none" class="mk-visually-hidden">
+          <span class="mk-sam mk-sam-none" aria-hidden="true"></span>
+          <span class="mk-card-name">No Sam</span>
+          <span class="mk-card-note">Sam stays off every image.</span>
+        </label>
+      </div>
+      <p class="mk-problem" id="f-sam-problem" hidden></p>
+    </fieldset>
+  </section>
+
+  <section class="mk-step" id="fill" aria-labelledby="fill-title">
+    <h2 id="fill-title"><span class="mk-num" aria-hidden="true">2</span>Fill in the words</h2>
+    <p class="mk-note" id="mk-started" role="status" hidden></p>
+    <p class="mk-empty-note" id="mk-fill-empty">Pick the kind of post first (step 1), and its boxes appear here.</p>
+    <div class="mk-fill-body" id="mk-fill-body" hidden>
+      <p class="mk-intro" id="mk-intro"></p>
+      <p class="mk-hint mk-hint-top">Every number comes from the source. Keep to the limits: if an image goes red, cut words (the type never gets smaller).</p>
+      <div class="mk-fields" id="mk-fields"></div>
+      <fieldset class="mk-group mk-when">
+        <legend>The day it goes up, and its file name</legend>
+        <div class="mk-when-row">
+          <div class="mk-field">
+            <div class="mk-label-row"><label for="f-date">The day it goes up</label></div>
+            <input type="date" id="f-date" aria-describedby="f-date-hint">
+            <p class="mk-hint" id="f-date-hint">Today, unless you say otherwise. The website shows it from this day (Sydney time).</p>
+          </div>
+          <div class="mk-field">
+            <div class="mk-label-row"><label for="f-short">Short name for the file</label></div>
+            <input type="text" id="f-short" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="f-short-hint">
+            <p class="mk-hint" id="f-short-hint">Made from the post’s name: small letters, numbers and dashes.</p>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="mk-see" id="see" aria-labelledby="see-title">
+    <div class="mk-see-inner">
+      <div class="mk-see-head">
+        <h2 id="see-title"><span class="mk-num" aria-hidden="true">3</span>See it</h2>
+        <button type="button" class="btn btn-secondary btn-sm mk-zoom" id="mk-zoom" aria-controls="mk-preview" hidden>Bigger images</button>
+      </div>
+      <p class="mk-status" id="mk-status" role="status"></p>
+      <ul class="mk-problems" id="mk-problems" hidden></ul>
+      <div class="mk-todo" id="mk-todo" hidden>
+        <p class="mk-todo-head" id="mk-todo-head">Still to fill in</p>
+        <ul id="mk-todo-list" aria-labelledby="mk-todo-head"></ul>
+      </div>
+      <p class="mk-warn" id="mk-over" hidden></p>
+      <div class="mk-preview" id="mk-preview" role="group" aria-label="The images, as they’ll look"></div>
+    </div>
+  </section>
+
+  <section class="mk-step" id="caption" aria-labelledby="caption-title">
+    <h2 id="caption-title"><span class="mk-num" aria-hidden="true">4</span>Caption</h2>
+    <div class="mk-field">
+      <div class="mk-label-row"><label for="f-caption">The words that go under the images</label></div>
+      <p class="mk-hint" id="f-caption-hint"></p>
+      <p class="mk-hint" id="mk-caption-note" hidden></p>
+      <textarea id="f-caption" data-path="caption" rows="14" aria-describedby="f-caption-hint mk-firstline mk-caption-notes"></textarea>
+      <p class="mk-count mk-firstline" id="mk-firstline"></p>
+    </div>
+    <ul class="mk-notes" id="mk-caption-notes" hidden></ul>
+    <div class="mk-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="mk-copy-caption">Copy caption</button>
+      <span class="mk-done" id="mk-copy-caption-status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="mk-step" id="download" aria-labelledby="download-title">
+    <h2 id="download-title"><span class="mk-num" aria-hidden="true">5</span>Download the images</h2>
+    <p class="mk-hint">The feed images go up together as one post, in order. The Story image is for your Story. The caption comes too.</p>
+    <div class="mk-warn mk-sample" id="mk-sample-note" hidden>
+      <p>This post is marked as a sample, so every image says “Sample · not for posting”.</p>
+      <button type="button" class="btn btn-secondary btn-sm" id="mk-sample-off" hidden>Make it a real post</button>
+    </div>
+    <ul class="mk-why" id="mk-dl-why" hidden></ul>
+    <div class="mk-actions">
+      <button type="button" class="btn btn-primary" id="mk-make" aria-describedby="mk-dl-why">Make the images</button>
+      <span class="mk-done" id="mk-make-status" role="status"></span>
+    </div>
+    <p class="mk-warn" id="mk-stale" hidden>You’ve changed the post since these were made: make the images again.</p>
+    <div class="mk-files" id="mk-files" hidden>
+      <div class="mk-actions">
+        <a class="btn btn-primary btn-sm" id="mk-zip" href="#">Download them all (zip)</a>
+        <button type="button" class="btn btn-secondary btn-sm" data-share="feed" hidden>Save or share the feed images</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-share="story" hidden>Save or share the Story image</button>
+      </div>
+      <p class="mk-hint" id="mk-share-hint" hidden>“Save or share the feed images” puts them in your Photos, or straight into Instagram.</p>
+      <p class="mk-one">Or one at a time: <span id="mk-file-links"></span></p>
+      <div class="mk-then">
+        <p class="mk-then-head">Then:</p>
+        <ol>
+          <li>Post the feed images on Instagram together, as one post, in order (image 1 first), and paste the caption under them. Post the same images and caption on Facebook.</li>
+          <li>Share the Story image to your Story, and add a link sticker in the empty space at the bottom, which is left for it. Link it to the new post.</li>
+          <li>Come back for step 6: add the post’s link, and email the post file to the person who looks after the website.</li>
+        </ol>
+        <div class="mk-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="mk-copy-caption-2">Copy caption</button>
+          <span class="mk-done" id="mk-copy-caption-2-status" role="status"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-step" id="send" aria-labelledby="send-title">
+    <h2 id="send-title"><span class="mk-num" aria-hidden="true">6</span>Send it for the website</h2>
+    <p class="mk-send-line">Email the post file to the person who looks after the website.</p>
+    <p class="mk-hint" id="mk-send-how">Download it, then attach it to an email.</p>
+    <p class="mk-note" id="mk-replace" hidden></p>
+    <p class="mk-warn" id="mk-send-red" hidden>Something on the images still needs filling in or fixing (step 3). You can still send it, but sort it out first if you can.</p>
+    <div class="mk-field">
+      <div class="mk-label-row"><label for="f-url">The post’s link on Instagram or Facebook <span class="mk-opt">(optional)</span></label></div>
+      <p class="mk-hint" id="f-url-hint">Once it’s up. Leave it empty until then.</p>
+      <input type="url" id="f-url" data-path="url" autocomplete="off" inputmode="url" placeholder="https://" aria-describedby="f-url-hint">
+    </div>
+    <p class="mk-filename-row">The post’s file: <code id="mk-filename"></code><span class="mk-why-inline" id="mk-file-missing" hidden></span></p>
+    <div class="mk-actions">
+      <button type="button" class="btn btn-primary" id="mk-download-file">Download the post file</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="mk-share-file" hidden>Share the post file</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="mk-copy-post">Copy the post</button>
+      <span class="mk-done" id="mk-send-status" role="status"></span>
+    </div>
+    <details class="mk-file-view" id="mk-file-view">
+      <summary>See what’s in the post file</summary>
+      <pre id="mk-file-text"></pre>
+    </details>
+  </section>
+
+</main>
+
+<a class="mk-dock" id="mk-dock" href="#see" hidden><span class="mk-dock-text" id="mk-dock-text"></span><span class="mk-dock-link" id="mk-dock-link">See the images</span></a>
+
+<div class="mk-stage" id="mk-stage" aria-hidden="true"></div>
+
+<dialog class="mk-dialog" id="mk-confirm" aria-labelledby="mk-confirm-title">
+  <form method="dialog">
+    <h2 id="mk-confirm-title">Before you go on</h2>
+    <p id="mk-confirm-text"></p>
+    <div class="mk-actions">
+      <button class="btn btn-secondary btn-sm" value="cancel" autofocus>Keep this one</button>
+      <button class="btn btn-primary btn-sm" value="ok" id="mk-confirm-ok">Go ahead</button>
+    </div>
+  </form>
+</dialog>
+
+{#- If the page's scripts don't start (an old browser, or a deploy that pairs a new main.js with
+    an old cached module), say so: shown on a script error, or if the maker isn't ready in 8
+    seconds. main.js marks the page ready (html.mk-ready), which hides it. -#}
+<script>
+(function () {
+  var shown = false;
+  function show() {
+    if (shown || document.documentElement.classList.contains('mk-ready')) return;
+    var note = document.getElementById('mk-not-ready');
+    if (note) { note.hidden = false; shown = true; }
+  }
+  window.addEventListener('error', show);
+  setTimeout(show, 8000);
+})();
+</script>
+{#- The modules main.js imports, each with this build's stamp, so a new main.js never runs with an
+    old module from the browser's cache. -#}
+{%- set modules = ['assets/js/maker/fields.js', 'assets/js/maker/post-file.js', 'assets/js/maker/caption.js', 'assets/js/maker/images.js', 'assets/js/slide-filters.js', 'assets/js/slide-check.js', 'assets/vendor/js-yaml.js', 'assets/vendor/modern-screenshot.js'] %}
+<script type="importmap">{"imports":{ {%- for m in modules %}{{ ('/' + m) | htmlBaseUrl | dump | safe }}:{{ (('/' + m) | htmlBaseUrl + '?v=' + buildStamp) | dump | safe }}{% if not loop.last %},{% endif %}{% endfor -%} }}</script>
+<script type="application/json" id="maker-data">{{ makerData | dump | replace("<", "\\u003c") | safe }}</script>
+<script src="/assets/vendor/nunjucks-slim.min.js"></script>
+<script src="/maker/slide-templates.js?v={{ buildStamp }}"></script>
+<script type="module" src="/assets/js/maker/main.js?v={{ buildStamp }}"></script>
+</body>
+</html>

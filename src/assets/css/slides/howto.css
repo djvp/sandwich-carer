@@ -21,6 +21,9 @@
 .slide.fam-howto .howto-jargon .s-jargon{line-height:1.4}
 .slide.fam-howto .howto-step-words{margin-top:auto;display:flex;flex-direction:column;gap:28px;padding-bottom:12px}
 .slide.fam-howto .howto-step-words .s-text{margin-top:-2px}
+/* A step with only its title: the title's line (Baloo 2 runs tall at line-height 1.02) reaches
+   27px below its box, past the slide's room, so it's lifted clear. Only such a step has it. */
+.slide.fam-howto .howto-step-words > .s-title:last-child{margin-bottom:20px}
 
 /* A long URL with no hyphens breaks rather than running off the slide. */
 .slide.fam-howto .howto-source{overflow-wrap:anywhere}

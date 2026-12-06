@@ -1,0 +1,210 @@
+/* The post maker (/maker/): a form beside its live images on a laptop, stacked on a phone.
+   Uses the site's tokens, type and buttons (site.css); the images themselves are the slides'
+   own styles (src/assets/css/slides/). Everything here is scoped to .mk… classes. Colours are
+   only site.css's named ones. Red text is --stamp on --paper-2 (4.58:1) or --paper-2 on --stamp;
+   on --paper it's too faint (4.20:1), so a red message there is ink with a red mark. */
+
+.mk{background:var(--paper);min-height:100vh}
+/* The focus ring in ink: the site's --bread ring is too faint on these pale colours. */
+.mk :focus-visible{outline-color:var(--ink)}
+.mk .eyebrow{color:var(--ink-2)}
+.mk-not-ready{margin-top:10px}
+.mk-ready #mk-not-ready{display:none!important}
+.mk-visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---------- Top ---------- */
+.mk-top{max-width:1440px;margin:0 auto;padding:24px 24px 8px}
+.mk-top-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:14px}
+.mk-top-row a{display:inline-flex;align-items:center;min-height:44px;font:700 14px/1 var(--body);color:var(--ink);text-decoration:none}
+.mk-top-row a:hover{text-decoration:underline}
+.mk-top h1{font-size:clamp(32px,4.4vw,50px);margin-top:8px}
+.mk-lede{max-width:68ch;margin-top:12px;color:var(--ink-2);font-size:17px;line-height:1.55}
+.mk-saved{min-height:1.5em;margin-top:10px;font:400 14px/1.5 var(--body);color:var(--ink-2)}
+
+/* ---------- Layout: steps on the left, the images on the right ---------- */
+.mk-layout{max-width:1440px;margin:0 auto;padding:12px 24px 96px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.mk-step,.mk-see,.mk-see-inner{min-width:0}
+@media (min-width:900px){
+  .mk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .mk-step{grid-column:1}
+  .mk-see{grid-column:2;grid-row:1 / span 5;align-self:stretch}
+  .mk-see-inner{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;overscroll-behavior:contain}
+}
+@media (min-width:1280px){.mk-layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+
+.mk-step,.mk-see-inner{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px clamp(16px,2.4vw,26px) 24px}
+.mk-step h2,.mk-see h2{display:flex;align-items:center;gap:12px;font-size:28px}
+.mk-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;background:var(--ink);color:var(--paper);font:800 18px/1 var(--display);flex:none}
+.mk-step{display:grid;gap:22px;align-content:start}
+.mk-step > *{margin:0}
+
+/* ---------- Start: other ways in, and the pickers ---------- */
+.mk-ways{display:flex;flex-wrap:wrap;gap:10px}
+.mk-file-btn{position:relative}
+.mk-file-btn:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+/* Opened, a panel scrolls into view with room under it for the phone's bar (52px, 12px up). */
+.mk-panel{display:grid;gap:10px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;scroll-margin-bottom:84px}
+.mk-panel[hidden]{display:none}
+.mk-panel-label{font:800 18px/1.2 var(--display)}
+.mk-panel .btn{justify-self:start}
+
+.mk-pick{border:0;margin:0;padding:0;min-width:0}
+.mk-pick legend{padding:0;font:800 20px/1.2 var(--display);margin-bottom:10px}
+.mk-pick .mk-hint{margin:-4px 0 10px}
+.mk-pick .mk-problem{margin-top:10px}
+.mk-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.mk-cards-row{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.mk-cards-sam{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}
+.mk-card{position:relative;display:grid;align-content:start;gap:4px;min-height:52px;padding:12px 14px;background:var(--paper);border:2px solid rgba(51,41,31,.16);border-radius:12px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.mk-card:hover{border-color:var(--ink-3)}
+.mk-card:has(input:checked){border-color:var(--ink);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--ink)}
+.mk-card:has(input:checked)::after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:99px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.2l3 3 6-6.4' fill='none' stroke='%23F6EEDD' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.mk-card:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.mk-card-name{display:flex;align-items:center;gap:8px;padding-right:22px;font:800 17px/1.2 var(--display);color:var(--ink)}
+.mk-card-note{font:400 14px/1.4 var(--body);color:var(--ink-2)}
+.mk-card-topic{align-content:center}
+.mk-dot{width:14px;height:14px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(51,41,31,.22)}
+.mk-card-sam{grid-template-columns:56px minmax(0,1fr);column-gap:12px;align-items:center}
+.mk-card-sam .mk-sam{grid-row:1 / span 2;width:56px;height:46px;overflow:visible}
+.mk-card-sam .mk-card-name{align-self:end}
+.mk-card-sam .mk-card-note{align-self:start}
+.mk-sam-empty use{display:none}
+.mk-sam-none{display:block;border:2px dashed var(--ink-4);border-radius:10px}
+
+/* ---------- Fill in ---------- */
+.mk-fill-body{display:grid;gap:18px}
+.mk-fill-body[hidden]{display:none}
+.mk-intro{font:400 16px/1.5 var(--body);color:var(--ink)}
+.mk-empty-note{color:var(--ink-2)}
+.mk-fields{display:grid;gap:18px}
+.mk-field{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.mk-label-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.mk-label-row label{font:800 17px/1.25 var(--display);color:var(--ink)}
+.mk-opt{font:400 14px/1 var(--body);color:var(--ink-2)}
+.mk-count{font:600 13px/1.2 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mk-count.mk-over{color:var(--ink);background:var(--watch);padding:2px 6px;border-radius:4px}
+.mk-firstline{white-space:normal;font-weight:400}
+.mk-firstline:empty{display:none}
+.mk-hint{font:400 14.5px/1.45 var(--body);color:var(--ink-2);max-width:72ch}
+.mk-hint-top{margin-top:-10px}
+.mk input[type=text],.mk input[type=url],.mk input[type=date],.mk input:not([type]),.mk textarea,.mk select{width:100%;min-height:48px;padding:11px 13px;font:400 17px/1.4 var(--body);color:var(--ink);background:var(--paper-2);border:1.5px solid rgba(51,41,31,.28);border-radius:10px}
+.mk textarea{resize:vertical;min-height:72px}
+.mk select{appearance:none;padding-right:40px;background:var(--paper-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%2333291F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 14px center/16px no-repeat}
+.mk input:focus-visible,.mk textarea:focus-visible,.mk select:focus-visible{outline:3px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+#f-caption{font-size:16px;line-height:1.5;min-height:260px}
+.mk-problem{display:flex;align-items:flex-start;gap:8px;font:700 14.5px/1.4 var(--body);color:var(--ink)}
+.mk-problem::before{content:"!";flex:none;display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin-top:1px;border-radius:99px;background:var(--stamp);color:var(--paper-2);font:800 13px/1 var(--body)}
+.mk-bad > input,.mk-bad > textarea,.mk-bad > select,.mk-field.mk-bad input,.mk-field.mk-bad textarea,.mk-field.mk-bad select{border-color:var(--stamp);box-shadow:0 0 0 1px var(--stamp)}
+.mk-pick.mk-bad .mk-cards{outline:2px solid var(--stamp);outline-offset:6px;border-radius:8px}
+.mk-group.mk-bad{border-color:var(--stamp)}
+
+.mk-group{border:1px solid var(--line);border-radius:12px;margin:0;padding:12px 14px 14px;min-width:0;background:var(--paper)}
+.mk-group > legend{padding:0 6px;font:800 18px/1.2 var(--display)}
+.mk-group > * + *{margin-top:10px}
+.mk-group-count{font:600 12px/1 var(--mono);color:var(--ink-2);letter-spacing:.04em}
+.mk-items{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.mk-item{display:grid;gap:12px;padding:12px;background:var(--paper-2);border:1px solid var(--line);border-radius:10px}
+.mk-item-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.mk-item-name{font:700 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.mk-tools{display:flex;gap:6px}
+.mk-tool{min-width:44px;min-height:44px;padding:0 12px;border-radius:99px;border:1.5px solid rgba(51,41,31,.25);background:var(--paper);color:var(--ink);font:700 15px/1 var(--body);cursor:pointer}
+.mk-tool:hover:not(:disabled){border-color:var(--ink)}
+.mk-tool:disabled{opacity:.4;cursor:default}
+.mk-remove{color:var(--stamp);background:var(--paper-2)}
+.mk-add:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.mk-when-row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+
+/* ---------- See it ---------- */
+.mk-see-inner{display:grid;gap:12px;align-content:start}
+.mk-see-inner > *{margin:0}
+.mk-see-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.mk-status{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 12px;border-radius:8px;font:700 14px/1.3 var(--mono);letter-spacing:.03em;background:var(--paper-3);color:var(--ink)}
+.mk-status:empty{display:none}
+.mk-status[data-tone=bad]{background:var(--stamp);color:var(--paper-2)}
+.mk-status[data-tone=good]{background:var(--useful);color:var(--ink)}
+.mk-status[data-tone=warn]{background:var(--watch);color:var(--ink)}
+.mk-problems{margin:0;padding:12px 14px 12px 32px;display:grid;gap:6px;background:var(--paper-2);border:1px solid var(--stamp);border-left-width:6px;border-radius:10px;font:400 15px/1.45 var(--body);color:var(--ink)}
+.mk-problems a{color:var(--stamp);font-weight:700}
+/* Still to fill in: a calm list, not red. */
+#mk-todo{padding:12px 14px;background:var(--paper);border:1px dashed var(--ink-4);border-radius:10px}
+.mk-todo-head{font:800 17px/1.2 var(--display);color:var(--ink)}
+#mk-todo ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;font:400 15px/1.45 var(--body);color:var(--ink)}
+#mk-todo a{color:var(--ink);font-weight:700}
+.mk-warn{font:400 14.5px/1.5 var(--body);color:var(--ink);background:var(--paper-2);border:1px solid var(--watch);border-left-width:6px;border-radius:10px;padding:10px 14px}
+.mk-warn a{color:var(--ink);font-weight:700}
+.mk-sample{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.mk-sample[hidden]{display:none}
+.mk-empty{color:var(--ink-2);padding:24px 4px}
+
+/* The slides keep their real size, so the red checks measure the images as they'll be made, and
+   are shown scaled (--s, set by main.js); negative margins give back the room they don't use. */
+.mk-preview{--s:.28;display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:4px 2px 6px}
+.mk-preview .slides-feed,.mk-preview .slides-story{display:contents}
+.mk-preview .slide{transform:scale(var(--s));transform-origin:0 0;margin:0 calc(1080px * (var(--s) - 1)) calc(1350px * (var(--s) - 1)) 0;border-radius:calc(10px / var(--s));box-shadow:0 0 0 calc(2px / var(--s)) rgba(51,41,31,.14)}
+.mk-preview .slide-story{margin-bottom:calc(1920px * (var(--s) - 1))}
+/* In the maker the list above the images says what to fix, in the form's words. */
+.mk-preview .slide[data-problem]::before{content:"Fix this: see the list above the images"}
+/* An image with nothing wrong but things still to fill in isn't outlined in red. */
+.mk-preview .slide.mk-slide-todo{outline:none}
+.mk-preview .slide.mk-slide-todo[data-problem]::before,.mk-preview .slide.mk-slide-todo[data-overflow]::after{display:none}
+@media (max-width:899px){
+  .mk-preview{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:12px}
+  .mk-preview.mk-big{flex-wrap:wrap;overflow:visible}
+}
+
+/* ---------- Caption, download, send ---------- */
+.mk-notes{margin:0;padding:10px 14px 10px 32px;display:grid;gap:6px;background:var(--paper-2);border:1px solid var(--watch);border-left-width:6px;border-radius:10px;font:400 14.5px/1.45 var(--body)}
+.mk-notes .mk-stop{color:var(--stamp);font-weight:700}
+.mk-why{margin:0;padding:10px 14px 10px 32px;display:grid;gap:4px;background:var(--paper);border:1px dashed var(--ink-4);border-radius:10px;font:400 15px/1.45 var(--body);color:var(--ink)}
+.mk-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.mk-done{font:400 14.5px/1.4 var(--body);color:var(--ink-2)}
+.mk-done.mk-refuse{color:var(--stamp);font-weight:700}
+.mk-refuse a{color:inherit}
+.mk [aria-disabled=true].btn{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.mk-files{display:grid;gap:12px}
+.mk-files[hidden]{display:none}
+.mk-one{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.mk-one a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;margin:4px 4px 4px 0;font:600 13px/1.2 var(--mono);background:var(--paper-3);color:var(--ink);border-radius:5px;text-decoration:none;white-space:nowrap}
+.mk-one a:hover{text-decoration:underline}
+.mk-send-line{font:800 19px/1.3 var(--display)}
+.mk-note{font:400 15px/1.5 var(--body);color:var(--ink);background:var(--paper-3);border-radius:10px;padding:10px 14px}
+.mk-filename-row{font-size:15px;color:var(--ink-2);overflow-wrap:anywhere}
+.mk-filename-row code{font:600 14px/1.3 var(--mono);color:var(--ink);background:var(--paper-3);padding:3px 7px;border-radius:5px}
+.mk-filename-row code:empty{display:none}
+.mk-why-inline{color:var(--stamp);font-weight:700}
+.mk-then{display:grid;gap:8px;padding:12px 14px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.mk-then > *{margin:0}
+.mk-then-head{font:800 17px/1.2 var(--display);color:var(--ink)}
+.mk-then ol{padding-left:22px;display:grid;gap:6px;font:400 15px/1.5 var(--body);color:var(--ink)}
+.mk-file-view summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font:700 15px/1.2 var(--body);color:var(--ink);list-style:none}
+.mk-file-view summary::-webkit-details-marker{display:none}
+.mk-file-view summary::before{content:"▸";flex:none;width:1em;font-size:18px;line-height:1}
+.mk-file-view[open] > summary::before{content:"▾"}
+.mk-file-view pre{margin:6px 0 0;max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.5 var(--mono);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.mk-error{font:700 15px/1.45 var(--body);color:var(--stamp);background:var(--paper-2);border:1px solid var(--stamp);border-left-width:6px;border-radius:10px;padding:10px 14px}
+
+/* ---------- On a phone: what's red, always in reach ---------- */
+.mk-dock{display:none}
+@media (max-width:899px){
+  .mk-dock{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;border-radius:14px;background:var(--ink);color:var(--paper);text-decoration:none;font:700 14px/1.3 var(--mono);box-shadow:0 8px 24px rgba(51,41,31,.25)}
+  .mk-dock:hover{color:var(--paper)}
+  .mk-dock[data-tone=bad],.mk-dock[data-tone=bad]:hover{background:var(--stamp);color:var(--paper-2)}
+  .mk-dock[data-tone=good],.mk-dock[data-tone=good]:hover{background:var(--useful);color:var(--ink)}
+  .mk-dock[data-tone=warn],.mk-dock[data-tone=warn]:hover{background:var(--watch);color:var(--ink)}
+  .mk-dock-link{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .mk-dock-text:empty + .mk-dock-link{margin-left:auto}
+  .mk-step h2,.mk-see h2{font-size:25px}
+}
+/* On a phone the intro is one line: the steps say the rest. */
+@media (max-width:599px){.mk-lede-more{display:none}}
+
+/* ---------- The copy the images are made from: real size, out of sight ---------- */
+.mk-stage{position:fixed;top:0;left:-40000px;width:1080px;pointer-events:none}
+
+/* ---------- Asking first ---------- */
+.mk-dialog{max-width:min(480px,calc(100vw - 32px));padding:22px 24px;border:0;border-radius:var(--radius);background:var(--paper-2);color:var(--ink);box-shadow:0 18px 48px rgba(51,41,31,.3)}
+.mk-dialog::backdrop{background:rgba(51,41,31,.45)}
+.mk-dialog h2{font-size:24px}
+.mk-dialog p{margin:10px 0 18px;line-height:1.5}
+
+@media (prefers-reduced-motion:reduce){.mk *{transition:none!important;scroll-behavior:auto!important}}

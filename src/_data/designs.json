@@ -1,0 +1,44 @@
+{
+  "classic": {
+    "name": "Classic",
+    "note": "The colours you approved: each kind of post has its own colour."
+  },
+  "paper": {
+    "name": "Paper",
+    "note": "Quiet and calm: cream pages, dark type and a band of the topic's colour. Good for heavier subjects.",
+    "themes": {
+      "breakdown-cover": "paper3",
+      "breakdown-light": "paper",
+      "breakdown-means": "paper",
+      "breakdown-take": "paper",
+      "translation-cover": "paper3",
+      "translation-points": "paper",
+      "translation-next": "paper",
+      "howto-cover": "paper3",
+      "howto-step": "paper",
+      "hottake-cover": "paper3",
+      "tip-cover": "paper3",
+      "realtalk-cover": "paper3",
+      "end": "paper3"
+    }
+  },
+  "ink": {
+    "name": "Ink",
+    "note": "Bold: dark pages, cream type and touches of the topic's colour.",
+    "themes": {
+      "breakdown-cover": "ink",
+      "breakdown-light": "ink",
+      "breakdown-means": "ink",
+      "breakdown-take": "ink",
+      "translation-cover": "ink",
+      "translation-points": "ink",
+      "translation-next": "ink",
+      "howto-cover": "ink",
+      "howto-step": "ink",
+      "hottake-cover": "ink",
+      "tip-cover": "ink",
+      "realtalk-cover": "ink",
+      "end": "ink"
+    }
+  }
+}

@@ -31,7 +31,7 @@
 {%- if not jargon -%}{%- set _ = coverProblems.push("No jargon: add the exact words from the source") -%}{%- endif -%}
 {%- if not meaning -%}{%- set _ = coverProblems.push("No meaning: add the plain-English version") -%}{%- endif -%}
 {%- if not (p.source | text) -%}{%- set _ = coverProblems.push("No source: name where this came from, so a reader can check it") -%}{%- endif %}
-<section class="slide slide-feed theme-ink fam-translation tr-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "translation-cover", "ink") }} fam-translation tr-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
   {{ s.head(cat, 1, total) }}
   <div class="s-body">
     <div class="tr-said">
@@ -59,7 +59,7 @@
 {%- for point in points -%}
   {%- if not (point | text) -%}{%- set _ = pointProblems.push("Point " + loop.index + " is empty") -%}{%- endif -%}
 {%- endfor %}
-<section class="slide slide-feed theme-paper3 fam-translation tr-points" data-slide="feed-{{ nPoints }}"{{ s.problems(pointProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "translation-points", "paper3") }} fam-translation tr-points" data-slide="feed-{{ nPoints }}"{{ s.problems(pointProblems) }}>
   {{ s.head(cat, nPoints, total) }}
   <div class="s-body">
     <p class="s-eyebrow">What this means for you</p>
@@ -75,7 +75,7 @@
 {%- endif %}
 
 {%- if next %}
-<section class="slide slide-feed theme-bread fam-translation tr-next" data-slide="feed-{{ nNext }}"{{ s.problems(postProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "translation-next", "bread") }} fam-translation tr-next" data-slide="feed-{{ nNext }}"{{ s.problems(postProblems) }}>
   {{ s.head(cat, nNext, total) }}
   <div class="s-body">
     <p class="s-eyebrow">What to do next</p>

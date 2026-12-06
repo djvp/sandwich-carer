@@ -21,10 +21,19 @@ Field-by-field details for posts and tools are in `README.md`.
   `category` is `disability`, `ageing` or `mental-health`. Set `url` to the Facebook or Instagram
   post once it exists. The four newest posts show on the home page automatically, each from its
   date (Sydney time; the site rebuilds every morning).
-- **The owner posts from Claude chat:** a Claude Project with `/studio/claude-instructions.md`
-  (built from `src/studio/claude-instructions.njk` plus the starters) writes the file; they add it on
-  GitHub, and the deploy makes its images, downloadable at `/studio/<file name>/`. When a rule here
-  about posts, captions, voice or accuracy changes, change it in `claude-instructions.njk` too.
+- **The owner posts with the post maker** (`/maker/`): she picks the kind, topic, design and Sam,
+  fills in the words or pastes what her Claude Project wrote (it follows
+  `/studio/claude-instructions.md`, built from `src/studio/claude-instructions.njk` plus the
+  starters), makes the images, posts them, and emails the post file. Save it in `src/posts/` under
+  its own name (from a phone it arrives as `<file name>.txt`: make it `.md`; the same name replaces
+  a changed post; the note line `# <file name>.md` after its first `---` is that name, even when the
+  post comes pasted into an email), check `/studio/<file name>/`, and push after the usual check. She asks by email
+  to remove a post. When a rule here about posts, captions, voice or accuracy changes, change it in
+  `claude-instructions.njk` too. The maker draws with the site's own slide templates; when a
+  template's slides or "Fix this" messages change, change `src/assets/js/maker/fields.js` to match.
+- **Designs:** a post picks one with `design:` (`src/_data/designs.json`, styles in
+  `src/assets/css/slides/designs.css`); `classic` is the default. Designs change colours and
+  decoration only, never sizes or positions, so the character limits hold in all of them.
 - **Pick Sam for a post:** add `sam:` with a mood name from `src/_data/samMoods.json` (calm, chuffed,
   talking, side-eye, gobsmacked, over-it), or `none` to leave him off. Without it the post gets the
   usual Sam for its type. The moods are shown at `/sam/`. Side-eye is for jargon and policies, never

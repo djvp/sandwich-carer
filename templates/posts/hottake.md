@@ -38,6 +38,13 @@ type: hottake      # leave as it is
 #   none        No Sam on any image.
 sam: talking
 
+# Design (optional): classic is the usual. The others change the colours, not the room for
+# words, so every limit here is the same in all three.
+#   classic     Each kind of post in its own colour. (the usual)
+#   paper       Quiet: cream pages and a band of the topic's colour.
+#   ink         Bold: dark pages and touches of the topic's colour.
+design: classic
+
 # The take, in your own words: one or two short sentences, aimed at a policy, a process or the
 # jargon, never at a person. On the tile, the Story and the website tile. The take is an
 # opinion; any fact in it comes from the source. Up to 70 characters (5 lines), and keep every

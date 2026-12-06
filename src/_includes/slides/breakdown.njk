@@ -45,7 +45,7 @@
 {%- if not (p.source | text) -%}{%- set _ = coverProblems.push("No source: name what you broke down and its date") -%}{%- endif -%}
 {%- if issue and not r/^\d+$/.test(issue) -%}{%- set _ = coverProblems.push("Issue '" + issue + "': digits only") -%}{%- endif %}
 
-<section class="slide slide-feed theme-paper fam-breakdown bd-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "breakdown-cover", "paper") }} fam-breakdown bd-cover" data-slide="feed-1"{{ s.problems(coverProblems) }}>
   {{ s.head(cat, 1, total) }}
   <div class="s-body">
     <div class="bd-mast">
@@ -73,7 +73,7 @@
 {%- set problems = postProblems.slice() -%}
 {%- if not lv -%}{%- set _ = problems.push((("Unknown level '" + (l.level | text) + "'") if (l.level | text) else "No level") + ": use useful, watch or buried") -%}{%- endif -%}
 {%- if not item -%}{%- set _ = problems.push("This light has no text") -%}{%- endif %}
-<section class="slide slide-feed theme-paper fam-breakdown bd-light bd-{{ key if lv else 'unknown' }}" data-slide="feed-{{ loop.index + 1 }}"{{ s.problems(problems) }}>
+<section class="slide slide-feed {{ s.theme(look, "breakdown-light", "paper") }} fam-breakdown bd-light bd-{{ key if lv else 'unknown' }}" data-slide="feed-{{ loop.index + 1 }}"{{ s.problems(problems) }}>
   {{ s.head(cat, loop.index + 1, total) }}
   <div class="s-body">
     <div class="bd-signal">
@@ -97,7 +97,7 @@
 {% endfor %}
 
 {% if means %}
-<section class="slide slide-feed theme-ink fam-breakdown bd-means" data-slide="feed-{{ nMeans }}"{{ s.problems(postProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "breakdown-means", "ink") }} fam-breakdown bd-means" data-slide="feed-{{ nMeans }}"{{ s.problems(postProblems) }}>
   {{ s.head(cat, nMeans, total) }}
   <div class="s-body">
     <div class="bd-block">
@@ -112,7 +112,7 @@
 {% endif %}
 
 {% if take %}
-<section class="slide slide-feed theme-tomato fam-breakdown bd-take" data-slide="feed-{{ nTake }}"{{ s.problems(postProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "breakdown-take", "tomato") }} fam-breakdown bd-take" data-slide="feed-{{ nTake }}"{{ s.problems(postProblems) }}>
   {{ s.head(cat, nTake, total) }}
   <div class="s-body">
     <div class="bd-block">

@@ -1,8 +1,14 @@
 {# Every Instagram image for one post. Expects `post` (a collection item).
    Sets p, cat, slug and mood (the post's chosen Sam: its `sam:` field, else the default
-   for its type, or false for `sam: none`), and postProblems (an unknown topic or type, which
-   every slide reports), then hands over to the template family for the post's type. The
-   story frame is drawn for every type. #}
+   for its type, or false for `sam: none`), and postProblems (an unknown topic, type, Sam or
+   design, which every slide reports), then hands over to the template family for the post's
+   type. The story frame is drawn for every type.
+   Also sets `look`, the post's design (src/_data/designs.json), from its `design:` field, read
+   case-blind: missing, empty or classic is Classic, the look these templates draw when a
+   design says nothing. Each slide takes its colour theme from s.theme(look, role, classic)
+   (slides/_macros.njk). Other designs add their own class (design-paper) for
+   src/assets/css/slides/designs.css, and --topic, the post's topic colour, for accents. An
+   unknown design is drawn as Classic and flagged. #}
 {%- set p = post.data -%}
 {%- set cat = categories[p.category] -%}
 {%- set slug = post | postKey -%}
@@ -14,10 +20,21 @@
 {%- if not postTypes[p.type] -%}{%- set _ = postProblems.push("Unknown type '" + (p.type | text) + "': use breakdown, translation, howto, hottake, tip or realtalk") -%}{%- endif -%}
 {%- set samKey = p.sam | text -%}
 {%- if samKey and samKey != "none" and not samMoods.moods[samKey] -%}{%- set _ = postProblems.push("Unknown Sam '" + samKey + "': see /sam/ for his moods, or use none") -%}{%- endif -%}
-<div class="slides-feed">
+{%- set designKeys = [] -%}
+{%- for key, d in designs %}{% set _ = designKeys.push(key) %}{% endfor -%}
+{%- set designKey = (p.design | text | lower) or "classic" -%}
+{%- if designKey != "classic" and not (designKey in designKeys) -%}
+  {%- set designList = (designKeys.slice(0, -1) | join(", ") + " or " + (designKeys | last)) if designKeys.length > 1 else "classic" -%}
+  {%- set _ = postProblems.push("Unknown design '" + (p.design | text) + "': use " + designList) -%}
+  {%- set designKey = "classic" -%}
+{%- endif -%}
+{%- set design = designs[designKey] if designKey != "classic" else {} -%}
+{%- set look = { key: designKey, themes: design.themes or {} } -%}
+{%- set lookStyle -%}{% if designKey != "classic" and cat %} style="--topic:{{ cat.color }}"{% endif %}{%- endset -%}
+<div class="slides-feed"{{ lookStyle | safe }}>
 {%- if p.type == "breakdown" %}{% include "slides/breakdown.njk" %}
 {%- elif p.type == "translation" %}{% include "slides/translation.njk" %}
 {%- elif p.type == "howto" %}{% include "slides/howto.njk" %}
 {%- else %}{% include "slides/single.njk" %}{% endif %}
 </div>
-<div class="slides-story">{% include "slides/story.njk" %}</div>
+<div class="slides-story"{{ lookStyle | safe }}>{% include "slides/story.njk" %}</div>

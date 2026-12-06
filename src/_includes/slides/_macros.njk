@@ -1,6 +1,6 @@
 {# Shared pieces for every Instagram slide. Import with:
    {% import "slides/_macros.njk" as s %}
-   Every slide is a <section class="slide slide-feed theme-… fam-…" data-slide="feed-N"{{ s.problems(list) }}>
+   Every slide is a <section class="slide slide-feed {{ s.theme(look, role, classic) }} fam-…" data-slide="feed-N"{{ s.problems(list) }}>
    (or class "slide slide-story" with data-slide="story") holding, in order:
    {{ s.head(cat, n, total) }}, <div class="s-body">…</div>, {{ s.foot(symbol, note) }},
    {{ s.sample(p) }}. Slide headlines are <h3>.
@@ -40,6 +40,18 @@
 
 {# The Sam symbol for a mood key ("chuffed"), or "". #}
 {% macro sym(moods, key) -%}{{ moods[key].symbol if moods[key] else "" }}{%- endmacro %}
+
+{# A slide's colour theme class (base.css), picked by the post's design (`look`, set in
+   slides.njk from src/_data/designs.json) for the slide's role, e.g. "breakdown-cover",
+   "breakdown-light", "end" (the list is in designs.json). `classic` is the theme Classic gives
+   the role, and what a design that leaves the role out gets. Any design but Classic also gets
+   its own class and Classic's theme for the slide, e.g. "theme-ink design-ink classic-tomato":
+   designs.css keeps Classic's layout from it (an eyebrow is a chip on tomato and lettuce, and
+   its padding counts), so the character limits hold in every design. #}
+{% macro theme(look, role, classic) -%}
+{%- set t = look.themes[role] or classic -%}
+theme-{{ t }}{% if look.key and look.key != "classic" %} design-{{ look.key }} classic-{{ classic }}{% endif %}
+{%- endmacro %}
 
 {# ` data-problem="…"` for a <section> tag, or nothing when the list is empty. #}
 {% macro problems(list) -%}

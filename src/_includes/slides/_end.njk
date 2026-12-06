@@ -6,7 +6,7 @@
    Expects p, cat, mood, postProblems, n (this slide's number) and total from the including
    template. #}
 {%- import "slides/_macros.njk" as s -%}
-<section class="slide slide-feed theme-paper3 fam-end end-save" data-slide="feed-{{ n }}"{{ s.problems(postProblems) }}>
+<section class="slide slide-feed {{ s.theme(look, "end", "paper3") }} fam-end end-save" data-slide="feed-{{ n }}"{{ s.problems(postProblems) }}>
   {{ s.head(cat, n, total) }}
   <div class="s-body end-body">
     <div class="end-main">

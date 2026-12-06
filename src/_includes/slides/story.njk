@@ -34,7 +34,7 @@
    post), with "[headline missing]" and so on where the words would be, as on the feed cover. #}
 {%- import "slides/_macros.njk" as s -%}
 
-{%- set storyThemes = { "breakdown": "theme-paper", "translation": "theme-ink", "howto": "theme-bread", "hottake": "theme-tomato", "tip": "theme-lettuce", "realtalk": "theme-paper3" } -%}
+{%- set storyThemes = { "breakdown": "paper", "translation": "ink", "howto": "bread", "hottake": "tomato", "tip": "lettuce", "realtalk": "paper3" } -%}
 {%- set art = "sam" if mood else ("arrow" if p.type == "howto" else "none") -%}
 {%- set problems = postProblems.slice() -%}
 {%- set issue = p.issue | text -%}
@@ -69,7 +69,7 @@
   {%- if not h -%}{%- set _ = problems.push("No headline") -%}{%- set h = "[headline missing]" -%}{%- endif -%}
 {%- endif -%}
 {%- set t = p.text | text %}
-<section class="slide slide-story fam-story {{ storyThemes[p.type] or 'theme-paper' }} story-{{ p.type }} story-art-{{ art }}" data-slide="story"{{ s.problems(problems) }}>
+<section class="slide slide-story fam-story {{ s.theme(look, p.type + "-cover", storyThemes[p.type] or "paper") }} story-{{ p.type }} story-art-{{ art }}" data-slide="story"{{ s.problems(problems) }}>
   {{ s.head(cat, 1, 1) }}
   <div class="s-body">
     <div class="story-top">

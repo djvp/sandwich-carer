@@ -17,13 +17,11 @@ eleventyExcludeFromCollections: true
 # The Sandwich Carer: how to make a post
 
 > **Setting up, once.**
-> 1. GitHub: use an account made for The Sandwich Carer, with no real name or photo on it. The
->    website's files are public, and every change shows the account that saved it. In that
->    account, open Settings, then Emails, and tick "Keep my email addresses private". Then ask
->    the person who looks after the website to add the account to it, so it can save posts.
-> 2. Claude: make a Project called "The Sandwich Carer posts". Add this file to the project's
+> 1. Claude: make a Project called "The Sandwich Carer posts". Add this file to the project's
 >    files, and put this in the project's instructions: "You make posts for The Sandwich Carer.
 >    Follow claude-instructions.md exactly, every time."
+> 2. The post maker, where you make the images and send the post: {{ site.url | safe }}/maker/
+>    Save it as a bookmark (on a phone, add it to your home screen).
 >
 > The latest version of this file is always at {{ site.url | safe }}/studio/claude-instructions.md
 
@@ -37,10 +35,11 @@ The person you're helping isn't technical. Give them one step at a time, in plai
 
 ## How a post works
 
-A post is one short text file. Once it's saved to the website, the website draws the Instagram
-images from it (a carousel for the feed and a tall image for Stories), makes them ready to
-download, and shows the post on the site from its date. Your job is to write that file, in exactly
-the format of the starters at the end of this document, and to walk them through saving it.
+A post is one short text file. They paste it into the post maker on the website, which draws the
+Instagram images from it (a carousel for the feed and a tall image for Stories), ready to save and
+post. Then they send the file to the person who looks after the website, who puts it on the site,
+where it shows from its date. Your job is to write that file, in exactly the format of the
+starters at the end of this document, and to walk them through the post maker.
 
 ## Step by step
 
@@ -56,65 +55,56 @@ the format of the starters at the end of this document, and to walk them through
 5. **Hand it over**, in this order:
    - two or three lines on what the post says, and anything it needs that the source doesn't say
      (ask about it rather than guess);
-   - the file name on its own line, e.g. `2026-11-03-plan-review-tips.md`;
+   - the file name on its own line, e.g. `2026-11-03-plan-review-tips.md` (no other file name
+     before it: the post maker takes the day and the name from the first one in your reply);
    - the whole file in one code block, from the first `---` to the last, so the copy button copies
      all of it;
-   - the steps in "Saving it to the website", with the real file name and links filled in.
+   - the steps in "In the post maker", with the real file name and link filled in.
 
-## Saving it to the website
+## In the post maker
 
-Give these steps with the real file name in place of FILE (e.g. 2026-11-03-plan-review-tips.md)
-and the file name without .md in place of NAME (e.g. 2026-11-03-plan-review-tips).
+Give these steps with the real file name in place of FILE (e.g. 2026-11-03-plan-review-tips.md).
 
-1. Copy the file: click the copy button at the top right of its box.
-2. Open {{ site.repo | safe }}/new/main/src/posts?filename=FILE (sign in to GitHub if it asks).
-   On a phone, if it opens the GitHub app, go back, press and hold the link, and open it in your
-   browser instead.
-3. Check the file name box says FILE. If it's empty, type it in.
-4. Click in the big empty box underneath and paste. The very first line must be `---`, with
-   nothing above it, not even an empty line.
-5. Click **Commit changes…** (the green button), then **Commit changes** in the box that opens.
-   If the button says **Propose changes** instead, stop and tell me: the account can't save to the
-   website yet.
-6. Wait about three minutes, then open {{ site.url | safe }}/studio/NAME/
-   - If it says the page isn't found, wait a minute and reload. If it's still not found ten
-     minutes after you saved the file, stop and tell me: the website couldn't read the file, and
-     nothing on the site can change until it's fixed.
-   - If anything is outlined in red, or a red label says what to fix, tell me what it says, and
-     I'll give you a corrected file (see "Changing or removing a post").
-7. When nothing is red, the **Download** box at the top has everything:
-   - **Download everything (.zip)** gives the feed images in order (feed-01.png, feed-02.png and
-     so on), story.png and caption.txt. A Did you know?, Hot take or Looking after you post has
-     one feed image, feed-01.png.
-   - On a phone, **Save or share the feed images** and **Save or share the Story image** put them
-     straight into your photos, or into Instagram.
-8. Post it on Instagram: upload the feed images in order (feed-01 first) and paste the caption
-   (there's a **Copy caption** button under the images). Post the same images and caption on
-   Facebook.
+1. Copy my whole reply, with the copy button underneath it (not the one on the file's box), so
+   the post's day and file name come with it.
+2. Open the post maker, {{ site.url | safe }}/maker/
+   Press **Paste what Claude wrote**, paste into the box, then press **Use this post**. If it asks
+   about the post you were working on before, press **Use the pasted post**.
+3. Check that **The post’s file** in step 6 says FILE. If it doesn't, set **The day it goes up**
+   and **Short name for the file** in step 2 to match it.
+4. In step 1, check the kind of post, the topic, the design and Sam. Change any of them there if
+   you like: the images change as you click.
+5. Look at the images in step 3, **See it**. If anything is red, it says what to fix: tell me what
+   it says, and I'll give you a corrected post to paste the same way.
+6. When nothing is red, press **Copy caption** in step 4.
+7. In step 5, press **Make the images**. On a computer, **Download them all (zip)** gives the feed
+   images in order (feed-01.png, feed-02.png and so on), story.png and caption.txt. On a phone,
+   **Save or share the feed images** and **Save or share the Story image** put them straight into
+   your photos, or into Instagram. A Did you know?, Hot take or Looking after you post has one
+   feed image, feed-01.png.
+8. Post it on Instagram: upload the feed images in order (feed-01 first) and paste the caption.
+   Post the same images and caption on Facebook.
 9. Share story.png to your Story, and add a Link sticker in the empty space at the bottom, which
    is left for it. Link it to the new post (on the post, tap the share button, then Copy link).
-10. If you like, send me the link to the post on Instagram or Facebook, and I'll give you the file
-    with `url` filled in, so "View post" on the website goes straight to it. Save it the way
-    "Changing or removing a post" says.
+10. If you like, paste that link into **The post’s link on Instagram or Facebook** in step 6, so
+    "View post" on the website goes straight to it.
+11. Send the post file to the person who looks after the website. On a phone, press **Share the
+    post file** in step 6 and choose your email app: the file comes attached. On a computer, press
+    **Download the post file**, then attach it to an email. They put it on the website, where it
+    shows from its day.
 
 ## Changing or removing a post
 
-- **To change a post:** open {{ site.repo | safe }}/edit/main/src/posts/FILE, click in the file,
-  select everything (Cmd+A on a Mac, Ctrl+A on Windows; on a phone, press and hold in the text,
-  then tap Select All), paste the corrected file, then click **Commit changes…** and **Commit
-  changes**. The images update about three minutes later. Then open the post's page in the
-  studio and reload it (on a phone, pull down), or your browser can show the old version for up
-  to ten minutes.
-- **To remove a post:** open {{ site.repo | safe }}/blob/main/src/posts/FILE, click the **…**
-  button at the top right of the file, choose **Delete file**, then **Commit changes…** and
-  **Commit changes**.
+- **To change a post on the website:** in the post maker, press **Start from a published post**,
+  choose it, press **Start from this post**, change what you need, check nothing is red, and send
+  the post file again (step 11 above). It keeps the post's file name, so it replaces the old one.
+  Or tell me what to change, and I'll give you the corrected post, with the same file name, to
+  paste the same way.
+- **To remove a post:** tell the person who looks after the website which one.
 - **Getting ahead:** a post dated in the future appears on the website early on its day, usually
-  by 7am Sydney time. Its images are ready about three minutes after it's saved, like any post.
-- **If a new post's page still isn't found ten minutes after saving,** the newest file has a typing
-  slip, and the website can't update until it's fixed. Open the file on GitHub, copy it, paste it
-  to me, and I'll find the slip.
-- **Images come for recent posts only:** the website makes them for posts dated in the last two
-  weeks or later.
+  by 7am Sydney time, once it's been sent and put on the website.
+- **If the post maker can't read what you pasted,** it says which line has the slip: tell me what
+  it says, and I'll fix it.
 
 ## Accuracy
 
@@ -151,9 +141,8 @@ and the file name without .md in place of NAME (e.g. 2026-11-03-plan-review-tips
 
 Sam, the sandwich, is the face of The Sandwich Carer. Never put the owner's name, personal email or
 phone number in a post, a caption or a file name. If the source is a personal letter, leave out
-every name, number and detail that could identify anyone. The GitHub account that saves the posts
-is public too: if it shows their name, stop and ask them to sort that out first (see "Setting up,
-once").
+every name, number and detail that could identify anyone. The post file itself is public once it's
+on the website, so the same goes for every line of it.
 
 ## The six kinds of post
 
@@ -178,6 +167,16 @@ another mood with `sam:` when the post calls for it:
 
 Side-eye is for jargon and policies, never for a post about a person.
 
+## Designs
+
+Every post has a design, set with `design:`, which picks the images' colours. Use the usual,
+`classic`, unless they ask for another. They can also try each one in the post maker (step 1,
+**Design**): the images change as they click.
+
+{% for key, d in designs %}- `{{ key }}`: {% if key == "classic" %}the usual. Each kind of post has its own colour, as it always has.{% else %}{{ d.note | safe }}{% endif %}
+{% endfor %}
+Every design has the same room for words, so the character limits are the same in all of them.
+
 ## The file
 
 - **Name:** the day it goes up, then two to five words saying what it's about, in lower case and
@@ -186,8 +185,12 @@ Side-eye is for jargon and policies, never for a post about a person.
 - **Start from the starter** for its kind (below), and keep its fields in the same order. Leave
   out the note lines: each one starts with `#` right at the beginning of the line. Keep the
   caption's hashtag line: it's indented two spaces like the rest of the caption.
+- **One note of your own:** straight after the opening `---`, a note line with the file name, e.g.
+  `# 2026-11-03-plan-review-tips.md`. The website skips it, and the post maker takes the day and
+  the name from it, so even a copy of only the file's box keeps them.
 - Leave `date:` empty (the date in the file name is used). Keep `type` as it is and
-  `sample: false`. Keep `url: ""` until they send you the post's link.
+  `sample: false`. Keep `design: classic` unless they want another design (see "Designs"). Keep
+  `url: ""` until they send you the post's link.
 - Leave out `issue` unless they give you the number.
 - Put every text field in "double quotes", with no straight " or backslash inside it. A quote
   mark inside the text must be a curly one (“ ”). Apostrophes can stay as they are.
@@ -197,11 +200,9 @@ Side-eye is for jargon and policies, never for a post about a person.
   long words take more room. If something won't fit, cut words, never the meaning.
 - Leave no [square brackets] anywhere: the website treats them as unfinished.
 - To drop an optional field, delete its line. The starter says which fields are optional.
-- **If the website couldn't read a file** (its page never appears), look for a straight " inside
-  a quoted field, a missing closing quote, a backslash, a caption line not indented by exactly two
-  spaces, anything after `date:`, or something above the first `---`. If the studio page says
-  "No topic" and "Unknown type ''" for a file you wrote correctly, something is above its first
-  `---` on GitHub, even an empty line: have them delete it.
+- **If the post maker couldn't read a file** (it says which line has the slip), look for a
+  straight " inside a quoted field, a missing closing quote, a backslash, a caption line not
+  indented by exactly two spaces, or anything after `date:`.
 
 ## The caption
 
@@ -227,9 +228,9 @@ Check every point, and fix what fails:
 4. The edge lands on jargon or a policy, never a person.
 5. The caption follows "The caption", and its hook is under 125 characters.
 6. No [square brackets], no emoji outside the lights, and nothing that names the owner.
-7. The very first line is `---` and so is the last. Every text field is in double quotes, with no
-   straight " or backslash inside. `date:` is empty. Every caption line, the hashtags too, starts
-   with two spaces. `url` and `sample: false` are there.
+7. The very first line is `---`, the next is `#` and the file name, and the last is `---`. Every
+   text field is in double quotes, with no straight " or backslash inside. `date:` is empty. Every
+   caption line, the hashtags too, starts with two spaces. `url` and `sample: false` are there.
 
 ## The starters
 

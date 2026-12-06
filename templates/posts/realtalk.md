@@ -38,6 +38,13 @@ type: realtalk     # leave as it is
 #   none        No Sam on any image.
 sam: over-it
 
+# Design (optional): classic is the usual. The others change the colours, not the room for
+# words, so every limit here is the same in all three.
+#   classic     Each kind of post in its own colour. (the usual)
+#   paper       Quiet: cream pages and a band of the topic's colour.
+#   ink         Bold: dark pages and touches of the topic's colour.
+design: classic
+
 # The honest line. The big line on the tile, the Story and the website tile. Up to 55
 # characters (4 lines). The tile stays quiet; the caption does the talking.
 headline: "[The honest line]"

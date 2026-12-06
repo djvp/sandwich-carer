@@ -1,7 +1,8 @@
 # The Sandwich Carer — landing page
 
 Eleventy static site: one landing page, plus All posts (`/posts/`) and All tools (`/tools/`) pages, and
-Sam's moods (`/sam/`, not linked from the menu). No backend.
+Sam's moods (`/sam/`), the Post studio (`/studio/`) and the post maker (`/maker/`), none of them
+linked from the menu. No backend.
 Deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`), and again every
 morning (`.github/workflows/daily.yml` starts the deploy), so posts saved ahead appear on their day.
 GitHub switches scheduled workflows off after 60 days without a commit; re-enable it under Actions.
@@ -24,12 +25,11 @@ four newest; `/posts/` lists them all, filterable by topic. Front matter only, n
 shows on the site from its date (Sydney time): the site rebuilds every morning, so a post saved
 ahead appears on its day. The post studio shows every post straight away.
 
-**The owner's way, in Claude chat:** a Claude Project with Claude's instructions
-(`/studio/claude-instructions.md` on the live site, linked from `/studio/`) writes the post file
-from a source and walks them through saving it on GitHub (Add file in `src/posts/`). The website
-then makes the images (below). The instructions are built from `src/studio/claude-instructions.njk`
-plus the starters in `templates/posts/`, so they always match the site; keep the rules in that
-file in step with `CLAUDE.md`.
+**The owner's way:** she makes each post in the post maker (below), often from what her Claude
+Project wrote, and emails the post file to be put on the website. The Project follows Claude's
+instructions (`/studio/claude-instructions.md` on the live site, linked from `/studio/`), built
+from `src/studio/claude-instructions.njk` plus the starters in `templates/posts/` and the designs,
+so they always match the site; keep the rules in that file in step with `CLAUDE.md`.
 
 The easy way: copy the starter for its type from `templates/posts/` (one per type, every field
 explained, with its character limit). The bare minimum looks like this:
@@ -41,6 +41,7 @@ date: 2026-10-21
 category: disability        # disability | ageing | mental-health
 type: tip                   # breakdown | translation | howto | hottake | tip | realtalk
 sam: chuffed                # optional: which Sam (see /sam/); leave out for the usual one, none to hide him
+design: classic             # optional: classic | paper | ink (colours only); leave out for classic
 headline: The big line on the tile.
 text: The smaller line under it.
 url: "https://instagram.com/p/..."   # the original post; empty = preview note
@@ -97,6 +98,40 @@ A field longer than its limit gets an amber note in the studio and a line in the
 (or the slide would be red), but it may look crowded. The limits the studio checks live in
 `src/_data/charLimits.json`; keep them in step with the starters' comments.
 
+## Post maker
+
+`/maker/` (linked from the post studio) is where the owner makes a post: she picks the kind,
+topic, design and Sam, then fills in the words, pastes what her Claude Project wrote, opens a post
+file, or starts from a published post. The images change as she types, red where something needs
+fixing. When nothing is red she makes the images in the browser (the same feed PNGs, `story.png`
+and `caption.txt` as the export, as a zip, or on a phone straight to Photos or Instagram), posts
+them, and emails the post file: on a phone, "Share the post file" opens the share sheet with it
+as `<file name>.txt` (phones won't share `.md`); on a computer, "Download the post file" saves
+`<file name>.md` to attach.
+
+It draws with the site's own templates: `src/maker/slide-templates.11ty.js` precompiles
+`src/_includes/slides/` for nunjucks-slim in the browser, with the same filters
+(`src/assets/js/slide-filters.js`, also used by `eleventy.config.js`) and red checks
+(`src/assets/js/slide-check.js`) as the studio. Page: `src/maker/index.njk`; scripts:
+`src/assets/js/maker/`; styles: `src/assets/css/maker.css`. Its form,
+`src/assets/js/maker/fields.js`, follows the starters' fields and each template's slide order and
+"Fix this" messages: change it when they change.
+
+**A post file she sends goes live** like any post: save it in `src/posts/` under its own name
+(rename a `.txt` from a phone to `.md`). Its name is also its first line after `---`, a note
+the site skips (`# 2026-11-03-plan-review-tips.md`), so a post pasted into an email still has it.
+A changed post keeps its file name, so it replaces the old file. On GitHub: open `src/posts`, then Add file > Upload files, drop it in and commit. Or ask
+Claude Code to add it and push. It shows on the site from its date. To remove a post she asks;
+delete its file.
+
+**Designs:** a post picks one with `design:`; `classic`, the default, is the original look. To add
+or change one, edit its entry in `src/_data/designs.json` (`name` and `note` show in the maker's
+picker; `themes` gives each slide role a colour theme from `src/assets/css/slides/base.css`) and
+its styles under `.design-<key>` in `src/assets/css/slides/designs.css`. Change colours and
+decoration only, never sizes or positions, so the character limits hold. A new design shows in the
+maker and Claude's instructions by itself; add it to the design list in each starter in
+`templates/posts/` too.
+
 ## Wire up the real links
 
 Everything that isn't built yet is a facade: the click shows a "Preview" note instead of a dead link.
@@ -106,7 +141,7 @@ Everything that isn't built yet is a facade: the click shows a "Preview" note in
   header and footer (`src/_data/socials.json`); each one is a preview note until its link is set.
   A post's "View post" goes to its `url`, else the Instagram page, else the Facebook page.
   Set `"preview": false` to remove the PREVIEW pill in the nav.
-- `url` and `repo` in `site.json` go into Claude's instructions (the studio and GitHub links). On a
+- `url` in `site.json` goes into Claude's instructions (the post maker link). On a
   custom domain, change `url` there and `PATH_PREFIX` in `.github/workflows/deploy.yml` (to `/`).
 - `src/_data/tools.json` → per-tool store `url` (overrides the store link); `type` is `guide`,
   `checklist`, `template` or `script`. Set `samplePrice: false` once prices are real.
@@ -129,6 +164,8 @@ Everything that isn't built yet is a facade: the click shows a "Preview" note in
   and `_end.njk`; styles in `src/assets/css/slides/`
 - `src/studio/` — the Post studio pages, the post list the export reads (`manifest.njk`) and Claude's
   instructions (`claude-instructions.njk`); `scripts/export-posts.mjs` — `npm run export`
+- `src/maker/` and `src/assets/js/maker/` — the post maker (see "Post maker"); post designs in
+  `src/_data/designs.json` and `src/assets/css/slides/designs.css`
 - `templates/posts/` — blank starter posts, one per type
 
 Design source: `Main.dc.html` (core design canvas). Sam's geometry is the v1 core design.

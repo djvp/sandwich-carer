@@ -39,6 +39,13 @@ type: translation  # leave as it is
 #   none        No Sam on any image.
 sam: side-eye
 
+# Design (optional): classic is the usual. The others change the colours, not the room for
+# words, so every limit here is the same in all three.
+#   classic     Each kind of post in its own colour. (the usual)
+#   paper       Quiet: cream pages and a band of the topic's colour.
+#   ink         Bold: dark pages and touches of the topic's colour.
+design: classic
+
 # What they said: the exact words from the source, copied word for word, with no extra quote
 # marks (the cover shows them struck out). If the sentence is longer, keep the jargon and mark
 # the cut with … at the start or end. On the cover, the Story and the website tile. Up to 95

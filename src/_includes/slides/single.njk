@@ -12,7 +12,7 @@
 {%- import "slides/_macros.njk" as s -%}
 
 {%- set problems = postProblems.slice() -%}
-{%- set themes = { hottake: "theme-tomato", tip: "theme-lettuce", realtalk: "theme-paper3" } -%}
+{%- set themes = { hottake: "tomato", tip: "lettuce", realtalk: "paper3" } -%}
 {%- if p.type == "hottake" -%}
   {%- set q = p.quote | text -%}
   {%- if not q %}{% set _ = problems.push("No quote: add the take as quote") %}{% set q = "[quote missing]" %}{% endif -%}
@@ -26,7 +26,7 @@
   {%- set src = p.source | text -%}
   {%- if p.type == "tip" and not src %}{% set _ = problems.push("No source: name where this came from, so a reader can check it") %}{% endif -%}
 {%- endif -%}
-<section class="slide slide-feed {{ themes[p.type] or 'theme-paper' }} fam-single single-{{ p.type }}" data-slide="feed-1"{{ s.problems(problems) }}>
+<section class="slide slide-feed {{ s.theme(look, p.type + "-cover", themes[p.type] or "paper") }} fam-single single-{{ p.type }}" data-slide="feed-1"{{ s.problems(problems) }}>
   {{ s.head(cat, 1, 1) }}
   <div class="s-body single-body">
     {%- if postTypes[p.type] %}
