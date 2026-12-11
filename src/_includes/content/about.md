@@ -1,4 +1,4 @@
-We started The Sandwich Carer because we've been there. Supporting a parent through aged care and a family member through the NDIS, we spent more time decoding letters, guidelines and phone menus than actually caring. If it took us that long, it was taking everyone else longer too. This is what we wish we'd had, and Sam is here to help with the translating.
+We started The Sandwich Carer because we've been there. Supporting a parent through aged care and a family member through the disability and mental health systems, we spent more time decoding letters, guidelines and phone menus than actually caring. If it took us that long, it was taking everyone else longer too. This is what we wish we'd had, and Sam is here to help with the translating.
 
 We're an independent Australian publication about disability, ageing and mental health support, for people who rely on these services, their families, and the carers in the middle.
 

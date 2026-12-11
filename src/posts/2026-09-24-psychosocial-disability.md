@@ -18,7 +18,7 @@ caption: |
 
   When you describe it, stick to everyday life: what’s hard, how often, and what helps. Include the bad days, not just the good ones.
 
-  Here’s what I’d do: jot down what’s got harder, with a real example of each.
+  Here’s what we’d do: jot down what’s got harder, with a real example of each.
 
   Source: [Letter, form or web page that used it], [date]. General information, not advice for your situation.
 

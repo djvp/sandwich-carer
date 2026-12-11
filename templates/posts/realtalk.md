@@ -57,7 +57,7 @@ text: "[The kind line under it]"
 # delete "Source: [source]." and keep the rest of that line.
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
-# characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
+# characters. Say what the source says, then how to use it ("Here's what we'd do"). Plain
 # English, acronyms spelled out, no promised outcomes, no emoji, no promise of when the
 # next post is coming, up to 3 hashtags. Type curly quotes and apostrophes here (’ “ ”): the
 # caption isn't curled for you.
@@ -66,7 +66,7 @@ caption: |
 
   [Name the hard thing plainly, in two or three short lines.]
 
-  [Here’s what I’d do this week: one or two small things.]
+  [Here’s what we’d do this week: one or two small things.]
 
   Source: [source]. General information, not advice for your situation.
 

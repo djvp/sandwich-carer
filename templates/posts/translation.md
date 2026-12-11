@@ -76,7 +76,7 @@ next: "[One thing to do next]"
 source: "[Name of the document or page], [date]"
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
-# characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
+# characters. Say what the source says, then how to use it ("Here's what we'd do"). Plain
 # English, acronyms spelled out, no promised outcomes, no emoji, no promise of when the
 # next post is coming, up to 3 hashtags. Type curly quotes and apostrophes here (’ “ ”): the
 # caption isn't curled for you.
@@ -85,7 +85,7 @@ caption: |
 
   [What it means, in the source’s own terms: two or three plain-English sentences.]
 
-  [Here’s what I’d do: the next step.]
+  [Here’s what we’d do: the next step.]
 
   Source: [source]. General information, not advice for your situation.
 

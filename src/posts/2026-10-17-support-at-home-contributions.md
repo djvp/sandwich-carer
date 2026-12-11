@@ -17,7 +17,7 @@ caption: |
 
   If you or someone you care for gets help at home through Support at Home, you might be asked to pay part of the cost. That’s the co-contribution. How much you pay depends on a means test.
 
-  Here’s what I’d do: before you sign, ask your provider for the costs in writing. If something doesn’t make sense, ask them to walk you through it.
+  Here’s what we’d do: before you sign, ask your provider for the costs in writing. If something doesn’t make sense, ask them to walk you through it.
 
   Source: [Support at Home letter or fact sheet], [date]. General information, not advice for your situation.
 

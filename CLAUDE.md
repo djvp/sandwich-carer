@@ -45,7 +45,7 @@ Field-by-field details for posts and tools are in `README.md`.
   `story.png`, `caption.txt`) and exits 1 if anything is red. Show the user the images before
   anything goes up. Online, the deploy does this itself for posts dated in the last 14 days or later.
 - **Write a caption:** hook first, under 125 characters (all people see before "more"); say what the
-  source says, then "here's what I'd do"; spell out acronyms; no emoji (the 🟢 🟡 🔴 lights in an
+  source says, then "here's what we'd do"; spell out acronyms; no emoji (the 🟢 🟡 🔴 lights in an
   update are the one exception); no promise of when the next post is coming; then
   `Source: <source>. General information, not advice for your situation.`, a save or share line,
   and `#Carers` plus the topic tag (`#Disability`, `#AgedCare` or `#MentalHealth`) and at most one more.
@@ -78,7 +78,7 @@ captions or images. Buyers' questions go to `contact` in `src/_data/site.json`.
 
 ## Voice
 
-- Plain English: warm, direct, occasionally funny. "Here's what I'd do" over "here are your options".
+- Plain English: warm, direct, occasionally funny. "Here's what we'd do" over "here are your options".
   Analogies over acronyms. Never make the reader feel uninformed.
 - Spell out every acronym the first time it appears. Australian spelling.
 - The edge (strikethrough, stamps, Sam's side-eye) lands on jargon, policies and forms, never on a

@@ -58,7 +58,7 @@ text: "[Who it's for, and how to ask]"
 source: "[Who said it], [page name], checked [date]"
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
-# characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
+# characters. Say what the source says, then how to use it ("Here's what we'd do"). Plain
 # English, acronyms spelled out, no promised outcomes, no emoji, no promise of when the
 # next post is coming, up to 3 hashtags. Type curly quotes and apostrophes here (’ “ ”): the
 # caption isn't curled for you.
@@ -67,7 +67,7 @@ caption: |
 
   [What the source says, in its own terms.]
 
-  [Here’s what I’d do.]
+  [Here’s what we’d do.]
 
   Source: [source]. General information, not advice for your situation.
 

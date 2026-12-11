@@ -90,7 +90,7 @@ take: "[Your take]"
 source: "[Name of the update], [date on it]"
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
-# characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
+# characters. Say what the source says, then how to use it ("Here's what we'd do"). Plain
 # English, acronyms spelled out, no promised outcomes, no emoji except the 🟢 🟡 🔴 lights, no
 # promise of when the next post is coming, up to 3 hashtags. Type curly quotes and apostrophes
 # here (’ “ ”): the caption isn't curled for you.

@@ -12,7 +12,7 @@ caption: |
 
   Carer Gateway funds short-term counselling for unpaid carers. It’s just for you, the carer, and you don’t need a referral from a general practitioner (GP).
 
-  Here’s what I’d do: contact Carer Gateway, say you’re a carer and you’d like to talk to a counsellor, and ask what’s available for you.
+  Here’s what we’d do: contact Carer Gateway, say you’re a carer and you’d like to talk to a counsellor, and ask what’s available for you.
 
   You don’t have to wait for a crisis to ask.
 

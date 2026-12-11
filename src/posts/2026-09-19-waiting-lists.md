@@ -5,7 +5,7 @@ category: ageing
 type: hottake
 quote: A waiting list is not a service.
 caption: |
-  Being on a waiting list isn’t the same as getting help. Here’s what I’d do while you wait.
+  Being on a waiting list isn’t the same as getting help. Here’s what we’d do while you wait.
 
   If the person you care for has been assessed and is now waiting for support to start, the gap between “approved” and “someone at the door” can be long. And it’s often carers who fill it.
 

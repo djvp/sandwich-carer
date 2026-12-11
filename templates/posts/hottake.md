@@ -57,7 +57,7 @@ quote: "[The take, in your own words]"
 # of that line.
 
 # Pasted under the images. The first line is the hook people see before "more": under 125
-# characters. Say what the source says, then how to use it ("Here's what I'd do"). Plain
+# characters. Say what the source says, then how to use it ("Here's what we'd do"). Plain
 # English, acronyms spelled out, no promised outcomes, no emoji, no promise of when the
 # next post is coming, up to 3 hashtags. Type curly quotes and apostrophes here (’ “ ”): the
 # caption isn't curled for you.
@@ -66,7 +66,7 @@ caption: |
 
   [Why you think it, in two or three short lines. Any fact says what the source says.]
 
-  [Here’s what I’d do.]
+  [Here’s what we’d do.]
 
   Hot take, so it’s an opinion. [A question back to readers.]
 
