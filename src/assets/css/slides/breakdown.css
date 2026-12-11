@@ -5,12 +5,12 @@
    (base.css). */
 
 /* ---------- Cover: the website tile, scaled up ---------- */
-/* The masthead sits at the top; the light previews stand on the foot, under a rule. */
+/* The masthead sits at the top; the light previews follow it, 56px down, under a rule. */
 .slide.fam-breakdown.bd-cover .s-body{gap:0}
 .slide.fam-breakdown .bd-mast{display:flex;flex-direction:column;gap:14px}
 .slide.fam-breakdown .bd-issue{color:var(--fg)}
 .slide.fam-breakdown .bd-subtitle{margin-top:4px}
-.slide.fam-breakdown .bd-preview{list-style:none;margin:auto 0 0;padding:44px 0 8px;border-top:4px solid var(--fg);display:grid;gap:34px}
+.slide.fam-breakdown .bd-preview{list-style:none;margin:56px 0 0;padding:44px 0 8px;border-top:4px solid var(--fg);display:grid;gap:34px}
 .slide.fam-breakdown .bd-preview li{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:26px;align-items:start}
 .slide.fam-breakdown .bd-preview .s-light{justify-self:stretch}
 .slide.fam-breakdown .bd-preview p{margin:0;font:400 38px/1.25 var(--body);color:var(--fg);text-wrap:pretty}
