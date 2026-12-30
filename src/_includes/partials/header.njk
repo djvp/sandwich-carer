@@ -1,0 +1,18 @@
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="{{ site.name }}, home">
+      {% include "partials/sam-brand.njk" %}
+      <b>the sandwich carer</b>
+    </a>
+    <ul class="nav-links">
+      <li class="hide-m"><a href="/posts/">Posts</a></li>
+      <li class="hide-m"><a href="/#about">About</a></li>
+      {#- Up to 820px wide the header has room for two logos: TikTok waits for the footer. -#}
+      {%- for s in socials %}
+      <li class="{{ 'hide-l' if s.key == 'tiktok' else 'hide-s' }}"><a href="{{ site.links[s.key] or '#' }}"{% if site.links[s.key] %} target="_blank" rel="noopener"{% else %} data-facade="{{ s.facade }}"{% endif %} aria-label="{{ s.name }}">{{ s.svg | safe }}</a></li>
+      {%- endfor %}
+      <li><a class="cta" href="/tools/"><span class="cta-long">Shop the tools</span><span class="cta-short">Tools</span></a></li>
+      {% if site.preview %}<li class="hide-xs"><button type="button" class="preview-pill" data-preview aria-label="What does Preview mean?">PREVIEW</button></li>{% endif %}
+    </ul>
+  </div>
+</header>

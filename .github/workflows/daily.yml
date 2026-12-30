@@ -1,0 +1,21 @@
+name: Daily rebuild
+
+# Every morning (about 6:20am in Sydney in summer, 5:20am in winter) the site is rebuilt, so a post
+# saved ahead appears on its day. It runs the deploy workflow rather than building here, so the
+# site is always built one way. GitHub switches off scheduled workflows in a public repository
+# after 60 days with no commits: if that happens, re-enable it under Actions → Daily rebuild.
+on:
+  schedule:
+    - cron: "17 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

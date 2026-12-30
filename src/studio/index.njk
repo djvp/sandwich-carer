@@ -1,0 +1,39 @@
+---
+layout: layouts/studio.njk
+title: Post studio
+permalink: /studio/
+eleventyExcludeFromCollections: true
+---
+<div class="studio-wrap">
+  <header class="studio-chrome">
+    <div class="studio-top"><a href="/">← Home</a><a href="/sam/">Sam's moods →</a></div>
+    <p class="eyebrow">Post studio</p>
+    <h1>Every post, ready for Instagram.</h1>
+    <p class="studio-lede">Each post is drawn here as the images you'd upload: portrait slides for the feed (4:5), in order, and a tall frame for Stories. The words come straight from the post's file, so change the file and the images change with it.</p>
+    <p class="studio-lede">To make a new post, use the <a href="/maker/">post maker</a>:</p>
+    <ol class="studio-steps">
+      <li>Write the post with Claude, using <a href="/studio/claude-instructions.md" download>Claude’s instructions</a>, or fill in the words yourself in the post maker.</li>
+      <li>In the post maker, press “Paste what Claude wrote”, paste it in and press “Use this post” (or press “Start a new post”), then choose the kind of post, the topic, the design and Sam.</li>
+      <li>Check nothing is red. Red means too much text, or something to fix, and it says what.</li>
+      <li>Copy the caption, press “Make the images”, then save them. Post them on Instagram and Facebook, and share the tall image to your Story.</li>
+      <li>Send the post file to the person who looks after the website: on a phone, press “Share the post file” and choose your email app; on a computer, press “Download the post file” and attach it to an email. The post shows on the website from its day.</li>
+    </ol>
+    <p class="studio-lede">Below is every post that’s been put on the website, even one waiting for its day: open one to download its images and caption. To change one, start from it in the post maker (“Start from a published post”), then send the post file again.</p>
+  </header>
+  {% for post in collections.postsNewest %}
+  {%- set pcat = categories[post.data.category] %}
+  {%- set studioKey = post | postKey %}
+  <section class="studio-post" id="{{ studioKey }}" data-post data-sample="{{ 'true' if post.data.sample else 'false' }}">
+    <div class="studio-post-head">
+      <div>
+        <h2>{{ post.data.title }}</h2>
+        <p class="studio-meta"><span class="topic"><span class="dot" style="background:{{ pcat.color }}" aria-hidden="true"></span>{{ pcat.label }}</span><span>{{ postTypes[post.data.type] }}</span><time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>{% if post.data.sample %}<span class="tag tag-sample">SAMPLE</span>{% endif %}</p>
+        <p class="studio-status" role="status" hidden></p>
+      </div>
+      <div class="studio-actions"><a class="btn btn-secondary" href="/studio/{{ studioKey }}/#download">Open and download</a></div>
+    </div>
+    <div class="studio-row">{% include "slides/slides.njk" %}</div>
+    {% include "partials/studio-notes.njk" %}
+  </section>
+  {% endfor %}
+</div>

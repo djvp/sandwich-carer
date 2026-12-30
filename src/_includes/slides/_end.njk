@@ -1,0 +1,25 @@
+{# The last slide of the breakdown and translation carousels. Howto ends on its checklist,
+   which is this same design (slides/howto.njk carries fam-end too): paper-3, an eyebrow, a
+   76px title, ticked lines on an ink-bordered card, the source at the foot, Sam chuffed
+   unless the post says `sam: none`. With only two lines it also carries a big bookmark,
+   Instagram's save mark.
+   Expects p, cat, mood, postProblems, n (this slide's number) and total from the including
+   template. #}
+{%- import "slides/_macros.njk" as s -%}
+<section class="slide slide-feed {{ s.theme(look, "end", "paper3") }} fam-end end-save" data-slide="feed-{{ n }}"{{ s.problems(postProblems) }}>
+  {{ s.head(cat, n, total) }}
+  <div class="s-body end-body">
+    <div class="end-main">
+      <svg class="end-mark" viewBox="0 0 120 150" aria-hidden="true"><path d="M16 12h88v126l-44-32-44 32z"/></svg>
+      <p class="s-eyebrow">Before you go</p>
+      <h3 class="s-title s-title-md">Save this one for later.</h3>
+      <ul class="end-card">
+        <li><span class="s-box" aria-hidden="true"></span><span class="end-item">Send it to someone else in the middle.</span></li>
+        <li><span class="s-box" aria-hidden="true"></span><span class="end-item">Follow for more in plain English.</span></li>
+      </ul>
+    </div>
+    {% if p.source | text %}<p class="s-source end-source">Source: {{ p.source | text | smart }}</p>{% endif %}
+  </div>
+  {{ s.foot("samChuffed" if mood else false) }}
+  {{ s.sample(p) }}
+</section>

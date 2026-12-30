@@ -1,0 +1,68 @@
+/* Post designs (src/_data/designs.json): a post picks one with `design:` in its file. Classic,
+   the default, is the look in the other slide files; the others change colours and decoration
+   only, never type sizes or spacing, so the character limits stay true for every design.
+   The templates give each slide of a design its theme (theme-ink), the design (design-ink) and
+   Classic's theme for that slide (classic-tomato), and the feed and Story wrappers set --topic,
+   the post's topic colour (src/_data/categories.json). Nothing here touches a Classic slide.
+
+   Contrast, worked out from the tokens in site.css: text under 60px reaches 4.5:1 on whatever
+   is behind it, display type (60px and over) 3:1. Paper on tomato is 3.29:1 and on lettuce
+   3.38:1, ink 3.74:1 and 3.64:1, so on those two only display type sits on the colour itself;
+   smaller words sit on paper or ink. Topic colours appear as text only where they reach it. */
+
+/* ---------- Every design ---------- */
+.slide[class*=" design-"]{--accent:var(--topic,var(--ink-4))}
+/* Each topic colour is the hue of one traffic light (lettuce and USEFUL's green, bread and
+   WATCH's amber, tomato and BURIED's red), so on a light's slide the accent is neutral and
+   never contradicts the light. The dot in the head still shows the topic. */
+.slide[class*=" design-"].bd-light{--accent:var(--ink-4)}
+/* An eyebrow on tomato or lettuce is a chip, and its padding is part of the layout the limits
+   were measured on. A design keeps the chip where Classic has one, whatever colour its slide
+   is (paper on a dark slide, ink on a light one), and has none where Classic has none. */
+.slide:is(.classic-tomato,.classic-lettuce) .s-eyebrow{width:fit-content;padding:10px 16px;border-radius:8px;color:var(--ink);background:var(--paper)}
+.slide:is(.classic-tomato,.classic-lettuce):is(.theme-paper,.theme-paper3,.theme-bread) .s-eyebrow{color:var(--paper);background:var(--ink)}
+.slide:is(.classic-paper,.classic-paper3,.classic-ink,.classic-bread) .s-eyebrow{padding:0}
+/* Labels that are bread on ink in Classic go ink on a light slide (bread on paper is 1.66:1). */
+.slide[class*=" design-"]:is(.theme-paper,.theme-paper3) :is(.tr-label,.story-means){color:var(--ink)}
+/* Two of Classic's colours are short of 4.5:1 for words this size, so the other designs fix
+   them: USEFUL is ink on its green (4.74:1; white is 3.0:1), and the "Jargon removed" stamp
+   sits on solid paper (4.58:1; the see-through paper over ink gives 4.09:1). */
+.slide[class*=" design-"] .s-light-useful{color:var(--ink)}
+.slide[class*=" design-"] .s-stamp:not(.s-stamp-light){background:var(--paper-2)}
+
+/* ---------- Ink: dark pages, cream type, the topic's colour as accents ---------- */
+/* A band of the topic's colour across the top of every image. */
+.slide.design-ink{background:linear-gradient(var(--accent),var(--accent)) 0 0/100% 24px no-repeat,var(--bg)}
+/* Sam keeps his ink outline: a paper edge, like a sticker, keeps him off the dark page. */
+.slide.design-ink .s-sam{filter:drop-shadow(4px 0 0 var(--paper)) drop-shadow(-4px 0 0 var(--paper)) drop-shadow(0 4px 0 var(--paper)) drop-shadow(0 -4px 0 var(--paper))}
+.slide.design-ink .s-peek{filter:drop-shadow(6px 0 0 var(--paper)) drop-shadow(-6px 0 0 var(--paper)) drop-shadow(0 6px 0 var(--paper)) drop-shadow(0 -6px 0 var(--paper))}
+.slide.design-ink .story-sam{filter:drop-shadow(8px 0 0 var(--paper)) drop-shadow(-8px 0 0 var(--paper)) drop-shadow(0 8px 0 var(--paper)) drop-shadow(0 -8px 0 var(--paper))}
+/* Rules, boxes and marks take the topic's colour; the step number is the topic's colour on
+   ink (display type, 3.64:1 at the least). */
+.slide.design-ink .bd-preview{border-top-color:var(--accent)}
+.slide.design-ink .bd-lamps{background:transparent;box-shadow:inset 0 0 0 3px var(--ink-2)}
+.slide.design-ink .tr-list{border-top-color:var(--accent)}
+.slide.design-ink .tr-list li:last-child{border-bottom-color:var(--accent)}
+.slide.design-ink .tr-box{border-color:var(--accent)}
+.slide.design-ink .howto-map li{border-color:var(--accent);color:var(--paper)}
+.slide.design-ink .howto-map-tick{background:var(--accent)}
+.slide.design-ink .howto-num{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 10px var(--accent)}
+.slide.design-ink .end-mark path{fill:var(--accent);stroke:var(--accent)}
+.slide.design-ink .end-card{border-color:var(--accent)}
+.slide.design-ink .story-arrow{color:var(--accent)}
+
+/* ---------- Paper: cream pages, ink type, a band of the topic's colour ---------- */
+/* The band runs across the top of the feed images, which the profile grid's 3:4 crop keeps
+   (it trims about 34px off each side): 24px at most, so it clears the sample ribbon (top:26px),
+   wide on the first image and a one-tile post, narrow inside. The Story isn't cropped and
+   Instagram's progress bar covers its top, so there it runs down the left edge, clear of a
+   quote mark hung in the margin (at 128px it hangs to x=36). A rule under the topic and count,
+   as in a newspaper, stops short of art in the top right: the "Jargon removed" stamp, and the
+   Story's Sam or arrow. */
+.slide.design-paper{--band:14px;--rule:164px;--rule-w:calc(100% - 176px);background:linear-gradient(var(--ink),var(--ink)) 88px var(--rule)/var(--rule-w) 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/100% var(--band) no-repeat,var(--bg)}
+.slide.design-paper:is(.bd-cover,.tr-cover,.howto-cover,.fam-single){--band:24px}
+.slide.design-paper.tr-cover{--rule-w:550px}
+.slide.slide-story.design-paper{--rule:318px;background:linear-gradient(var(--ink),var(--ink)) 88px var(--rule)/var(--rule-w) 2px no-repeat,linear-gradient(var(--accent),var(--accent)) 0 0/28px 100% no-repeat,var(--bg)}
+.slide.slide-story.design-paper:not(.story-art-none){--rule-w:390px}
+/* A tip's panel: paper on paper-3, edged in the topic's colour. */
+.slide.design-paper .s-panel{box-shadow:inset 8px 0 0 var(--accent)}

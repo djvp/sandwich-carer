@@ -1,0 +1,8 @@
+{
+  "breakdown": { "title": 28, "subtitle": 36, "lights[].text": 60, "lights[].detail": 160, "means": 150, "take": 90, "source": 110 },
+  "translation": { "jargon": 95, "meaning": 75, "points[]": 70, "next": 60, "source": 110 },
+  "howto": { "headline": 34, "text": 72, "steps[].title": 24, "steps[].text": 105, "steps[].jargon": 38, "checklist[]": 36, "source": 110 },
+  "hottake": { "quote": 70 },
+  "tip": { "headline": 50, "text": 120, "source": 50 },
+  "realtalk": { "headline": 55, "text": 120 }
+}
