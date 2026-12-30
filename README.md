@@ -7,7 +7,7 @@ Deploys to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`)
 morning (`.github/workflows/daily.yml` starts the deploy), so posts saved ahead appear on their day.
 GitHub switches scheduled workflows off after 60 days without a commit; re-enable it under Actions.
 
-Live demo: https://djvp.github.io/sandwich-carer/
+Live: https://sandwichcarer.com/
 
 ## Run it
 
@@ -44,7 +44,7 @@ sam: chuffed                # optional: which Sam (see /sam/); leave out for the
 design: classic             # optional: classic | paper | ink (colours only); leave out for classic
 headline: The big line on the tile.
 text: The smaller line under it.
-url: "https://instagram.com/p/..."   # the original post; empty = preview note
+url: "https://instagram.com/p/..."   # the original post; empty = no "View post" link
 ---
 ```
 
@@ -62,8 +62,7 @@ Fields by `type`:
 Every type also takes `caption`: the words pasted under the images (exported as `caption.txt`).
 In `means` and `take`, `~~two tildes~~` strike a word through.
 
-Every post in `src/posts/` is marked SAMPLE (set in `src/posts/posts.11tydata.json`). Set
-`"sample": false` there once the posts are real.
+Posts are real unless their own file says `sample: true` (a sample stays off the live site).
 
 ## Make the Instagram images
 
@@ -135,17 +134,14 @@ maker and Claude's instructions by itself; add it to the design list in each sta
 
 ## Wire up the real links
 
-Everything that isn't built yet is a facade: the click shows a "Preview" note instead of a dead link.
-
 - `src/_data/site.json` → `links.shop`, `links.facebook`, `links.instagram`, `links.tiktok`,
   `contact` (the email for buyers' questions). Facebook, Instagram and TikTok show as logos in the
-  header and footer (`src/_data/socials.json`); each one is a preview note until its link is set.
+  header and footer (`src/_data/socials.json`); each one is left out until its link is set.
   A post's "View post" goes to its `url`, else the Instagram page, else the Facebook page.
-  Set `"preview": false` at launch. The PREVIEW pill and the sample posts go, a tool with no store
-  link says "Coming soon", a logo or "View post" with no link is left out, and the footer links to
-  `/privacy/` (`src/privacy.njk`), which search engines can then list.
-- `url` in `site.json` goes into Claude's instructions (the post maker link). On a
-  custom domain, change `url` there and `PATH_PREFIX` in `.github/workflows/deploy.yml` (to `/`).
+  The site is live (`"preview": false`): a tool with no store link says "Coming soon", and a logo or
+  "View post" with no link is left out. `true` brings back the PREVIEW pill and the preview notes.
+- `url` in `site.json` goes into Claude's instructions (the post maker link). The
+  domain itself is set in the repo's Pages settings, with its DNS at Crazy Domains.
 - `src/_data/tools.json` → per-tool store `url` (overrides the store link); `type` is `guide`,
   `checklist`, `template` or `script`. Set `samplePrice: false` once prices are real.
   `featured: true` shows a tool on the home page (keep three); every tool is on `/tools/`.

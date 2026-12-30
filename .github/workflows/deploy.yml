@@ -27,9 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # The site lives at https://<user>.github.io/<repo>/. On a custom domain, make this "/" (and
-      # change url in src/_data/site.json).
-      - run: echo "PATH_PREFIX=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
+      # The site lives at the top of its own domain, https://sandwichcarer.com/ (set in the repo's
+      # Pages settings; the address is also url in src/_data/site.json), so it needs no PATH_PREFIX.
       - run: npx @11ty/eleventy
       # The Instagram images and caption of every post dated in the last 14 days or later, to
       # download from its page in the post studio (/studio/<file name>/). A post with something

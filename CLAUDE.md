@@ -5,7 +5,7 @@ scripts) on disability, ageing and mental health support, written for carers. Bu
 Diego (Clintel Systems).
 
 Eleventy static site. A push to `main` deploys to GitHub Pages in about a minute
-(`.github/workflows/deploy.yml`). Live: https://djvp.github.io/sandwich-carer/
+(`.github/workflows/deploy.yml`). Live: https://sandwichcarer.com/
 
 ## Commands
 
@@ -59,11 +59,10 @@ Field-by-field details for posts and tools are in `README.md`.
 - **Edit the About text:** `src/_includes/content/about.md`, plain Markdown. The three panels under
   it (Independent, Unaffiliated, Not advice) are in `src/index.njk`.
 - **Real links:** `src/_data/site.json`, including `contact` (buyers' questions) and the Facebook,
-  Instagram and TikTok links (their logos show a preview note until set). Set `"preview": false` at
-  launch: the Preview badge and the sample posts go, a tool with no store link says "Coming soon",
-  a social logo or "View post" with no link is left out, and the footer links to the privacy page.
-  Then delete the sample posts. On a custom domain, change `url` in `site.json` and `PATH_PREFIX` in
-  `.github/workflows/deploy.yml`.
+  Instagram and TikTok links. The site is live (`"preview": false`): a tool with no store link says
+  "Coming soon", and a social logo or "View post" with no link is left out until its link is set.
+  The domain is set in the repo's Pages settings and as `url` in `site.json`; its DNS is at
+  Crazy Domains.
 
 ## Working with the owner
 
