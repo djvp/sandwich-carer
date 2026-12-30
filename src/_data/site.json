@@ -6,9 +6,10 @@
   "url": "https://sandwichcarer.com",
   "repo": "https://github.com/djvp/sandwich-carer",
   "preview": false,
+  "autoPost": false,
   "links": {
     "shop": "",
-    "facebook": "",
+    "facebook": "https://www.facebook.com/the.sandwich.carer/",
     "instagram": "",
     "tiktok": ""
   },

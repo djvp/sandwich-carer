@@ -52,6 +52,20 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  # Hands over to social.yml, which puts today's post on Facebook and Instagram (if autoPost is
+  # true in src/_data/site.json). Its own workflow,
+  # so a newer deploy (cancel-in-progress, above) can't stop it halfway through a post.
+  social:
+    needs: [build, deploy]
+    if: needs.build.outputs.images == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run social.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=post
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   images:
     needs: [build, deploy]
     if: needs.build.outputs.images != 'success'

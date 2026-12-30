@@ -35,6 +35,11 @@ Field-by-field details for posts and tools are in `README.md`.
 - **Designs:** a post picks one with `design:` (`src/_data/designs.json`, styles in
   `src/assets/css/slides/designs.css`); `classic` is the default. Designs change colours and
   decoration only, never sizes or positions, so the character limits hold in all of them.
+- **Facebook and Instagram:** when `autoPost` is `true` in `src/_data/site.json`, a post dated today goes
+  on both by itself a few minutes after it goes on the website, and a post dated ahead goes out on its
+  morning. It never goes twice. `social: false` in a post keeps it off both; a filled-in `url` means it was
+  posted by hand, so it's left alone. When `autoPost` is `false`, posting is by hand. README, "Automatic
+  posting", has the setup and what to do if one fails. Never ask for or accept Meta's key in a chat.
 - **Pick Sam for a post:** add `sam:` with a mood name from `src/_data/samMoods.json` (calm, chuffed,
   talking, side-eye, gobsmacked, over-it), or `none` to leave him off. Without it the post gets the
   usual Sam for its type. The moods are shown at `/sam/`. Side-eye is for jargon and policies, never
@@ -102,7 +107,8 @@ let her choose. For anything on a web page, open the built page in Chrome and lo
 **5. Show her, in the chat.** This replaces the dev server step in "Before publishing".
 
 - **A post:** the headline, the words, the caption, the type and topic, and the day it will show, with
-  its images from `exports/<file name>/` if you can show pictures. Ask "Shall I put it live?"
+  its images from `exports/<file name>/` if you can show pictures. If `autoPost` is on, say it will go on
+  Facebook and Instagram too, and that an Instagram post can only be deleted by hand. Ask "Shall I put it live?"
 - **Anything else:** what will change and on which pages, before and after, with a picture of the page if
   you can show one. Say so if it changes the look of the whole site, or could stop the site or the post
   maker working. Ask "Shall I put it live?"
@@ -122,12 +128,14 @@ pull request" herself: nobody has to approve it. Never force-push.
 
 - **A post:** it's on the home page and at /posts/ about a minute after the push, or on the morning of
   its date if that's later. Give her the link to /posts/. Its Instagram images are at
-  `/studio/<file name>/` a few minutes after that.
+  `/studio/<file name>/` a few minutes after that. If `autoPost` is on, it's on Facebook and Instagram a
+  few minutes later too.
 - **Anything else:** it's live about a minute after the push. Give her the link to the page. If you can,
   check that the deploy finished; if it failed, the site stays as it was, so fix it or undo the change.
 
 **If she says "undo that":** undo the last thing she asked for in this chat, and nothing else. Say what
-will change and wait for a yes. Then revert that commit and push to `main`. If you're not sure what
+will change and wait for a yes. Then revert that commit and push to `main`. If it was a post that's already
+on Facebook or Instagram (`src/_data/socialPosts.json`), tell her to delete it there herself. If you're not sure what
 "that" is, ask. If something is broken and you can't fix it, or it's about the domain or GitHub's
 settings, tell her to contact Diego.
 

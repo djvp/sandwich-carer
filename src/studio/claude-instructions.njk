@@ -82,13 +82,19 @@ Give these steps with the real file name in place of FILE (e.g. 2026-11-03-plan-
    **Save or share the feed images** and **Save or share the Story image** put them straight into
    your photos, or into Instagram. A Did you know?, Hot take or Looking after you post has one
    feed image, feed-01.png.
-8. Post it on Instagram: upload the feed images in order (feed-01 first) and paste the caption.
+{% if site.autoPost %}8. Don't post it on Facebook or Instagram yourself: the website does that, a few minutes after step 11,
+   or on the morning of its day if that's later. It posts the feed images with the caption, then the
+   Story. (To keep a post off both, tell Claude so when you put it live.)
+9. If you want a Link sticker on the Story, that's the one thing the website can't add.
+10. Leave **The post’s link on Instagram or Facebook** in step 6 empty. A link there means you've
+    posted it by hand, so the website won't.
+{% else %}8. Post it on Instagram: upload the feed images in order (feed-01 first) and paste the caption.
    Post the same images and caption on Facebook.
 9. Share story.png to your Story, and add a Link sticker in the empty space at the bottom, which
    is left for it. Link it to the new post (on the post, tap the share button, then Copy link).
 10. If you like, paste that link into **The post’s link on Instagram or Facebook** in step 6, so
     "View post" on the website goes straight to it.
-11. Put it on the website. In step 6, press **Copy the post**, then **Open Put it live** (or your bookmark:
+{% endif %}11. Put it on the website. In step 6, press **Copy the post**, then **Open Put it live** (or your bookmark:
     https://claude.ai/code?repositories={{ site.repo | replace("https://github.com/", "") | safe }}&prompt=Put%20this%20live%3A%0A%0A),
     paste the post under "Put this live:" and send it. Claude shows you the post and asks before it
     goes up. It shows on the website from its day.

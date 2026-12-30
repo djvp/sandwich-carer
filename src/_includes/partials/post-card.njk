@@ -59,8 +59,11 @@
     <span class="post-type">{{ postTypes[p.type] }}</span>
     <time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>
     {% if p.sample %}<span class="tag tag-sample">SAMPLE</span>{% endif %}
-    {#- The post on Facebook or Instagram (its url), else the Instagram page, else the Facebook page. -#}
-    {%- set viewUrl = p.url or site.links.instagram or site.links.facebook %}
+    {#- The post on Facebook or Instagram (its url, or where automatic posting put it), else the
+        Instagram page, else the Facebook page. -#}
+    {%- set postKeyed = post | postKey -%}
+    {%- set posted = socialPosts[postKeyed] or {} -%}
+    {%- set viewUrl = p.url or (posted.instagram and posted.instagram.url) or (posted.facebook and posted.facebook.url) or site.links.instagram or site.links.facebook %}
     {% if viewUrl or site.preview %}<a class="view" href="{{ viewUrl or '#' }}"{% if viewUrl %} target="_blank" rel="noopener"{% else %} data-facade="this post on Instagram"{% endif %}>View post →</a>{% endif %}
   </footer>
 </article>

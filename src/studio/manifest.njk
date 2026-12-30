@@ -4,6 +4,6 @@ eleventyExcludeFromCollections: true
 ---
 [
 {%- for post in collections.postsNewest %}
-  {"slug": {{ post | postKey | dump | safe }}, "date": "{{ post.date | isoDate }}", "type": {{ post.data.type | text | dump | safe }}, "title": {{ post.data.title | text | dump | safe }}, "sample": {{ "true" if post.data.sample else "false" }}, "caption": {{ post.data.caption | text | dump | safe }}, "warnings": {{ post.data | overLimits(charLimits) | dump | safe }}}{% if not loop.last %},{% endif %}
+  {"slug": {{ post | postKey | dump | safe }}, "date": "{{ post.date | isoDate }}", "type": {{ post.data.type | text | dump | safe }}, "title": {{ post.data.title | text | dump | safe }}, "sample": {{ "true" if post.data.sample else "false" }}, "url": {{ post.data.url | text | dump | safe }}, "social": {{ "false" if post.data.social === false else "true" }}, "caption": {{ post.data.caption | text | dump | safe }}, "warnings": {{ post.data | overLimits(charLimits) | dump | safe }}}{% if not loop.last %},{% endif %}
 {%- endfor %}
 ]

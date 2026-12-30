@@ -1,0 +1,70 @@
+name: Post to Facebook and Instagram
+
+# Started by deploy.yml once the site and its images are up. It does nothing until
+# autoPost is true in src/_data/site.json, and needs the secret META_PAGE_TOKEN (README, "Automatic posting").
+# Run by hand (Actions → this workflow → Run workflow) it only checks the setup, unless told to post.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check: say what's due, post nothing. post: put it up for real."
+        type: choice
+        options: [check, post]
+        default: check
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+# One at a time, and never stopped halfway.
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+jobs:
+  social:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PROBLEMS_FILE: /tmp/problems.md
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "BEFORE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Check the setup
+        if: inputs.mode == 'check'
+        run: node scripts/post-social.mjs --check
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      - name: Post what's due
+        if: inputs.mode == 'post'
+        run: node scripts/post-social.mjs
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      # The new links go on the website's "View post". A rebuild finds nothing left to post.
+      - name: Rebuild the website if anything went up
+        if: always() && inputs.mode == 'post'
+        run: |
+          git fetch -q origin main
+          if ! git diff --quiet "$BEFORE" origin/main -- src/_data/socialPosts.json; then
+            gh workflow run deploy.yml --ref main
+          fi
+      - name: Tell Diego
+        if: failure() && inputs.mode == 'post'
+        run: |
+          title="A post didn't reach Facebook or Instagram"
+          [ -s "$PROBLEMS_FILE" ] || echo "- The posting job broke before it could say why." > "$PROBLEMS_FILE"
+          printf '\nDetails: %s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> "$PROBLEMS_FILE"
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file "$PROBLEMS_FILE"
+          else gh issue create --title "$title" --assignee djvp --body-file "$PROBLEMS_FILE"; fi

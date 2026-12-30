@@ -97,6 +97,44 @@ A field longer than its limit gets an amber note in the studio and a line in the
 (or the slide would be red), but it may look crowded. The limits the studio checks live in
 `src/_data/charLimits.json`; keep them in step with the starters' comments.
 
+## Automatic posting
+
+With `"autoPost": true` in `src/_data/site.json`, a post goes on Facebook and Instagram by itself, a few
+minutes after it goes on the website: its feed images with the caption, then its Story (with no link
+sticker: Meta doesn't let apps add one). A post saved ahead goes out on its morning.
+
+- **What goes:** posts dated today or yesterday (Sydney time), with nothing red. Left alone: samples, a
+  post with `social: false`, and a post whose `url` is filled in (somebody posted it by hand).
+- **Never twice:** `src/_data/socialPosts.json` records each post on each place. The website's "View
+  post" uses the links in it. Editing a post on the website doesn't change what's already on Facebook or
+  Instagram, and Instagram posts can only be deleted by hand.
+- **If something fails,** an issue is opened for `djvp`, saying what to do. A clear refusal is tried
+  again at the next deploy. If Meta's answer was lost, the entry stays `"started"` and isn't tried again:
+  look at the account, then delete that entry (to try again) or set it to `{ "status": "done" }`.
+- **Files:** `scripts/post-social.mjs`, `.github/workflows/social.yml` (started by `deploy.yml`).
+  `npm run test:social` tests it against a pretend Meta.
+
+### Setting it up
+
+It needs a Facebook **Page** (Meta doesn't let apps post to a personal profile) with a professional
+Instagram account linked to it. Meta moves its menus around, so names may differ a little.
+
+1. At developers.facebook.com, signed in as somebody who runs the Page, create an app of the Business
+   type. It never needs App Review: it only posts to accounts its own people run.
+2. In the app's settings, set the privacy policy to https://sandwichcarer.com/privacy/ and switch the app
+   to **Live**. In Development mode, only the app's own people can see what it posts.
+3. In the Graph API Explorer, choose the app, then get a **User token** with `pages_show_list`,
+   `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`, `instagram_content_publish` (and
+   `business_management` if the Page is in a business portfolio). Pick the Page and the Instagram account.
+4. Open that token in the Access Token Debugger and press **Extend**. Put the extended token back in the
+   Explorer and run `me/accounts`: the Page's own `access_token` is the key. It has no end date, but
+   stops working if that person changes their password or removes the app.
+5. Save the key, pasting it when asked: `gh secret set META_PAGE_TOKEN -R djvp/sandwich-carer`. Never put
+   it in a file, a chat or an issue.
+6. Set `links.instagram` in `site.json` (posting only goes to that account). Run Actions → Post to
+   Facebook and Instagram, on **check**: it names the two accounts and posts nothing.
+7. Set `"autoPost": true` and push.
+
 ## Post maker
 
 `/maker/` (linked from the post studio) is where the owner makes a post: she picks the kind,
@@ -145,7 +183,7 @@ maker and Claude's instructions by itself; add it to the design list in each sta
 - `src/_data/tools.json` → per-tool store `url` (overrides the store link); `type` is `guide`,
   `checklist`, `template` or `script`. Set `samplePrice: false` once prices are real.
   `featured: true` shows a tool on the home page (keep three); every tool is on `/tools/`.
-- Each post's `url` → the original Facebook/Instagram post.
+- Each post's `url` → the original Facebook/Instagram post, if it was posted by hand.
 
 ## Where things live
 

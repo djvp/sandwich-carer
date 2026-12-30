@@ -16,7 +16,9 @@
 //   --zip             also put each post's images and caption in <file name>.zip; a post with
 //                     something to fix gets no images at all, so nobody posts a red one. Those
 //                     posts are reported, but the exit code is 0: non-zero means the export
-//                     itself broke (no Chrome, the fonts didn't load, a page timed out).
+//                     itself broke (no Chrome, the fonts didn't load, a page timed out). It also
+//                     makes social/: the same images as JPEGs (all Instagram takes from an app),
+//                     with their words as alt text, for scripts/post-social.mjs.
 // A site built for a sub-path (PATH_PREFIX=/sandwich-carer/) is served as it would be online.
 import { spawnSync } from 'node:child_process';
 import { createServer } from 'node:http';
@@ -145,12 +147,21 @@ try {
     mkdirSync(dir, { recursive: true });
     // Clear the last export of this post, so a slide that's gone doesn't linger.
     for (const f of readdirSync(dir)) if (/^(feed-\d+|story)\.png$|^caption\.txt$/.test(f)) rmSync(join(dir, f));
+    const socialDir = join(dir, 'social');
+    rmSync(socialDir, { recursive: true, force: true });
+    if (zip) mkdirSync(socialDir);
     const names = [];
+    const social = [];
     for (const el of await page.$$('[data-slide]')) {
       const id = await el.evaluate((e) => e.dataset.slide);
       const name = fileName(id);
       await el.screenshot({ path: join(dir, `${name}.png`) });
       names.push(name);
+      if (zip) {
+        await el.screenshot({ path: join(socialDir, `${name}.jpg`), type: 'jpeg', quality: 95 });
+        const alt = (await el.evaluate((e) => e.innerText)).replace(/\s+/g, ' ').trim();
+        social.push({ file: `${name}.jpg`, alt: [...alt].slice(0, 1000).join('') });
+      }
     }
     if (post.caption) writeFileSync(join(dir, 'caption.txt'), `${post.caption.trim()}\n`);
 
@@ -181,7 +192,13 @@ try {
       if (stop) {
         // Not ready: no images at all, so nobody posts one with a red mark on it.
         for (const f of files) rmSync(join(dir, f), { force: true });
+        rmSync(socialDir, { recursive: true, force: true });
       } else {
+        writeFileSync(join(socialDir, 'images.json'), JSON.stringify({
+          stamp: Date.now().toString(36),
+          feed: social.filter((i) => i.file.startsWith('feed-')),
+          story: social.find((i) => i.file === 'story.jpg'),
+        }));
         const made = spawnSync('zip', ['-q', '-j', zipFile, ...files.map((f) => join(dir, f))], { stdio: 'inherit' });
         if (made.status !== 0) {
           stop = true;
