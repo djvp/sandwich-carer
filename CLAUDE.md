@@ -69,6 +69,7 @@ Field-by-field details for posts and tools are in `README.md`.
 Diego works from `/Users/admin/sandwich-carer` on his Mac. Anywhere else (claude.ai/code, another
 computer), assume you're helping the owner. She isn't technical: one step at a time, plain words, no
 Git terms. She pastes, attaches or links something and says "put this live". You do the rest.
+She can change anything on the site, not just posts: her yes is enough, and nothing waits for Diego.
 
 **1. Get the whole thing.** For a Claude artifact link, open it if you can. If you can't, ask her to
 copy its text into the chat or download it and attach it. Never guess at what you can't see.
@@ -81,13 +82,13 @@ with no name is fine.
 **3. Work out what it is.** Choose the post type and topic yourself and say which you chose: she can
 change them. Only ask when you can't tell a post from something to sell or a web page.
 
-| She gives you | What you do | Who says yes |
-|---|---|---|
-| A finished post file (starts with `---`) | Save it in `src/posts/` under its own file name, words unchanged | She does |
-| An artifact, notes or a draft for a post | Write the post from the starter for its type in `templates/posts/`, following Accuracy, Voice and "Write a caption" | She does |
-| A change to a post, or a post to take down | Edit or delete that one file | She does |
-| A tool to sell (guide, checklist, template, script) | Never put the file itself in this repo: everything here is public, so it would be free to anyone. Add only its entry in `src/_data/tools.json`, with "Price to be confirmed" if she hasn't set a price. She sends Diego the file herself | Diego |
-| A web page, or a change to the site's text, links, design or code | Rebuild it with the site's own templates and styles. Never paste an artifact's HTML, scripts or fonts in | Diego |
+| She gives you | What you do |
+|---|---|
+| A finished post file (starts with `---`) | Save it in `src/posts/` under its own file name, words unchanged |
+| An artifact, notes or a draft for a post | Write the post from the starter for its type in `templates/posts/`, following Accuracy, Voice and "Write a caption" |
+| A change to a post, or a post to take down | Edit or delete that one file |
+| A tool to sell (guide, checklist, template, script) | Never put the file itself in this repo: everything here is public, so it would be free to anyone. Add only its entry in `src/_data/tools.json`, with "Price to be confirmed" if she hasn't set a price. The file itself goes in her store |
+| A web page, or a change to the site's text, links, design or code | Rebuild it with the site's own templates and styles. Never paste an artifact's HTML, scripts or fonts in. For a new page, ask her where it should be linked from |
 
 With no day given, a post goes up today, Sydney time (`TZ=Australia/Sydney date +%F`). If she tells her
 own story as "I", ask whether to keep "I" or make it "we".
@@ -102,7 +103,9 @@ let her choose. For anything on a web page, open the built page in Chrome and lo
 
 - **A post:** the headline, the words, the caption, the type and topic, and the day it will show, with
   its images from `exports/<file name>/` if you can show pictures. Ask "Shall I put it live?"
-- **Anything Diego checks:** what will change. Ask "Shall I send it to Diego to check?"
+- **Anything else:** what will change and on which pages, before and after, with a picture of the page if
+  you can show one. Say so if it changes the look of the whole site, or could stop the site or the post
+  maker working. Ask "Shall I put it live?"
 
 Wait for a yes.
 
@@ -111,24 +114,22 @@ user.name` and `user.email`. Unless they're "The Sandwich Carer" or "Claude" wit
 them for this repo to "Claude" and `noreply@anthropic.com`. Keep her name out of branch names and
 pull requests too.
 
-- **Only files in `src/posts/` changed:** commit, get the latest `main`, and push to `main`. If
-  that's refused, open a pull request and walk her through pressing "Merge pull request".
-- **Anything else changed:** start a new branch from the latest `main`, push it, open a pull request and
-  ask `djvp` (Diego) to review it. Don't merge it. Then go back to `main`, so the next post doesn't
-  carry this with it. For a new page, ask Diego in the pull request where it should be linked from.
+Commit, get the latest `main`, build again if that brought anything in, and push to `main`. Do this for
+every kind of change. If the push is refused, open a pull request and walk her through pressing "Merge
+pull request" herself: nobody has to approve it. Never force-push.
 
 **7. Tell her what happened.**
 
 - **A post:** it's on the home page and at /posts/ about a minute after the push, or on the morning of
   its date if that's later. Give her the link to /posts/. Its Instagram images are at
   `/studio/<file name>/` a few minutes after that.
-- **Anything with Diego:** it isn't on the website yet, there's nothing for her to press, and it's worth
-  a message to Diego to say it's waiting.
+- **Anything else:** it's live about a minute after the push. Give her the link to the page. If you can,
+  check that the deploy finished; if it failed, the site stays as it was, so fix it or undo the change.
 
 **If she says "undo that":** undo the last thing she asked for in this chat, and nothing else. Say what
-will change and wait for a yes. If it was a post, revert that commit and push to `main`. If it's with
-Diego, close the pull request. If you're not sure what "that" is, ask. For anything else that looks
-broken, tell her to contact Diego.
+will change and wait for a yes. Then revert that commit and push to `main`. If you're not sure what
+"that" is, ask. If something is broken and you can't fix it, or it's about the domain or GitHub's
+settings, tell her to contact Diego.
 
 ## Before publishing
 
