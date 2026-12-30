@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
+{%- set shopOpen = site.preview or (tools | onSale(site.links.shop) | length) > 0 -%}
 <main id="top">
 <section class="hero">
   <div class="wrap">
@@ -16,7 +17,7 @@ layout: layouts/base.njk
       </div>
       <div class="ctas">
         <a class="btn btn-primary" href="/#posts">See the latest posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-secondary" href="/tools/">Shop the tools</a>
+        <a class="btn btn-secondary" href="/tools/">{{ "Shop" if shopOpen else "See" }} the tools</a>
       </div>
     </div>
     <div class="stage">
@@ -50,7 +51,7 @@ layout: layouts/base.njk
       {% for post in collections.postsLive | head(4) %}{% include "partials/post-card.njk" %}{% endfor %}
     </div>
     <div class="more">
-      <a class="btn btn-primary" href="/posts/">See all {{ collections.postsLive | length }} posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-primary" href="/posts/">See all {% if (collections.postsLive | length) > 1 %}{{ collections.postsLive | length }} {% endif %}posts <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p>Every post goes up on Facebook and Instagram first. The back catalogue keeps them all in one place, sorted by topic.</p>
     </div>
   </div>
@@ -63,7 +64,7 @@ layout: layouts/base.njk
         <p class="eyebrow">Tools</p>
         <h2>Tools you can fill in, print and take to the meeting.</h2>
       </div>
-      <p class="note">Guides, checklists, templates and scripts. Buy once, download, keep. No subscription, no account. Prices shown are placeholders until the store is live.</p>
+      <p class="note">Guides, checklists, templates and scripts. {% if shopOpen %}Buy once, download, keep. No subscription, no account.{% if site.preview %} Prices shown are placeholders until the store is live.{% endif %}{% else %}Coming soon.{% endif %}</p>
     </div>
     <div class="guides guides-featured">
       {% for t in tools | featured %}{% include "partials/tool-card.njk" %}{% endfor %}

@@ -54,12 +54,15 @@ Field-by-field details for posts and tools are in `README.md`.
 - **Add a tool:** one entry in `src/_data/tools.json`. `type` is `guide`, `checklist`, `template` or
   `script`; `url` is the product's store link. `featured: true` puts it on the home page; keep three
   featured, one per topic where possible.
+- **Privacy page:** `src/privacy.njk`. Every line must stay true: update it in the same change as
+  anything that handles people's details (visitor stats, an email sign-up form, the shop).
 - **Edit the About text:** `src/_includes/content/about.md`, plain Markdown. The three panels under
   it (Independent, Unaffiliated, Not advice) are in `src/index.njk`.
 - **Real links:** `src/_data/site.json`, including `contact` (buyers' questions) and the Facebook,
   Instagram and TikTok links (their logos show a preview note until set). Set `"preview": false` at
-  launch to remove the Preview badge, and `"sample": false` in `src/posts/posts.11tydata.json` once
-  the posts are real. On a custom domain, change `url` in `site.json` and `PATH_PREFIX` in
+  launch: the Preview badge and the sample posts go, a tool with no store link says "Coming soon",
+  a social logo or "View post" with no link is left out, and the footer links to the privacy page.
+  Then delete the sample posts. On a custom domain, change `url` in `site.json` and `PATH_PREFIX` in
   `.github/workflows/deploy.yml`.
 
 ## Working with the owner

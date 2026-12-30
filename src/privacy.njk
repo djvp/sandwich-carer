@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+title: Privacy
+description: What The Sandwich Carer website knows about you, in plain English.
+permalink: /privacy/
+eleventyComputed:
+  noindex: "{{ 'true' if site.preview else '' }}"
+---
+{#- Linked from the footer once site.preview is off. Check every line still holds when anything that
+    handles people's details is added (visitor stats, an email sign-up form, the shop). -#}
+<main class="archive">
+  <div class="wrap">
+    <header class="archive-head">
+      <a class="back" href="/">← Home</a>
+      <p class="eyebrow">Privacy</p>
+      <h1>What we know about you.</h1>
+      <p class="lede">Not much. We don’t track you, we don’t sell anything about you, and we don’t know who you are unless you email us.</p>
+    </header>
+    <div class="policy">
+      <h2>When you visit</h2>
+      <p>There are no accounts, forms or comments on this website, so there’s nothing for you to fill in. We don’t set cookies, count visitors or run ads.</p>
+      <p>Two companies help the website work, and each one sees your IP address (the number that identifies your internet connection):</p>
+      <ul>
+        <li><b>GitHub</b> hosts the website, and records visitors’ IP addresses for security. Here’s <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>.</li>
+        <li><b>Google</b> supplies the fonts, so your browser asks Google for them. Here’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
+      </ul>
+      <p>We can’t see those records. Both companies are based in the United States, so they may be kept outside Australia.</p>
+
+      <h2>When you email us</h2>
+      <p>We see your email address and whatever you tell us. We use it to answer you, and that’s it: we won’t add you to a list or pass it on. Our email is with Gmail, so Google stores it.</p>
+      <p>Please leave out anything we don’t need, like an NDIS or Medicare number, or someone else’s medical details.</p>
+      <p>Want to know what we’ve kept, or want it deleted? Ask us and we’ll do it.</p>
+
+      <h2>When you leave our website</h2>
+      <p>Some links go to other websites, like Facebook or Instagram. They have their own privacy policies, and those apply once you’re there.</p>
+
+      <h2>Questions or complaints</h2>
+      <p>Email us at <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>. To read about your privacy rights, go to the <a href="https://www.oaic.gov.au/privacy" target="_blank" rel="noopener">Office of the Australian Information Commissioner</a>.</p>
+      <p class="note">Last updated 30 December 2026. If this changes, we’ll update this page.</p>
+    </div>
+  </div>
+</main>

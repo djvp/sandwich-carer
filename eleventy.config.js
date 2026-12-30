@@ -46,7 +46,7 @@ export default function (eleventyConfig) {
   );
   // The home page and All posts show a post from its date (Sydney time) on, so a post saved ahead
   // appears on its day: the site rebuilds every morning (.github/workflows/daily.yml). Samples
-  // always show. Left out: a file whose front matter wasn't read (no type: something above its
+  // show only while the site is a preview (site.json). Left out: a file whose front matter wasn't read (no type: something above its
   // first ---), and a real post whose tile still shows a starter's [placeholder]. The post
   // studio shows both, in red.
   const placeholder = /\[[^\]\n]{1,80}\]/;
@@ -57,7 +57,7 @@ export default function (eleventyConfig) {
     return api
       .getFilteredByTag("posts")
       .filter((p) => p.data.type)
-      .filter((p) => p.data.sample || (p.date.toISOString().slice(0, 10) <= today
+      .filter((p) => (p.data.sample ? p.data.site.preview : p.date.toISOString().slice(0, 10) <= today
         && !tileText(p.data).some((v) => placeholder.test(String(v ?? "")))))
       .sort((a, b) => b.date - a.date);
   });
@@ -69,6 +69,8 @@ export default function (eleventyConfig) {
   // Tools are plain data (src/_data/tools.json), not collection items.
   eleventyConfig.addFilter("inCategory", (items, key) => items.filter((i) => i.category === key));
   eleventyConfig.addFilter("featured", (items) => items.filter((i) => i.featured));
+  // Tools people can buy now: with their own store link, or all of them once the shop has one.
+  eleventyConfig.addFilter("onSale", (items, shop) => items.filter((i) => i.url || shop));
   eleventyConfig.addFilter("postDate", (d) => shortDate.format(d));
   eleventyConfig.addFilter("isoDate", (d) => d.toISOString().slice(0, 10));
 

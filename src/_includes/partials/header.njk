@@ -7,11 +7,12 @@
     <ul class="nav-links">
       <li class="hide-m"><a href="/posts/">Posts</a></li>
       <li class="hide-m"><a href="/#about">About</a></li>
-      {#- Up to 820px wide the header has room for two logos: TikTok waits for the footer. -#}
-      {%- for s in socials %}
-      <li class="{{ 'hide-l' if s.key == 'tiktok' else 'hide-s' }}"><a href="{{ site.links[s.key] or '#' }}"{% if site.links[s.key] %} target="_blank" rel="noopener"{% else %} data-facade="{{ s.facade }}"{% endif %} aria-label="{{ s.name }}">{{ s.svg | safe }}</a></li>
+      {#- Once the site is live (site.preview off), a page with no link yet is left out.
+          Up to 820px wide the header has room for two logos: TikTok waits for the footer. -#}
+      {%- for s in socials %}{% if site.links[s.key] or site.preview %}
+      <li class="{{ 'hide-l' if s.key == 'tiktok' else 'hide-s' }}"><a href="{{ site.links[s.key] or '#' }}"{% if site.links[s.key] %} target="_blank" rel="noopener"{% else %} data-facade="{{ s.facade }}"{% endif %} aria-label="{{ s.name }}">{{ s.svg | safe }}</a></li>{% endif %}
       {%- endfor %}
-      <li><a class="cta" href="/tools/"><span class="cta-long">Shop the tools</span><span class="cta-short">Tools</span></a></li>
+      <li><a class="cta" href="/tools/"><span class="cta-long">{{ "Shop" if site.preview or (tools | onSale(site.links.shop) | length) > 0 else "See" }} the tools</span><span class="cta-short">Tools</span></a></li>
       {% if site.preview %}<li class="hide-xs"><button type="button" class="preview-pill" data-preview aria-label="What does Preview mean?">PREVIEW</button></li>{% endif %}
     </ul>
   </div>

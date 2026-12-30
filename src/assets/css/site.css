@@ -262,6 +262,16 @@ p{margin:0}
 
 .archive-help{margin-top:28px;font-size:15px;color:var(--ink-2)}
 .archive-help a{font-weight:700}
+.archive-empty{font-size:17px;color:var(--ink-2)}
+
+/* privacy page */
+.policy{max-width:62ch;display:grid;gap:12px;font-size:17px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.policy h2{font-size:26px;color:var(--ink);margin-top:20px}
+.policy h2:first-child{margin-top:0}
+.policy ul{margin:0;padding-left:22px;display:grid;gap:8px}
+.policy b{color:var(--ink)}
+.policy a{font-weight:700;overflow-wrap:anywhere}
+.policy .note{margin-top:14px;font-size:14px;color:var(--ink-3)}
 
 /* Sam's moods (/sam/) */
 .archive code{font:600 13px/1.2 var(--mono);background:var(--paper-3);color:var(--ink);padding:3px 7px;border-radius:5px}

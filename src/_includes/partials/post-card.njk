@@ -61,6 +61,6 @@
     {% if p.sample %}<span class="tag tag-sample">SAMPLE</span>{% endif %}
     {#- The post on Facebook or Instagram (its url), else the Instagram page, else the Facebook page. -#}
     {%- set viewUrl = p.url or site.links.instagram or site.links.facebook %}
-    <a class="view" href="{{ viewUrl or '#' }}"{% if viewUrl %} target="_blank" rel="noopener"{% else %} data-facade="this post on Instagram"{% endif %}>View post →</a>
+    {% if viewUrl or site.preview %}<a class="view" href="{{ viewUrl or '#' }}"{% if viewUrl %} target="_blank" rel="noopener"{% else %} data-facade="this post on Instagram"{% endif %}>View post →</a>{% endif %}
   </footer>
 </article>

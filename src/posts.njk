@@ -19,5 +19,6 @@ permalink: /posts/
     <div class="post-grid post-grid-archive" data-filter-items>
       {% for post in collections.postsLive %}{% include "partials/post-card.njk" %}{% endfor %}
     </div>
+    <p class="archive-empty" data-filter-empty{% if collections.postsLive | length %} hidden{% endif %}>Nothing here yet.</p>
   </div>
 </main>

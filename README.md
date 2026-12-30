@@ -105,9 +105,10 @@ topic, design and Sam, then fills in the words, pastes what her Claude Project w
 file, or starts from a published post. The images change as she types, red where something needs
 fixing. When nothing is red she makes the images in the browser (the same feed PNGs, `story.png`
 and `caption.txt` as the export, as a zip, or on a phone straight to Photos or Instagram), posts
-them, and emails the post file: on a phone, "Share the post file" opens the share sheet with it
-as `<file name>.txt` (phones won't share `.md`); on a computer, "Download the post file" saves
-`<file name>.md` to attach.
+them, and puts the post live: "Copy the post", then "Open Put it live" (her Claude at claude.ai/code,
+following "Working with the owner" in `CLAUDE.md`). If that isn't working she emails the post file:
+on a phone, "Share the post file" opens the share sheet with it as `<file name>.txt` (phones won't
+share `.md`); on a computer, "Download the post file" saves `<file name>.md` to attach.
 
 It draws with the site's own templates: `src/maker/slide-templates.11ty.js` precompiles
 `src/_includes/slides/` for nunjucks-slim in the browser, with the same filters
@@ -140,7 +141,9 @@ Everything that isn't built yet is a facade: the click shows a "Preview" note in
   `contact` (the email for buyers' questions). Facebook, Instagram and TikTok show as logos in the
   header and footer (`src/_data/socials.json`); each one is a preview note until its link is set.
   A post's "View post" goes to its `url`, else the Instagram page, else the Facebook page.
-  Set `"preview": false` to remove the PREVIEW pill in the nav.
+  Set `"preview": false` at launch. The PREVIEW pill and the sample posts go, a tool with no store
+  link says "Coming soon", a logo or "View post" with no link is left out, and the footer links to
+  `/privacy/` (`src/privacy.njk`), which search engines can then list.
 - `url` in `site.json` goes into Claude's instructions (the post maker link). On a
   custom domain, change `url` there and `PATH_PREFIX` in `.github/workflows/deploy.yml` (to `/`).
 - `src/_data/tools.json` → per-tool store `url` (overrides the store link); `type` is `guide`,

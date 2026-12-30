@@ -21,8 +21,8 @@ kinds:
     what: Self-care, burnout and bureaucracy
 ---
 {#- The post maker: an internal page (not linked from the website, only from the post studio) where
-    the owner makes a post's Instagram images in the browser and sends the post's file to be put
-    on the website. The images are drawn by the same slide templates as the post studio
+    the owner makes a post's Instagram images in the browser, then puts the post on the website
+    with her Claude (claude.ai/code, which follows "Working with the owner" in CLAUDE.md). The images are drawn by the same slide templates as the post studio
     (precompiled by slide-templates.11ty.js) and made by src/assets/js/maker/. -#}
 {%- set published = [] -%}
 {%- for post in collections.postsNewest -%}
@@ -62,7 +62,7 @@ kinds:
   <div class="mk-top-row"><a href="/studio/">← Post studio</a><a href="/sam/">Sam’s moods →</a></div>
   <p class="eyebrow">Post maker</p>
   <h1>Make a post’s Instagram images.</h1>
-  <p class="mk-lede">Pick the kind of post, fill in the words and watch the images change as you type.<span class="mk-lede-more"> Then download the images to post, and email the post file to the person who looks after the website.</span></p>
+  <p class="mk-lede">Pick the kind of post, fill in the words and watch the images change as you type.<span class="mk-lede-more"> Then download the images to post, and put the post on the website with Claude.</span></p>
   <p class="mk-saved" id="mk-saved" role="status"></p>
   <noscript><p class="mk-error">The post maker can’t run in this browser as it’s set up. Try another browser, or email the post’s words to the person who looks after the website.</p></noscript>
   <p class="mk-error mk-not-ready" id="mk-not-ready" hidden>The post maker didn’t start in this browser. Reload the page, or try another browser. If it still doesn’t work, email the post’s words to the person who looks after the website.</p>
@@ -265,7 +265,7 @@ kinds:
         <ol>
           <li>Post the feed images on Instagram together, as one post, in order (image 1 first), and paste the caption under them. Post the same images and caption on Facebook.</li>
           <li>Share the Story image to your Story, and add a link sticker in the empty space at the bottom, which is left for it. Link it to the new post.</li>
-          <li>Come back for step 6: add the post’s link, and email the post file to the person who looks after the website.</li>
+          <li>Come back for step 6: add the post’s link, and put the post on the website.</li>
         </ol>
         <div class="mk-actions">
           <button type="button" class="btn btn-secondary btn-sm" id="mk-copy-caption-2">Copy caption</button>
@@ -276,11 +276,11 @@ kinds:
   </section>
 
   <section class="mk-step" id="send" aria-labelledby="send-title">
-    <h2 id="send-title"><span class="mk-num" aria-hidden="true">6</span>Send it for the website</h2>
-    <p class="mk-send-line">Email the post file to the person who looks after the website.</p>
-    <p class="mk-hint" id="mk-send-how">Download it, then attach it to an email.</p>
+    <h2 id="send-title"><span class="mk-num" aria-hidden="true">6</span>Put it on the website</h2>
+    <p class="mk-send-line">Copy the post, then give it to Claude.</p>
+    <p class="mk-hint">Claude shows you the post and asks before it goes up. It shows on the website from its day.</p>
     <p class="mk-note" id="mk-replace" hidden></p>
-    <p class="mk-warn" id="mk-send-red" hidden>Something on the images still needs filling in or fixing (step 3). You can still send it, but sort it out first if you can.</p>
+    <p class="mk-warn" id="mk-send-red" hidden>Something on the images still needs filling in or fixing (step 3). Sort it out first: Claude won’t put it up until it’s fixed.</p>
     <div class="mk-field">
       <div class="mk-label-row"><label for="f-url">The post’s link on Instagram or Facebook <span class="mk-opt">(optional)</span></label></div>
       <p class="mk-hint" id="f-url-hint">Once it’s up. Leave it empty until then.</p>
@@ -288,11 +288,20 @@ kinds:
     </div>
     <p class="mk-filename-row">The post’s file: <code id="mk-filename"></code><span class="mk-why-inline" id="mk-file-missing" hidden></span></p>
     <div class="mk-actions">
-      <button type="button" class="btn btn-primary" id="mk-download-file">Download the post file</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="mk-share-file" hidden>Share the post file</button>
-      <button type="button" class="btn btn-secondary btn-sm" id="mk-copy-post">Copy the post</button>
-      <span class="mk-done" id="mk-send-status" role="status"></span>
+      <button type="button" class="btn btn-primary" id="mk-copy-post">Copy the post</button>
+      <a class="btn btn-secondary" id="mk-put-live" href="https://claude.ai/code?repositories={{ site.repo | replace("https://github.com/", "") }}&amp;prompt=Put%20this%20live%3A%0A%0A" target="_blank" rel="noopener">Open Put it live</a>
+      <span class="mk-done" id="mk-copy-post-status" role="status"></span>
     </div>
+    <p class="mk-hint">In Claude, paste the post under “Put this live:” and send it.</p>
+    <details class="mk-file-view" id="mk-email">
+      <summary>If that isn’t working, email it</summary>
+      <p class="mk-hint" id="mk-send-how">Download the post file, then attach it to an email to the person who looks after the website.</p>
+      <div class="mk-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-download-file">Download the post file</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="mk-share-file" hidden>Share the post file</button>
+        <span class="mk-done" id="mk-send-status" role="status"></span>
+      </div>
+    </details>
     <details class="mk-file-view" id="mk-file-view">
       <summary>See what’s in the post file</summary>
       <pre id="mk-file-text"></pre>

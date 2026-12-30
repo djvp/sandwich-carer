@@ -1000,7 +1000,7 @@ $('#mk-sample-off').addEventListener('click', () => {
   $('#mk-make').focus();
 });
 
-// ---------- Send it for the website ----------
+// ---------- Put it on the website ----------
 
 function showSend() {
   const ok = fileOk() && !!state.data.type;
@@ -1018,7 +1018,7 @@ function showSend() {
     replace.hidden = false;
     replace.textContent = state.origin.key === fileKey()
       ? `This replaces the website’s copy of “${state.origin.title}”: it keeps that post’s file name.`
-      : `You started from “${state.origin.title}”, but the date or short name has changed, so this will be a new post. The old one stays on the website unless you ask the person who looks after the website to take it down.`;
+      : `You started from “${state.origin.title}”, but the date or short name has changed, so this will be a new post. The old one stays on the website unless you ask Claude to take it down.`;
   } else replace.hidden = true;
   $('#mk-send-red').hidden = !(state.data.type && (tally.bad || tally.todo));
   if (!$('#mk-file-view').open) return;
@@ -1039,13 +1039,14 @@ $('#mk-download-file').addEventListener('click', () => {
   $('#mk-send-status').textContent = `Downloaded ${fileKey()}.md. Attach it to an email to the person who looks after the website.`;
 });
 $('#mk-copy-post').addEventListener('click', () => {
-  if (!fileOk() || !state.data.type) { $('#mk-send-status').textContent = $('#mk-file-missing').textContent; return; }
-  copyText(postFile(), $('#mk-send-status'), 'Copied. If you can, attach the post file instead: it can’t get mangled.', { keep: true });
+  const status = $('#mk-copy-post-status');
+  if (!fileOk() || !state.data.type) { status.textContent = $('#mk-file-missing').textContent; return; }
+  copyText(postFile(), status, 'Copied. Now open Put it live and paste it in.', { keep: true });
 });
 
 // Share the post file: where the browser can share a file. Phones won't share a .md file, so it
-// goes as text (<file name>.txt, which "Open a post file" opens too). On a phone it's the main
-// button: the share sheet opens her email app with the file attached.
+// goes as text (<file name>.txt, which "Open a post file" opens too). On a phone it comes first:
+// the share sheet opens her email app with the file attached.
 const canShareText = () => {
   try { return !!navigator.share && !!navigator.canShare && navigator.canShare({ files: [new File([''], 'post.txt', { type: 'text/plain' })] }); } catch { return false; }
 };
@@ -1055,10 +1056,8 @@ function setUpSend() {
   const can = canShareText();
   const main = can && onPhone();
   share.hidden = !can;
-  share.className = main ? 'btn btn-primary' : 'btn btn-secondary btn-sm';
-  download.className = main ? 'btn btn-secondary btn-sm' : 'btn btn-primary';
   if (main) download.before(share);
-  $('#mk-send-how').textContent = main ? 'Share it and choose your email app: the post file goes in attached.' : 'Download it, then attach it to an email.';
+  $('#mk-send-how').textContent = main ? 'Share the post file and choose your email app: it goes in attached. Send it to the person who looks after the website.' : 'Download the post file, then attach it to an email to the person who looks after the website.';
 }
 $('#mk-share-file').addEventListener('click', async () => {
   const status = $('#mk-send-status');

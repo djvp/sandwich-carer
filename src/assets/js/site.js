@@ -134,9 +134,11 @@ const filter = document.querySelector('[data-filter]');
 if (filter) {
   const chips = [...filter.querySelectorAll('[data-topic]')];
   const cards = [...document.querySelectorAll('[data-filter-items] > [data-topic]')];
+  const empty = document.querySelector('[data-filter-empty]');
   const apply = (topic) => {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.topic === topic)));
     cards.forEach((p) => { p.hidden = topic !== 'all' && p.dataset.topic !== topic; });
+    if (empty) empty.hidden = cards.some((p) => !p.hidden);
     const url = new URL(location.href);
     if (topic === 'all') url.searchParams.delete('topic');
     else url.searchParams.set('topic', topic);
