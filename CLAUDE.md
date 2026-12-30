@@ -24,11 +24,12 @@ Field-by-field details for posts and tools are in `README.md`.
 - **The owner posts with the post maker** (`/maker/`): she picks the kind, topic, design and Sam,
   fills in the words or pastes what her Claude Project wrote (it follows
   `/studio/claude-instructions.md`, built from `src/studio/claude-instructions.njk` plus the
-  starters), makes the images, posts them, and emails the post file. Save it in `src/posts/` under
+  starters), makes the images, posts them, and puts the post live with Claude Code (see "Working with
+  the owner") or emails the post file. Save it in `src/posts/` under
   its own name (from a phone it arrives as `<file name>.txt`: make it `.md`; the same name replaces
   a changed post; the note line `# <file name>.md` after its first `---` is that name, even when the
-  post comes pasted into an email), check `/studio/<file name>/`, and push after the usual check. She asks by email
-  to remove a post. When a rule here about posts, captions, voice or accuracy changes, change it in
+  post comes pasted into an email), check `/studio/<file name>/`, and push after the usual check. She takes
+  a post down with Claude Code, or asks by email. When a rule here about posts, captions, voice or accuracy changes, change it in
   `claude-instructions.njk` too. The maker draws with the site's own slide templates; when a
   template's slides or "Fix this" messages change, change `src/assets/js/maker/fields.js` to match.
 - **Designs:** a post picks one with `design:` (`src/_data/designs.json`, styles in
@@ -47,7 +48,8 @@ Field-by-field details for posts and tools are in `README.md`.
 - **Write a caption:** hook first, under 125 characters (all people see before "more"); say what the
   source says, then "here's what we'd do"; spell out acronyms; no emoji (the 🟢 🟡 🔴 lights in an
   update are the one exception); no promise of when the next post is coming; then
-  `Source: <source>. General information, not advice for your situation.`, a save or share line,
+  `Source: <source>. General information, not advice for your situation.` (without the Source part if a
+  Hot take or Looking after you post states no facts), a save or share line,
   and `#Carers` plus the topic tag (`#Disability`, `#AgedCare` or `#MentalHealth`) and at most one more.
 - **Add a tool:** one entry in `src/_data/tools.json`. `type` is `guide`, `checklist`, `template` or
   `script`; `url` is the product's store link. `featured: true` puts it on the home page; keep three
@@ -59,6 +61,72 @@ Field-by-field details for posts and tools are in `README.md`.
   launch to remove the Preview badge, and `"sample": false` in `src/posts/posts.11tydata.json` once
   the posts are real. On a custom domain, change `url` in `site.json` and `PATH_PREFIX` in
   `.github/workflows/deploy.yml`.
+
+## Working with the owner
+
+Diego works from `/Users/admin/sandwich-carer` on his Mac. Anywhere else (claude.ai/code, another
+computer), assume you're helping the owner. She isn't technical: one step at a time, plain words, no
+Git terms. She pastes, attaches or links something and says "put this live". You do the rest.
+
+**1. Get the whole thing.** For a Claude artifact link, open it if you can. If you can't, ask her to
+copy its text into the chat or download it and attach it. Never guess at what you can't see.
+
+**2. Check it for private details, before writing anything.** Her name, or anything that could identify
+her family, a client or anyone else: names, NDIS numbers, addresses, letters, photos. If you find
+any, say what they are, offer to take them out, and carry on once she agrees. "Mum" or "my brother"
+with no name is fine.
+
+**3. Work out what it is.** Choose the post type and topic yourself and say which you chose: she can
+change them. Only ask when you can't tell a post from something to sell or a web page.
+
+| She gives you | What you do | Who says yes |
+|---|---|---|
+| A finished post file (starts with `---`) | Save it in `src/posts/` under its own file name, words unchanged | She does |
+| An artifact, notes or a draft for a post | Write the post from the starter for its type in `templates/posts/`, following Accuracy, Voice and "Write a caption" | She does |
+| A change to a post, or a post to take down | Edit or delete that one file | She does |
+| A tool to sell (guide, checklist, template, script) | Never put the file itself in this repo: everything here is public, so it would be free to anyone. Add only its entry in `src/_data/tools.json`, with "Price to be confirmed" if she hasn't set a price. She sends Diego the file herself | Diego |
+| A web page, or a change to the site's text, links, design or code | Rebuild it with the site's own templates and styles. Never paste an artifact's HTML, scripts or fonts in | Diego |
+
+With no day given, a post goes up today, Sydney time (`TZ=Australia/Sydney date +%F`). If she tells her
+own story as "I", ask whether to keep "I" or make it "we".
+
+**4. Check it works.** Use Node 22: `npm ci`, then `npm run build`. A passing build doesn't check for too
+much text. For any new or changed post, also run `npm run export -- <file name>`, which fails if
+anything is red. If it can't run (no Chrome, or the fonts didn't load), count every field against the
+limits in its starter instead. Red must be fixed: if the words are hers, suggest a shorter version and
+let her choose. For anything on a web page, open the built page in Chrome and look at it too.
+
+**5. Show her, in the chat.** This replaces the dev server step in "Before publishing".
+
+- **A post:** the headline, the words, the caption, the type and topic, and the day it will show, with
+  its images from `exports/<file name>/` if you can show pictures. Ask "Shall I put it live?"
+- **Anything Diego checks:** what will change. Ask "Shall I send it to Diego to check?"
+
+Wait for a yes.
+
+**6. Send it.** Commits must not carry her name or email. Before committing, look at `git config
+user.name` and `user.email`. Unless they're "The Sandwich Carer" or "Claude" with a noreply address, set
+them for this repo to "Claude" and `noreply@anthropic.com`. Keep her name out of branch names and
+pull requests too.
+
+- **Only files in `src/posts/` changed:** commit, get the latest `main`, and push to `main`. If
+  that's refused, open a pull request and walk her through pressing "Merge pull request".
+- **Anything else changed:** start a new branch from the latest `main`, push it, open a pull request and
+  ask `djvp` (Diego) to review it. Don't merge it. Then go back to `main`, so the next post doesn't
+  carry this with it. For a new page, ask Diego in the pull request where it should be linked from.
+
+**7. Tell her what happened.**
+
+- **A post:** it's on the home page and at /posts/ about a minute after the push, or on the morning of
+  its date if that's later. Give her the link to /posts/. Its Instagram images are at
+  `/studio/<file name>/` a few minutes after that.
+- **Anything with Diego:** it isn't on the website yet, there's nothing for her to press, and it's worth
+  a message to Diego to say it's waiting.
+
+**If she says "undo that":** undo the last thing she asked for in this chat, and nothing else. Say what
+will change and wait for a yes. If it was a post, revert that commit and push to `main`. If it's with
+Diego, close the pull request. If you're not sure what "that" is, ask. For anything else that looks
+broken, tell her to contact Diego.
 
 ## Before publishing
 
